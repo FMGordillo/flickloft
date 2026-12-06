@@ -25,8 +25,18 @@ jobs:
         run: dart analyze --no-fatal-warnings lib
       - name: Build web
         run: flutter build web --release --no-pub
-      - name: Test browser storage
-        run: flutter test --no-pub --platform chrome test/web
+      - name: Run Chrome tests
+        id: web-tests
+        run: >-
+          flutter test --no-pub --platform chrome
+          --file-reporter "json:$RUNNER_TEMP/web-test-results.json" test/web
+      - name: Upload Chrome test attempts
+        if: ${{ !cancelled() && (steps.web-tests.outcome == 'success' || steps.web-tests.outcome == 'failure') }}
+        uses: fmgordillo-dyna/flaky-radar-action@196f72af5bebb5ccfd8ca21dea4687792063bfef # v0.1.0
+        with:
+          report: ${{ runner.temp }}/web-test-results.json
+          dt-url: ${{ secrets.DT_URL }}
+          dt-token: ${{ secrets.DT_TOKEN }}
       - name: Upload web build
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
@@ -34,11 +44,15 @@ jobs:
           path: build/web
       - name: Run offline tests
         id: tests
+        if: ${{ !cancelled() && (steps.web-tests.outcome == 'success' || steps.web-tests.outcome == 'failure') }}
         run: >-
           flutter test --no-pub --file-reporter "json:$RUNNER_TEMP/test-results.json"
           test/bug_report_test.dart test/comments test/player test/utils
           test/linux_app_integration_test.dart
+          test/settings/state/app_log_test.dart test/settings/state/server_list_settings_test.dart
+          test/settings/state/settings_test.dart
           test/videos/chapter_test.dart test/videos/views/chapter_list_test.dart
+          test/videos/state/mark_watched_test.dart test/videos/views/tv
       - name: Upload Flutter test attempts
         if: ${{ !cancelled() && (steps.tests.outcome == 'success' || steps.tests.outcome == 'failure') }}
         uses: fmgordillo-dyna/flaky-radar-action@196f72af5bebb5ccfd8ca21dea4687792063bfef # v0.1.0
