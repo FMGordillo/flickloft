@@ -553,6 +553,33 @@ class PlayerControls extends StatelessWidget {
                                                     )
                                                   : const SizedBox.shrink(),
                                             ),
+                                          if (mediaPlayerCubit case final pc?)
+                                            BlocSelector<
+                                              PlayerCubit,
+                                              PlayerState,
+                                              (bool, bool)
+                                            >(
+                                              selector: (_) => (
+                                                pc.subtitleOffIndex >= 0,
+                                                pc.subtitlesEnabled,
+                                              ),
+                                              builder: (context, subtitles) =>
+                                                  !subtitles.$1
+                                                  ? const SizedBox.shrink()
+                                                  : IconButton(
+                                                      tooltip: locals.subtitles,
+                                                      isSelected: subtitles.$2,
+                                                      icon: const Icon(
+                                                        Icons
+                                                            .closed_caption_outlined,
+                                                      ),
+                                                      selectedIcon: const Icon(
+                                                        Icons.closed_caption,
+                                                      ),
+                                                      onPressed:
+                                                          pc.toggleSubtitles,
+                                                    ),
+                                            ),
                                           IconButton(
                                             onPressed: () => showOptionMenu(
                                               context,

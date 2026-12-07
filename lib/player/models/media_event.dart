@@ -17,6 +17,7 @@ enum MediaEventType {
   bufferingEnd,
   progress,
   volumeChanged,
+  subtitleChanged,
   fullScreenChanged,
   enteredPip,
   exitedPip,

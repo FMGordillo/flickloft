@@ -280,6 +280,7 @@ void main() {
     addTearDown(cubit.close);
 
     expect(cubit.getSubtitles(), isEmpty);
+    expect(cubit.subtitleOffIndex, -1);
     final video = Video(
       videoId: 'video',
       hlsUrl: 'https://cdn.example/video.m3u8',
@@ -311,6 +312,22 @@ void main() {
     await cubit.selectSubtitle(1);
     expect(cubit.selectedSubtitle(), 1);
     expect(settings.state.lastSubtitles, 'Français');
+
+    await cubit.selectSubtitle(2);
+    await cubit.toggleSubtitles();
+    expect(cubit.subtitlesEnabled, isFalse);
+    expect(mkPlayer.state.track.subtitle, SubtitleTrack.no());
+    expect(settings.state.lastSubtitles, 'Français (auto-generated)');
+
+    await cubit.toggleSubtitles();
+    expect(cubit.subtitlesEnabled, isTrue);
+    expect(cubit.selectedSubtitle(), 2);
+
+    await cubit.toggleSubtitles();
+    await settings.setLastSubtitle('Unavailable language');
+    await cubit.toggleSubtitles();
+    expect(cubit.selectedSubtitle(), 1);
+    expect(settings.state.lastSubtitles, 'Unavailable language');
   });
 
   test('Linux switches DASH audio languages without reopening video', () async {

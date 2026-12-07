@@ -23,6 +23,8 @@ import 'native_player_command_stub.dart'
     if (dart.library.io) 'native_player_command.dart';
 import 'web_adaptive_player_stub.dart'
     if (dart.library.js_interop) 'web_adaptive_player.dart';
+import 'web_subtitles_stub.dart'
+    if (dart.library.js_interop) 'web_subtitles.dart';
 
 final _log = Logger('LinuxVideoPlayer');
 
@@ -207,6 +209,7 @@ class LinuxVideoPlayerCubit extends MediaPlayerCubit<VideoPlayerState> {
   void disposeControllers() {
     _clearQualitySwitch();
     _subtitleRequest++;
+    if (kIsWeb) setWebSubtitles(mkPlayer, null);
     _sources = null;
     _setWakelock(false);
     _playingSub?.cancel();
@@ -231,6 +234,7 @@ class LinuxVideoPlayerCubit extends MediaPlayerCubit<VideoPlayerState> {
   @override
   Future<void> playVideo(bool offline, {Duration? startAt}) async {
     final subtitleRequest = ++_subtitleRequest;
+    if (kIsWeb) setWebSubtitles(mkPlayer, null);
     _captions = [];
     _selectedSubtitle = -1;
     _resumeSubtitle = null;
@@ -523,6 +527,16 @@ class LinuxVideoPlayerCubit extends MediaPlayerCubit<VideoPlayerState> {
   int selectedSubtitle() => _selectedSubtitle;
 
   @override
+  int get subtitleOffIndex =>
+      _selectedSubtitle == -1 || _captions.isEmpty ? -1 : 0;
+
+  @override
+  Future<void> toggleSubtitles() => _setSubtitle(
+    subtitleToggleIndex(settings.state.lastSubtitles),
+    remember: false,
+  );
+
+  @override
   Future<void> selectVideoTrack(int index) async {
     final tracks = getVideoTracks();
     if (index < 0 || index >= tracks.length || index == selectedVideoTrack()) {
@@ -662,9 +676,25 @@ class LinuxVideoPlayerCubit extends MediaPlayerCubit<VideoPlayerState> {
         );
       }
       if (request != _subtitleRequest) return;
-      await mkPlayer.setSubtitleTrack(track);
+      if (kIsWeb) {
+        setWebSubtitles(
+          mkPlayer,
+          caption == null ? null : track.id,
+          label: caption?.label,
+          language: caption?.languageCode,
+        );
+      } else {
+        await mkPlayer.setSubtitleTrack(track);
+      }
       if (request != _subtitleRequest) return;
       _selectedSubtitle = index;
+      player.setEvent(
+        MediaEvent(
+          state: MediaState.playing,
+          type: MediaEventType.subtitleChanged,
+          value: index,
+        ),
+      );
       if (remember) {
         await settings.setLastSubtitle(
           caption == null ? '' : captionTrackLabel(caption.label, caption.url),

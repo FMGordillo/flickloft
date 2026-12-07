@@ -52,6 +52,7 @@ class VideoPlayerCubit extends MediaPlayerCubit<VideoPlayerState> {
   String? _preferredAudioLang;
   bool _defaultAudioApplied = false;
   int _audioLabelsRequest = 0;
+  bool _togglingSubtitles = false;
   BetterPlayerController? videoController;
   final SettingsCubit settings;
 
@@ -172,6 +173,7 @@ class VideoPlayerCubit extends MediaPlayerCubit<VideoPlayerState> {
       case BetterPlayerEventType.changedTrack:
         break;
       case BetterPlayerEventType.changedSubtitles:
+        type = MediaEventType.subtitleChanged;
         break;
       case BetterPlayerEventType.changedResolution:
         break;
@@ -240,9 +242,11 @@ class VideoPlayerCubit extends MediaPlayerCubit<VideoPlayerState> {
             }
           }
         }
-        settings.setLastSubtitle(
-          source == null ? '' : _subtitleToString(source),
-        );
+        if (!_togglingSubtitles &&
+            source != null &&
+            source.type != BetterPlayerSubtitlesSourceType.none) {
+          settings.setLastSubtitle(_subtitleToString(source));
+        }
         break;
       case BetterPlayerEventType.setSpeed:
         if (event.parameters?.containsKey("speed") ?? false) {
@@ -720,6 +724,30 @@ class VideoPlayerCubit extends MediaPlayerCubit<VideoPlayerState> {
   }
 
   @override
+  int get subtitleOffIndex {
+    final sources = videoController?.betterPlayerSubtitlesSourceList;
+    if (state.video == null || sources == null || sources.length < 2) {
+      return -1;
+    }
+    return sources.indexWhere(
+      (source) => source.type == BetterPlayerSubtitlesSourceType.none,
+    );
+  }
+
+  @override
+  Future<void> toggleSubtitles() async {
+    if (_togglingSubtitles) return;
+    final index = subtitleToggleIndex(settings.state.lastSubtitles);
+    if (index < 0) return;
+    _togglingSubtitles = true;
+    try {
+      await selectSubtitle(index, sourceInitialize: false);
+    } finally {
+      _togglingSubtitles = false;
+    }
+  }
+
+  @override
   selectAudioTrack(int index) {
     final unique = _uniqueAudioTracks();
     if (index < 0 || index >= unique.length) return;
@@ -731,14 +759,19 @@ class VideoPlayerCubit extends MediaPlayerCubit<VideoPlayerState> {
   }
 
   @override
-  selectSubtitle(int index, {bool sourceInitialize = true}) {
+  Future<void> selectSubtitle(int index, {bool sourceInitialize = true}) async {
     final controller = videoController;
     final sources = controller?.betterPlayerSubtitlesSourceList ?? [];
     if (index < 0 || index >= sources.length) return;
-    controller?.setupSubtitleSource(
-      sources[index],
+    final source = sources[index];
+    await controller?.setupSubtitleSource(
+      source,
       sourceInitialize: sourceInitialize,
     );
+    if (!_togglingSubtitles &&
+        source.type == BetterPlayerSubtitlesSourceType.none) {
+      await settings.setLastSubtitle('');
+    }
   }
 
   @override
