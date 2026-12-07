@@ -1196,6 +1196,14 @@ class PlayerCubit extends Cubit<PlayerState> with WidgetsBindingObserver {
     );
   }
 
+  void toggleSubtitles() {
+    emit(
+      state.copyWith(
+        mediaCommand: MediaCommand(MediaCommandType.toggleSubtitles),
+      ),
+    );
+  }
+
   void togglePlay() {
     if (state.isPlaying) {
       pause();

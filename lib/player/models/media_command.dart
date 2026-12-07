@@ -6,6 +6,7 @@ enum MediaCommandType {
   seek,
   mute,
   unmute,
+  toggleSubtitles,
   speed,
   switchVideo,
   switchToOfflineVideo,
