@@ -97,6 +97,41 @@ void main() {
         'Spanish',
       ]);
       expect(tracks.first.itag, '249');
+      expect(tracks.last.isDefault, false);
+      expect(preferredDashAudioLanguage(tracks), 'en-us');
+    },
+  );
+
+  test(
+    'puts original audio before higher-bitrate dubs with main+dub roles',
+    () {
+      final tracks = parseDashAudioTracks('''
+<MPD><Period>
+ <AdaptationSet mimeType="audio/mp4" lang="ar">
+  <Label>Arabic</Label>
+  <Role value="main"/><Role value="dub"/>
+  <Representation id="251" bandwidth="160000"><BaseURL>ar</BaseURL></Representation>
+ </AdaptationSet>
+ <AdaptationSet mimeType="audio/mp4" lang="hi">
+  <Label>Hindi</Label>
+  <Role value="main"/><Role value="dub"/>
+  <Representation id="140" bandwidth="128000"><BaseURL>hi</BaseURL></Representation>
+ </AdaptationSet>
+ <AdaptationSet mimeType="audio/mp4" lang="en">
+  <Label>English original</Label>
+  <Role value="alternate"/>
+  <Representation id="139" bandwidth="64000"><BaseURL>en</BaseURL></Representation>
+ </AdaptationSet>
+</Period></MPD>
+''');
+
+      expect(tracks.first.lang, 'en');
+      expect(tracks.first.label, 'English original');
+      expect(
+        tracks.where((t) => t.lang != 'en').every((t) => !t.isDefault),
+        true,
+      );
+      expect(preferredDashAudioLanguage(tracks), 'en');
     },
   );
 

@@ -88,4 +88,84 @@ void main() {
     expect(adaptivePlayer.selectedAudioTrack, 1);
     expect(adaptivePlayer.selectedQuality, 0);
   });
+
+  test(
+    'defaults to original audio track instead of active dub on load',
+    () async {
+      _eval(r'''
+      globalThis.shaka = {
+        polyfill: {installAll() {}},
+        Player: class {
+          static isBrowserSupported() { return true; }
+          tracks = [{height: 720, active: true}];
+          audios = [
+            {language: 'hi', label: 'Hindi', roles: ['main', 'dub'], active: true},
+            {language: 'en', label: 'English original', roles: ['main'], active: false},
+            {language: 'es', label: 'Spanish', roles: ['alternate'], active: false},
+          ];
+          async attach() {}
+          async load() {}
+          getVideoTracks() { return this.tracks; }
+          getAudioTracks() { return this.audios; }
+          configure() {}
+          selectVideoTrack() {}
+          selectAudioTrack(track) {
+            this.audios.forEach(candidate => candidate.active = candidate === track);
+          }
+          async destroy() {}
+        },
+      };
+    ''');
+      addTearDown(() => _eval('delete globalThis.shaka'));
+      final player = Player();
+      addTearDown(player.dispose);
+      final adaptivePlayer = WebAdaptivePlayer.create(player)!;
+      addTearDown(adaptivePlayer.dispose);
+      await adaptivePlayer.load('/video.mpd', null, hls: false);
+
+      expect(adaptivePlayer.audioTracks, [
+        'Hindi',
+        'English (original)',
+        'Spanish',
+      ]);
+      expect(adaptivePlayer.selectedAudioTrack, 1);
+    },
+  );
+
+  test(
+    'falls back to non-dub main role when no track is labeled original',
+    () async {
+      _eval(r'''
+      globalThis.shaka = {
+        polyfill: {installAll() {}},
+        Player: class {
+          static isBrowserSupported() { return true; }
+          tracks = [{height: 720, active: true}];
+          audios = [
+            {language: 'hi', label: 'Hindi', roles: ['main', 'dub'], active: true},
+            {language: 'en', label: 'English', roles: ['main'], active: false},
+          ];
+          async attach() {}
+          async load() {}
+          getVideoTracks() { return this.tracks; }
+          getAudioTracks() { return this.audios; }
+          configure() {}
+          selectVideoTrack() {}
+          selectAudioTrack(track) {
+            this.audios.forEach(candidate => candidate.active = candidate === track);
+          }
+          async destroy() {}
+        },
+      };
+    ''');
+      addTearDown(() => _eval('delete globalThis.shaka'));
+      final player = Player();
+      addTearDown(player.dispose);
+      final adaptivePlayer = WebAdaptivePlayer.create(player)!;
+      addTearDown(adaptivePlayer.dispose);
+      await adaptivePlayer.load('/video.mpd', null, hls: false);
+
+      expect(adaptivePlayer.selectedAudioTrack, 1);
+    },
+  );
 }

@@ -32,6 +32,7 @@ extension type _AudioTrack._(JSObject _) implements JSObject {
   external String get language;
   external String? get label;
   external bool get active;
+  external JSArray<JSString>? get roles;
 }
 
 class WebAdaptivePlayer {
@@ -63,6 +64,25 @@ class WebAdaptivePlayer {
           hls ? 'application/x-mpegurl' : 'application/dash+xml',
         )
         .toDart;
+    if (_disposal != null) return;
+    _selectOriginalAudio();
+  }
+
+  bool _isMainAudio(_AudioTrack track) {
+    final roles = track.roles?.toDart.map((r) => r.toDart.toLowerCase());
+    if (roles == null) return false;
+    return roles.contains('main') && !roles.contains('dub');
+  }
+
+  void _selectOriginalAudio() {
+    final tracks = _audioTracks;
+    if (tracks.length <= 1) return;
+    final original =
+        tracks.where((t) => isOriginalAudio(t.label ?? '')).firstOrNull ??
+        tracks.where(_isMainAudio).firstOrNull;
+    if (original != null && !original.active) {
+      _shaka.selectAudioTrack(original);
+    }
   }
 
   Map<int, _VideoTrack> get _tracks {

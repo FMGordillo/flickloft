@@ -343,10 +343,16 @@ void main() {
       settings,
     );
     addTearDown(player.close);
-    const english = AudioTrack('4', 'English [128k]', 'en');
+    const hindi = AudioTrack('2', 'Hindi [128k]', 'hi');
+    const english = AudioTrack('4', 'English [64k]', 'en');
     const spanish = AudioTrack('9', null, 'es');
     final platform = _PlatformPlayer()
-      ..manifestAudio = [english, const AudioTrack('7', null, 'en'), spanish];
+      ..manifestAudio = [
+        hindi,
+        english,
+        const AudioTrack('7', null, 'en'),
+        spanish,
+      ];
     final mkPlayer = Player(platformPlayer: platform);
     final cubit = LinuxVideoPlayerCubit(
       VideoPlayerState(
@@ -363,14 +369,16 @@ void main() {
     const video = Video(videoId: 'video', dashUrl: '/index.mpd');
     cubit.switchVideo(video);
     await Future<void>.delayed(Duration.zero);
-    expect(cubit.getAudioTracks(), ['English (original)', 'es']);
+    expect(cubit.getAudioTracks(), ['Hindi - hi', 'English (original)', 'es']);
+    expect(mkPlayer.state.track.audio, english);
+    expect(cubit.selectedAudioTrack(), 1);
     final media = mkPlayer.state.playlist.medias.single;
 
+    await cubit.selectAudioTrack(3);
+    expect(mkPlayer.state.track.audio, english);
     await cubit.selectAudioTrack(2);
-    expect(mkPlayer.state.track.audio, AudioTrack.auto());
-    await cubit.selectAudioTrack(1);
     expect(mkPlayer.state.track.audio, spanish);
-    expect(cubit.selectedAudioTrack(), 1);
+    expect(cubit.selectedAudioTrack(), 2);
     expect(mkPlayer.state.playlist.medias.single, same(media));
 
     platform.manifestAudio = [english];

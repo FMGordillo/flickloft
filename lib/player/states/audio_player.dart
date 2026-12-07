@@ -360,7 +360,12 @@ class AudioPlayerCubit extends MediaPlayerCubit<AudioPlayerState> {
     );
 
     if (_audioTracks.isNotEmpty) {
-      _selectedAudioTrack = _audioTracks.indexWhere((t) => t.isDefault);
+      _selectedAudioTrack = _audioTracks.indexWhere(
+        (t) => isOriginalAudio(t.label),
+      );
+      if (_selectedAudioTrack < 0) {
+        _selectedAudioTrack = _audioTracks.indexWhere((t) => t.isDefault);
+      }
       if (_selectedAudioTrack < 0) _selectedAudioTrack = 0;
       return _audioTracks[_selectedAudioTrack].url;
     }
