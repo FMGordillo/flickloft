@@ -19,21 +19,25 @@ Future<List<DashAudioTrack>> loadDashAudioTracks(
   return [];
 }
 
+Map<String, String> dashAudioLabels(List<DashAudioTrack> tracks) => {
+  for (final track in tracks)
+    if (audioTrackName(track.lang) != null && isOriginalAudio(track.label))
+      track.lang.toLowerCase(): track.label,
+};
+
+String? preferredDashAudioLanguage(List<DashAudioTrack> tracks) {
+  final track =
+      tracks.where((t) => isOriginalAudio(t.label)).firstOrNull ??
+      tracks.where((t) => t.isDefault).firstOrNull;
+  return audioTrackName(track?.lang)?.toLowerCase();
+}
+
 Future<Map<String, String>> loadDashAudioLabels(
   Client client,
   String url, {
   Map<String, String>? headers,
-}) async {
-  return {
-    for (final track in await loadDashAudioTracks(
-      client,
-      url,
-      headers: headers,
-    ))
-      if (audioTrackName(track.lang) != null && isOriginalAudio(track.label))
-        track.lang.toLowerCase(): track.label,
-  };
-}
+}) async =>
+    dashAudioLabels(await loadDashAudioTracks(client, url, headers: headers));
 
 /// One selectable audio language from an Invidious DASH manifest.
 class DashAudioTrack {
@@ -88,6 +92,7 @@ final _baseUrl = RegExp(
   caseSensitive: false,
 );
 final _roleMain = RegExp(r'value="main"', caseSensitive: false);
+final _roleDub = RegExp(r'value="dub"', caseSensitive: false);
 final _label = RegExp(r'<Label\b[^>]*>\s*([^<]+?)\s*</Label>');
 
 /// Parses audio AdaptationSets, keeps best bitrate per language, default first.
@@ -117,7 +122,7 @@ List<DashAudioTrack> parseDashAudioTracks(String manifest) {
         itag: _representationId.firstMatch(body)?.group(1),
         bandwidth:
             int.tryParse(_bandwidth.firstMatch(body)?.group(1) ?? '') ?? 0,
-        isDefault: _roleMain.hasMatch(body),
+        isDefault: _roleMain.hasMatch(body) && !_roleDub.hasMatch(body),
       ),
     );
   }
@@ -138,6 +143,9 @@ List<DashAudioTrack> parseDashAudioTracks(String manifest) {
   }).toList();
 
   tracks.sort((a, b) {
+    final aOriginal = isOriginalAudio(a.label);
+    final bOriginal = isOriginalAudio(b.label);
+    if (aOriginal != bOriginal) return aOriginal ? -1 : 1;
     if (a.isDefault != b.isDefault) return a.isDefault ? -1 : 1;
     return a.label.compareTo(b.label);
   });

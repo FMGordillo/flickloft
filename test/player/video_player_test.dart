@@ -110,6 +110,26 @@ class SubtitleTestController extends BetterPlayerController {
     : super(const BetterPlayerConfiguration());
 }
 
+class AudioTrackTestController extends BetterPlayerController {
+  final List<BetterPlayerAsmsAudioTrack> _tracks;
+  BetterPlayerAsmsAudioTrack? _selected;
+
+  AudioTrackTestController(this._tracks, {BetterPlayerAsmsAudioTrack? selected})
+    : _selected = selected,
+      super(const BetterPlayerConfiguration());
+
+  @override
+  List<BetterPlayerAsmsAudioTrack>? get betterPlayerAsmsAudioTracks => _tracks;
+
+  @override
+  BetterPlayerAsmsAudioTrack? get betterPlayerAsmsAudioTrack => _selected;
+
+  @override
+  Future<void> setAudioTrack(BetterPlayerAsmsAudioTrack track) async {
+    _selected = track;
+  }
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late TestVideoPlayerCubit cubit;
@@ -291,5 +311,28 @@ void main() {
     expect(subtitles.fontSize, 15);
     expect(player.videoController, same(controller));
     expect(controller.setupCalls, 1);
+  });
+
+  test('defaults to original audio track on initialized', () {
+    final hindi = BetterPlayerAsmsAudioTrack(
+      id: 0,
+      label: 'Hindi [128k]',
+      language: 'hi',
+    );
+    final english = BetterPlayerAsmsAudioTrack(
+      id: 1,
+      label: 'English original [64k]',
+      language: 'en',
+    );
+    final controller = AudioTrackTestController([
+      hindi,
+      english,
+    ], selected: hindi);
+    addTearDown(controller.dispose);
+    cubit.videoController = controller;
+
+    cubit.onVideoListener(BetterPlayerEvent(BetterPlayerEventType.initialized));
+
+    expect(controller.betterPlayerAsmsAudioTrack, english);
   });
 }

@@ -49,6 +49,8 @@ class _SubtitleConfiguration extends BetterPlayerSubtitlesConfiguration {
 
 class VideoPlayerCubit extends MediaPlayerCubit<VideoPlayerState> {
   Map<String, String> _dashAudioLabels = {};
+  String? _preferredAudioLang;
+  bool _defaultAudioApplied = false;
   int _audioLabelsRequest = 0;
   BetterPlayerController? videoController;
   final SettingsCubit settings;
@@ -208,6 +210,9 @@ class VideoPlayerCubit extends MediaPlayerCubit<VideoPlayerState> {
           },
         );
         break;
+      case BetterPlayerEventType.initialized:
+        _selectOriginalAudio();
+        break;
       case BetterPlayerEventType.pause:
       case BetterPlayerEventType.finished:
         WakelockPlus.disable();
@@ -328,6 +333,8 @@ class VideoPlayerCubit extends MediaPlayerCubit<VideoPlayerState> {
     }
     final audioLabelsRequest = ++_audioLabelsRequest;
     _dashAudioLabels = {};
+    _preferredAudioLang = null;
+    _defaultAudioApplied = false;
     var newState = state.copyWith();
 
     // only used if the player is currently close because it is onReady that will actually play the video
@@ -418,13 +425,15 @@ class VideoPlayerCubit extends MediaPlayerCubit<VideoPlayerState> {
         if (format == BetterPlayerVideoFormat.dash &&
             newState.video!.dashUrl != null) {
           unawaited(
-            loadDashAudioLabels(
+            loadDashAudioTracks(
               service.httpClient,
               videoUrl,
               headers: server.headersForUrl(videoUrl),
-            ).then((labels) {
+            ).then((tracks) {
               if (!isClosed && audioLabelsRequest == _audioLabelsRequest) {
-                _dashAudioLabels = labels;
+                _dashAudioLabels = dashAudioLabels(tracks);
+                _preferredAudioLang = preferredDashAudioLanguage(tracks);
+                _selectOriginalAudio();
               }
             }),
           );
@@ -686,10 +695,35 @@ class VideoPlayerCubit extends MediaPlayerCubit<VideoPlayerState> {
         : controller!.betterPlayerSubtitlesSourceList.indexOf(selected);
   }
 
+  void _selectOriginalAudio() {
+    if (_defaultAudioApplied) return;
+    final unique = _uniqueAudioTracks();
+    if (unique.isEmpty) return;
+    final preferred = _preferredAudioLang;
+    final target =
+        unique
+            .where((t) => isOriginalAudio(_audioTrackToString(t)))
+            .firstOrNull ??
+        (preferred == null
+            ? null
+            : unique
+                  .where(
+                    (t) =>
+                        audioTrackName(t.language)?.toLowerCase() == preferred,
+                  )
+                  .firstOrNull);
+    if (target == null) return;
+    _defaultAudioApplied = true;
+    if (videoController?.betterPlayerAsmsAudioTrack != target) {
+      videoController?.setAudioTrack(target);
+    }
+  }
+
   @override
   selectAudioTrack(int index) {
     final unique = _uniqueAudioTracks();
     if (index < 0 || index >= unique.length) return;
+    _defaultAudioApplied = true;
     final track = unique[index];
     log.fine("Selected audio track, ${track.label}");
     // Keep the manifest id: native setAudioTrack matches it to ExoPlayer's audio group index.

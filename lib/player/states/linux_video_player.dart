@@ -41,6 +41,7 @@ class LinuxVideoPlayerCubit extends MediaPlayerCubit<VideoPlayerState> {
   StreamSubscription? _errorSub;
   StreamSubscription? _widthSub;
   StreamSubscription? _heightSub;
+  StreamSubscription? _tracksSub;
 
   Duration _position = Duration.zero;
   Duration _duration = const Duration(milliseconds: 1);
@@ -57,6 +58,8 @@ class LinuxVideoPlayerCubit extends MediaPlayerCubit<VideoPlayerState> {
   LinuxVideoSources? _sources;
   WebAdaptivePlayer? _webAdaptivePlayer;
   Map<String, String> _dashAudioLabels = {};
+  String? _preferredAudioLang;
+  bool _defaultAudioApplied = false;
   bool _changingQuality = false;
   bool _manualManifestQuality = false;
   bool _externalVideoSelected = false;
@@ -148,6 +151,9 @@ class LinuxVideoPlayerCubit extends MediaPlayerCubit<VideoPlayerState> {
     });
     _widthSub = mkPlayer.stream.width.listen((_) => _updateAspect());
     _heightSub = mkPlayer.stream.height.listen((_) => _updateAspect());
+    _tracksSub = mkPlayer.stream.tracks.listen(
+      (_) => unawaited(_selectOriginalAudio()),
+    );
   }
 
   void _setWakelock(bool on) {
@@ -212,6 +218,7 @@ class LinuxVideoPlayerCubit extends MediaPlayerCubit<VideoPlayerState> {
     _errorSub?.cancel();
     _widthSub?.cancel();
     _heightSub?.cancel();
+    _tracksSub?.cancel();
     final webAdaptivePlayer = _webAdaptivePlayer;
     _webAdaptivePlayer = null;
     if (webAdaptivePlayer == null) {
@@ -229,6 +236,8 @@ class LinuxVideoPlayerCubit extends MediaPlayerCubit<VideoPlayerState> {
     _resumeSubtitle = null;
     _sources = null;
     _dashAudioLabels = {};
+    _preferredAudioLang = null;
+    _defaultAudioApplied = false;
     _changingQuality = false;
     _externalVideoSelected = false;
     _initialDashCodec = null;
@@ -281,8 +290,8 @@ class LinuxVideoPlayerCubit extends MediaPlayerCubit<VideoPlayerState> {
       return;
     }
     final stream = sources.initial;
-    final audioLabels = video.hlsUrl == null && useDash && video.dashUrl != null
-        ? loadDashAudioLabels(
+    final dashAudio = video.hlsUrl == null && useDash && video.dashUrl != null
+        ? loadDashAudioTracks(
             service.httpClient,
             stream.url,
             headers: stream.headers,
@@ -312,9 +321,15 @@ class LinuxVideoPlayerCubit extends MediaPlayerCubit<VideoPlayerState> {
     _sources = sources;
     _captions = video.captions;
     _restoreSubtitle();
-    if (audioLabels != null) {
-      final labels = await audioLabels;
-      if (identical(sources, _sources)) _dashAudioLabels = labels;
+    if (dashAudio != null) {
+      final tracks = await dashAudio;
+      if (identical(sources, _sources)) {
+        _dashAudioLabels = dashAudioLabels(tracks);
+        _preferredAudioLang = preferredDashAudioLanguage(tracks);
+        await _selectOriginalAudio();
+      }
+    } else {
+      await _selectOriginalAudio();
     }
   }
 
@@ -577,6 +592,29 @@ class LinuxVideoPlayerCubit extends MediaPlayerCubit<VideoPlayerState> {
     }
   }
 
+  Future<void> _selectOriginalAudio() async {
+    if (_defaultAudioApplied || _webAdaptivePlayer != null) return;
+    final tracks = _audioTracks;
+    if (tracks.isEmpty) return;
+    final preferred = _preferredAudioLang;
+    final target =
+        tracks.where((e) => isOriginalAudio(e.label)).firstOrNull ??
+        (preferred == null
+            ? null
+            : tracks
+                  .where(
+                    (e) =>
+                        audioTrackName(e.track.language)?.toLowerCase() ==
+                        preferred,
+                  )
+                  .firstOrNull);
+    if (target == null) return;
+    _defaultAudioApplied = true;
+    if (mkPlayer.state.track.audio != target.track) {
+      await mkPlayer.setAudioTrack(target.track);
+    }
+  }
+
   @override
   Future<void> selectAudioTrack(int index) async {
     final adaptivePlayer = _webAdaptivePlayer;
@@ -586,6 +624,7 @@ class LinuxVideoPlayerCubit extends MediaPlayerCubit<VideoPlayerState> {
     }
     final tracks = _audioTracks;
     if (index < 0 || index >= tracks.length) return;
+    _defaultAudioApplied = true;
     final entry = tracks[index];
     await mkPlayer.setAudioTrack(entry.track);
     _log.fine('Selected audio track: ${entry.label}');
