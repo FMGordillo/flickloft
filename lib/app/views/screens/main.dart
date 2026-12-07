@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:clipious/app/views/components/player_placeholder.dart';
 import 'package:clipious/player/views/components/player.dart';
+import 'package:clipious/player/views/components/player_keyboard_shortcuts.dart';
 
 import '../../../player/states/player.dart';
 import '../../../player/views/components/mini_player_aware.dart';
@@ -48,7 +49,7 @@ class MainScreen extends StatelessWidget {
                 right: playerHorizontalPosition.width,
                 child: SafeArea(child: const PlayerPlaceHolder()),
               ),
-              Player(constraints.maxHeight),
+              PlayerKeyboardShortcuts(child: Player(constraints.maxHeight)),
               if (globalLoading)
                 Positioned(
                   child: Container(
