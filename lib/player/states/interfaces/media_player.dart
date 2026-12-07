@@ -151,6 +151,25 @@ abstract class MediaPlayerCubit<T extends MediaPlayerState> extends Cubit<T> {
 
   int selectedSubtitle();
 
+  // The native players place the Off entry at different positions.
+  int get subtitleOffIndex => -1;
+
+  bool get subtitlesEnabled {
+    final selected = selectedSubtitle();
+    final off = subtitleOffIndex;
+    return off >= 0 && selected >= 0 && selected != off;
+  }
+
+  @protected
+  int subtitleToggleIndex(String preferred) {
+    final off = subtitleOffIndex;
+    if (off < 0 || subtitlesEnabled) return off;
+    final match = getSubtitles().indexOf(preferred);
+    return match >= 0 && match != off ? match : (off == 0 ? 1 : 0);
+  }
+
+  Future<void> toggleSubtitles() async {}
+
   selectVideoTrack(int index);
 
   selectAudioTrack(int index);
