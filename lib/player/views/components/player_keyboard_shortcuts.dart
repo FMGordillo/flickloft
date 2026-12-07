@@ -101,6 +101,8 @@ class _PlayerKeyboardShortcutsState extends State<PlayerKeyboardShortcuts> {
         );
       case LogicalKeyboardKey.keyM:
         player.setMuted(!player.state.muted);
+      case LogicalKeyboardKey.keyC:
+        player.toggleSubtitles();
       default:
         return KeyEventResult.ignored;
     }

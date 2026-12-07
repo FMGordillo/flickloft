@@ -105,6 +105,16 @@ void main() {
       await tester.sendKeyEvent(LogicalKeyboardKey.keyM);
       expect(player.state.mediaCommand?.type, MediaCommandType.mute);
 
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.keyC);
+      final captions = player.state.mediaCommand;
+      expect(captions?.type, MediaCommandType.toggleSubtitles);
+      await tester.sendKeyRepeatEvent(LogicalKeyboardKey.keyC);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.keyC);
+      expect(player.state.mediaCommand, same(captions));
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyC);
+      expect(player.state.mediaCommand?.type, MediaCommandType.toggleSubtitles);
+      expect(player.state.mediaCommand, isNot(same(captions)));
+
       buttonFocus.requestFocus();
       await tester.pump();
       await tester.sendKeyEvent(LogicalKeyboardKey.space);

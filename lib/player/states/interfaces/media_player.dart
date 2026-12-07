@@ -118,6 +118,9 @@ abstract class MediaPlayerCubit<T extends MediaPlayerState> extends Cubit<T> {
           ),
         );
         break;
+      case MediaCommandType.toggleSubtitles:
+        toggleSubtitles();
+        break;
       case MediaCommandType.enterFullScreen:
         onEnterFullScreen();
         break;
