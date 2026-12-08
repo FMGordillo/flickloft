@@ -383,7 +383,7 @@ class TVSettingsScreen extends StatelessWidget {
                   ),
                   SettingsTitle(title: locals.about),
                   SettingsTile(
-                    title: '${locals.name}: ${state.packageInfo.appName}',
+                    title: '${locals.name}: $appName',
                     description:
                         '${locals.package}: ${state.packageInfo.packageName}',
                     onSelected: (context) {},
