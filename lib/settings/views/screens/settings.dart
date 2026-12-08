@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:clipious/l10n/generated/app_localizations.dart';
 import 'package:clipious/app/states/app.dart';
+import 'package:clipious/globals.dart' show appName;
 import 'package:clipious/router.dart';
 import 'package:clipious/utils/views/components/bug_report_dialog.dart';
 import 'package:clipious/utils/views/components/app_icon.dart';
@@ -185,9 +186,7 @@ class SettingsScreen extends StatelessWidget {
                     ),
                     SettingsTile(
                       leading: const Icon(Icons.badge_outlined),
-                      title: Text(
-                        '${locals.name}: ${state.packageInfo.appName}',
-                      ),
+                      title: Text('${locals.name}: $appName'),
                       description: Text(
                         '${locals.package}: ${state.packageInfo.packageName}',
                       ),
