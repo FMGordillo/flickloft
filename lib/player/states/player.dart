@@ -1342,6 +1342,9 @@ sealed class PlayerState with _$PlayerState {
   bool get hasVideo =>
       currentlyPlaying != null || offlineCurrentlyPlaying != null;
 
+  bool get isExpanded =>
+      hasVideo && !isMini && !isHidden && !isClosing && !isPip;
+
   bool get hasQueue => offlineVideos.length > 1 || videos.length > 1;
 
   const PlayerState._();

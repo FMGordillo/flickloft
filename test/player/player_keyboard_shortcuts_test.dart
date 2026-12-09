@@ -1,4 +1,5 @@
 import 'package:flickloft/app/states/app.dart';
+import 'package:flickloft/app/views/components/browse_keyboard_shortcuts.dart';
 import 'package:flickloft/globals.dart';
 import 'package:flickloft/home/models/db/home_layout.dart';
 import 'package:flickloft/player/models/media_command.dart';
@@ -27,6 +28,121 @@ class _Player extends TestPlayerCubit {
 }
 
 void main() {
+  testWidgets(
+    'Vim keys navigate a nested route without intercepting text or the player',
+    (tester) async {
+      db = await SembastSqfDb.createInMemory();
+      final app = TestAppCubit(AppState(0, null, HomeLayout()));
+      final settings = TestSettingsCubit(SettingsState.init(), app);
+      final player = _Player(
+        PlayerState.init(
+          [],
+        ).copyWith(currentlyPlaying: const Video(videoId: 'video')),
+        settings,
+      );
+      addTearDown(app.close);
+      addTearDown(settings.close);
+      addTearDown(player.close);
+      player.showMiniPlayer();
+
+      final top = FocusNode();
+      final bottom = FocusNode();
+      final right = FocusNode();
+      final input = FocusNode();
+      for (final node in [top, bottom, right, input]) {
+        addTearDown(node.dispose);
+      }
+      var searches = 0;
+      var activations = 0;
+      await tester.pumpWidget(
+        BlocProvider<PlayerCubit>.value(
+          value: player,
+          child: MaterialApp(
+            home: BrowseKeyboardShortcuts(
+              onSearch: () => searches++,
+              child: Navigator(
+                onGenerateRoute: (_) => MaterialPageRoute<void>(
+                  builder: (_) => Scaffold(
+                    body: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        TextButton(
+                          focusNode: top,
+                          onPressed: () {},
+                          child: const Text('Top'),
+                        ),
+                        Row(
+                          children: [
+                            TextButton(
+                              focusNode: bottom,
+                              onPressed: () => activations++,
+                              child: const Text('Bottom'),
+                            ),
+                            TextButton(
+                              focusNode: right,
+                              onPressed: () {},
+                              child: const Text('Right'),
+                            ),
+                          ],
+                        ),
+                        TextField(focusNode: input),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      Future<void> press(LogicalKeyboardKey key, {String? character}) async {
+        await tester.sendKeyEvent(key, character: character);
+        await tester.pump();
+      }
+
+      await press(LogicalKeyboardKey.keyJ);
+      expect(top.hasPrimaryFocus, isTrue);
+      await press(LogicalKeyboardKey.keyJ);
+      expect(bottom.hasPrimaryFocus, isTrue);
+      await press(LogicalKeyboardKey.enter);
+      expect(activations, 1);
+      await press(LogicalKeyboardKey.keyL);
+      expect(right.hasPrimaryFocus, isTrue);
+      await press(LogicalKeyboardKey.keyH);
+      expect(bottom.hasPrimaryFocus, isTrue);
+      await press(LogicalKeyboardKey.keyK);
+      expect(top.hasPrimaryFocus, isTrue);
+      await press(LogicalKeyboardKey.slash, character: '/');
+      expect(searches, 1);
+
+      input.requestFocus();
+      await tester.pump();
+      expect(
+        await tester.sendKeyEvent(LogicalKeyboardKey.keyK, character: 'k'),
+        isFalse,
+      );
+      expect(
+        await tester.sendKeyEvent(LogicalKeyboardKey.slash, character: '/'),
+        isFalse,
+      );
+      expect(input.hasPrimaryFocus, isTrue);
+      expect(searches, 1);
+
+      top.requestFocus();
+      player.showBigPlayer();
+      await tester.pump();
+      await press(LogicalKeyboardKey.keyJ);
+      await press(LogicalKeyboardKey.slash, character: '/');
+      expect(top.hasPrimaryFocus, isTrue);
+      expect(searches, 1);
+    },
+    variant: TargetPlatformVariant.only(
+      kIsWeb ? TargetPlatform.android : TargetPlatform.linux,
+    ),
+  );
+
   testWidgets(
     'takes focus when expanded and limits shortcuts to the player',
     (tester) async {

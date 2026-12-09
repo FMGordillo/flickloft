@@ -1,6 +1,6 @@
+import 'package:flickloft/globals.dart';
 import 'package:flickloft/player/states/interfaces/media_player.dart';
 import 'package:flickloft/player/states/player.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -22,30 +22,16 @@ class _PlayerKeyboardShortcutsState extends State<PlayerKeyboardShortcuts> {
     onKeyEvent: _handleKey,
   );
 
-  bool get _supported =>
-      kIsWeb ||
-      switch (defaultTargetPlatform) {
-        TargetPlatform.linux ||
-        TargetPlatform.macOS ||
-        TargetPlatform.windows => true,
-        _ => false,
-      };
-
-  bool _active(PlayerState state) =>
-      state.hasVideo &&
-      !state.isMini &&
-      !state.isHidden &&
-      !state.isClosing &&
-      !state.isPip;
-
   @override
   void initState() {
     super.initState();
-    if (_supported) _updateFocus(context.read<PlayerCubit>().state);
+    if (supportsKeyboardShortcuts) {
+      _updateFocus(context.read<PlayerCubit>().state);
+    }
   }
 
   void _updateFocus(PlayerState state) {
-    if (_active(state)) {
+    if (state.isExpanded) {
       _focus.requestFocus();
     } else {
       _focus.unfocus(disposition: UnfocusDisposition.previouslyFocusedChild);
@@ -55,7 +41,7 @@ class _PlayerKeyboardShortcutsState extends State<PlayerKeyboardShortcuts> {
   KeyEventResult _handleKey(FocusNode node, KeyEvent event) {
     final player = context.read<PlayerCubit>();
     final keyboard = HardwareKeyboard.instance;
-    if (!_active(player.state) ||
+    if (!player.state.isExpanded ||
         keyboard.isControlPressed ||
         keyboard.isAltPressed ||
         keyboard.isMetaPressed ||
@@ -111,10 +97,11 @@ class _PlayerKeyboardShortcutsState extends State<PlayerKeyboardShortcuts> {
 
   @override
   Widget build(BuildContext context) {
-    if (!_supported) return widget.child;
+    if (!supportsKeyboardShortcuts) return widget.child;
 
     return BlocListener<PlayerCubit, PlayerState>(
-      listenWhen: (previous, current) => _active(previous) != _active(current),
+      listenWhen: (previous, current) =>
+          previous.isExpanded != current.isExpanded,
       listener: (context, state) => _updateFocus(state),
       child: FocusScope.withExternalFocusNode(
         focusScopeNode: _focus,
