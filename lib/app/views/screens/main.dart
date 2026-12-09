@@ -1,6 +1,4 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:flickloft/app/views/components/browse_keyboard_shortcuts.dart';
-import 'package:flickloft/router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flickloft/app/views/components/player_placeholder.dart';
@@ -38,24 +36,12 @@ class MainScreen extends StatelessWidget {
           color: colors.surface,
           child: Stack(
             children: [
-              Positioned(
+              const Positioned(
                 top: 0,
                 left: 0,
                 right: 0,
                 bottom: 0,
-                child: MiniPlayerAware(
-                  child: AutoRouter(
-                    builder: (context, child) => BrowseKeyboardShortcuts(
-                      onSearch: () {
-                        final router = AutoRouter.of(context);
-                        if (router.current.name != SearchRoute.name) {
-                          router.push(SearchRoute());
-                        }
-                      },
-                      child: child,
-                    ),
-                  ),
-                ),
+                child: MiniPlayerAware(child: AutoRouter()),
               ),
               Positioned(
                 left: playerHorizontalPosition.width,

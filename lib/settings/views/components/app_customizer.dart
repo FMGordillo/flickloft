@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flickloft/l10n/generated/app_localizations.dart';
 import 'package:flickloft/home/models/db/home_layout.dart';
+import 'package:flickloft/globals.dart';
 
 import '../../states/app_customizer.dart';
 import '../../states/settings.dart';
@@ -65,6 +66,26 @@ class AppCustomizer extends StatelessWidget {
                           child: Text(source.getLabel(locals)),
                         ),
                       ),
+                      if (supportsKeyboardShortcuts) ...[
+                        IconButton(
+                          tooltip: WidgetsLocalizations.of(
+                            context,
+                          ).reorderItemUp,
+                          onPressed: index > 0
+                              ? () => appLayout.reorder(index, index - 1)
+                              : null,
+                          icon: const Icon(Icons.arrow_upward),
+                        ),
+                        IconButton(
+                          tooltip: WidgetsLocalizations.of(
+                            context,
+                          ).reorderItemDown,
+                          onPressed: index + 1 < state.length
+                              ? () => appLayout.reorder(index, index + 1)
+                              : null,
+                          icon: const Icon(Icons.arrow_downward),
+                        ),
+                      ],
                       ReorderableDragStartListener(
                         index: index,
                         child: Padding(

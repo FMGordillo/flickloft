@@ -1,3 +1,4 @@
+import 'package:flickloft/app/views/components/keyboard_shortcut_help.dart';
 import 'package:flickloft/globals.dart';
 import 'package:flickloft/player/states/player.dart';
 import 'package:flickloft/videos/views/components/video_in_list.dart';
@@ -44,17 +45,29 @@ class _BrowseKeyboardShortcutsState extends State<BrowseKeyboardShortcuts> {
       includeSemantics: false,
       onKeyEvent: (_, event) {
         final focused = FocusManager.instance.primaryFocus;
-        if (focused?.context?.findAncestorWidgetOfExactType<EditableText>() !=
-                null ||
-            context.read<PlayerCubit>().state.isExpanded) {
+        final focusedContext = focused?.context;
+        if (focusedContext == null ||
+            focusedContext.findAncestorWidgetOfExactType<EditableText>() !=
+                null) {
           return KeyEventResult.ignored;
         }
 
         final keyboard = HardwareKeyboard.instance;
-        if (const CharacterActivator(
-          '/',
-          includeRepeats: false,
-        ).accepts(event, keyboard)) {
+        if (keyboardHelpShortcut.accepts(event, keyboard) &&
+            Navigator.maybeOf(focusedContext) != null) {
+          showKeyboardShortcutHelp(focusedContext);
+          return KeyEventResult.handled;
+        }
+
+        final inPopup = ModalRoute.of(focusedContext) is PopupRoute;
+        if (!inPopup && context.read<PlayerCubit>().state.isExpanded) {
+          return KeyEventResult.ignored;
+        }
+        if (!inPopup &&
+            const CharacterActivator(
+              '/',
+              includeRepeats: false,
+            ).accepts(event, keyboard)) {
           widget.onSearch();
           return KeyEventResult.handled;
         }

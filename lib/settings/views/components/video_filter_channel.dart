@@ -1,4 +1,5 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:flickloft/globals.dart';
 import 'package:flickloft/router.dart';
 import 'package:flickloft/settings/states/video_filter.dart';
 import 'package:flickloft/settings/states/video_filter_channel.dart';
@@ -116,9 +117,24 @@ class VideoFilterChannel extends StatelessWidget {
                         },
                       ),
                     ],
-                    child: InkWell(
-                      onTap: () => editFilter(context, filter: e),
-                      child: VideoFilterItem(filter: e),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: InkWell(
+                            onTap: () => editFilter(context, filter: e),
+                            child: VideoFilterItem(filter: e),
+                          ),
+                        ),
+                        if (supportsKeyboardShortcuts)
+                          IconButton(
+                            tooltip: locals.delete,
+                            onPressed: () async {
+                              await cubit.deleteFilter(e);
+                              filterCubit.refreshFilters();
+                            },
+                            icon: const Icon(Icons.delete),
+                          ),
+                      ],
                     ),
                   ),
                 ),

@@ -98,6 +98,12 @@ class HistoryView extends StatelessWidget {
                                     child: HistoryVideoView(
                                       key: ValueKey(state.items[index]),
                                       videoId: state.items[index],
+                                      onRemove: supportsKeyboardShortcuts
+                                          ? () =>
+                                                historyCubit.removeFromHistory(
+                                                  state.items[index],
+                                                )
+                                          : null,
                                     ),
                                   ),
                           ),

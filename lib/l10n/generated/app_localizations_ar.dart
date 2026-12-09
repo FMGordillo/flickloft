@@ -1268,4 +1268,19 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get referToInvidiousWebsiteForHostingInstructions =>
       'Refer to Invidious website for instructions on how to host invidious';
+
+  @override
+  String get keyboardShortcuts => 'Keyboard shortcuts';
+
+  @override
+  String get browsingShortcutGuide =>
+      'H / J / K / L: Move focus left / down / up / right\nTab / Shift+Tab: Move to the next / previous control\nEnter: Activate the focused control\n/: Open search\n?: Open or close this guide';
+
+  @override
+  String get searchShortcutGuide =>
+      'Enter while editing: Run the search and leave the search field\nEsc while editing: Leave the search field without submitting\n/: Return to the search field';
+
+  @override
+  String get playerShortcutGuide =>
+      'Esc: Exit fullscreen or close the expanded player\nSpace / K: Play or pause (Space activates a focused player button)\nLeft / J: Seek backward\nRight / L: Seek forward\nF: Toggle fullscreen\nM: Toggle mute\nC: Toggle captions';
 }

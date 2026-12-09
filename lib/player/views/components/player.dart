@@ -285,12 +285,15 @@ class Player extends StatelessWidget {
                                                 child: MiniPlayer(),
                                               ),
                                             if (isMini)
-                                              GestureDetector(
-                                                onTap: cubit.hide,
-                                                child: const Padding(
-                                                  padding: EdgeInsets.all(8.0),
-                                                  child: Icon(Icons.clear),
-                                                ),
+                                              IconButton(
+                                                visualDensity:
+                                                    VisualDensity.compact,
+                                                tooltip:
+                                                    MaterialLocalizations.of(
+                                                      context,
+                                                    ).closeButtonTooltip,
+                                                onPressed: cubit.hide,
+                                                icon: const Icon(Icons.clear),
                                               ),
                                           ],
                                         ),

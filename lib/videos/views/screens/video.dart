@@ -156,44 +156,43 @@ class VideoScreen extends StatelessWidget {
                                   AnimatedSwitcher(
                                     duration: animationDuration,
                                     child: videoState.downloading
-                                        ? GestureDetector(
-                                            onTap: () =>
-                                                openDownloadManager(context),
-                                            child: Stack(
-                                              alignment: Alignment.center,
-                                              children: [
-                                                IconButton(
-                                                  icon: Icon(
-                                                    Icons.add,
-                                                    color: colorScheme.surface,
-                                                  ),
-                                                  onPressed: () {},
+                                        ? Stack(
+                                            alignment: Alignment.center,
+                                            children: [
+                                              IconButton(
+                                                icon: Icon(
+                                                  Icons.add,
+                                                  color: colorScheme.surface,
                                                 ),
-                                                SizedBox(
-                                                  height: 15,
-                                                  width: 15,
-                                                  child: TweenAnimationBuilder(
-                                                    duration: animationDuration,
-                                                    tween: Tween<double>(
-                                                      begin: 0,
-                                                      end: videoState
-                                                          .downloadProgress,
+                                                onPressed: () =>
+                                                    openDownloadManager(
+                                                      context,
                                                     ),
-                                                    builder: (context, value, child) {
-                                                      return CircularProgressIndicator(
-                                                        value:
-                                                            videoState
-                                                                    .downloadProgress ==
-                                                                0
-                                                            ? null
-                                                            : value,
-                                                        strokeWidth: 2,
-                                                      );
-                                                    },
+                                              ),
+                                              SizedBox(
+                                                height: 15,
+                                                width: 15,
+                                                child: TweenAnimationBuilder(
+                                                  duration: animationDuration,
+                                                  tween: Tween<double>(
+                                                    begin: 0,
+                                                    end: videoState
+                                                        .downloadProgress,
                                                   ),
+                                                  builder: (context, value, child) {
+                                                    return CircularProgressIndicator(
+                                                      value:
+                                                          videoState
+                                                                  .downloadProgress ==
+                                                              0
+                                                          ? null
+                                                          : value,
+                                                      strokeWidth: 2,
+                                                    );
+                                                  },
                                                 ),
-                                              ],
-                                            ),
+                                              ),
+                                            ],
                                           )
                                         : Stack(
                                             children: [

@@ -254,7 +254,8 @@ class VideoFilterSetupScreen extends StatelessWidget {
                                             e,
                                           ) ??
                                           false;
-                                      return GestureDetector(
+                                      return InkWell(
+                                        customBorder: const CircleBorder(),
                                         onTap: () => cubit.toggleDay(e),
                                         child: AnimatedContainer(
                                           padding: const EdgeInsets.all(8),

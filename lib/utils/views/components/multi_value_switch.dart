@@ -24,12 +24,13 @@ class MultiValueSwitch extends StatelessWidget {
     var colors = Theme.of(context).colorScheme;
     final isLeft = position == MultiValueSwitchPosition.left;
     final isRight = position == MultiValueSwitchPosition.right;
-    return GestureDetector(
+    return InkWell(
+      borderRadius: BorderRadius.circular(15),
       onTap: () => onChange(
         isLeft ? MultiValueSwitchPosition.right : MultiValueSwitchPosition.left,
       ),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 0, vertical: 2),
+      child: Ink(
+        padding: const EdgeInsets.symmetric(vertical: 2),
         decoration: BoxDecoration(
           color: colors.secondaryContainer,
           borderRadius: BorderRadius.circular(15),

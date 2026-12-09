@@ -46,8 +46,10 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 - Return YouTube dislikes
 
 On desktop and web, **H/J/K/L** move keyboard focus left/down/up/right,
-**Enter** activates the focused control, and **/** opens search. These
-navigation shortcuts do not run while typing or while the player is expanded.
+**Enter** activates the focused control, and **/** opens search or returns to
+the search field. In the search field, **Esc** leaves it and **Enter** submits
+and leaves it. Browsing shortcuts do not run while typing or in the expanded
+player. Press **?** for the shortcut guide; close it with **?** or **Esc**.
 
 While the player is expanded on desktop or web: **Esc** exits fullscreen or
 closes the player, **Space/K** plays or pauses, **Left/J** and **Right/L** seek
