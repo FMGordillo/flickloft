@@ -161,6 +161,7 @@ class AppRouter extends RootStackRouter {
             AutoRoute(page: TvTimePickerRoute.page),
             AutoRoute(page: TvPlainTextRoute.page),
             AutoRoute(page: TvAddServerRoute.page),
+            if (kIsWeb) RedirectRoute(path: '*', redirectTo: mainPath),
           ]
         : [
             AutoRoute(
