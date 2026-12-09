@@ -1,9 +1,9 @@
-import 'package:clipious/videos/models/video.dart';
+import 'package:flickloft/videos/models/video.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:clipious/l10n/generated/app_localizations.dart';
-import 'package:clipious/comments/states/comments.dart';
-import 'package:clipious/comments/views/components/comment.dart';
+import 'package:flickloft/l10n/generated/app_localizations.dart';
+import 'package:flickloft/comments/states/comments.dart';
+import 'package:flickloft/comments/views/components/comment.dart';
 
 class CommentsView extends StatelessWidget {
   final Video video;

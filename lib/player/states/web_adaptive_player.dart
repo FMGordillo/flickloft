@@ -1,6 +1,6 @@
 import 'dart:js_interop';
 
-import 'package:clipious/player/models/track_labels.dart';
+import 'package:flickloft/player/models/track_labels.dart';
 import 'package:media_kit/media_kit.dart';
 
 @JS('shaka')

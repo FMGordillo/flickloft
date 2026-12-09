@@ -1,12 +1,12 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:clipious/l10n/generated/app_localizations.dart';
-import 'package:clipious/app/states/app.dart';
-import 'package:clipious/globals.dart';
-import 'package:clipious/home/models/db/home_layout.dart';
-import 'package:clipious/home/states/home.dart';
-import 'package:clipious/router.dart';
+import 'package:flickloft/l10n/generated/app_localizations.dart';
+import 'package:flickloft/app/states/app.dart';
+import 'package:flickloft/globals.dart';
+import 'package:flickloft/home/models/db/home_layout.dart';
+import 'package:flickloft/home/states/home.dart';
+import 'package:flickloft/router.dart';
 
 import '../../../utils/views/components/app_icon.dart';
 

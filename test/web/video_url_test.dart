@@ -2,15 +2,15 @@
 library;
 
 import 'package:auto_route/auto_route.dart';
-import 'package:clipious/app/states/app.dart';
-import 'package:clipious/globals.dart';
-import 'package:clipious/home/models/db/home_layout.dart';
-import 'package:clipious/main.dart';
-import 'package:clipious/player/states/player.dart';
-import 'package:clipious/router.dart';
-import 'package:clipious/settings/states/settings.dart';
-import 'package:clipious/utils/sembast_sqflite_database.dart';
-import 'package:clipious/videos/views/screens/video.dart';
+import 'package:flickloft/app/states/app.dart';
+import 'package:flickloft/globals.dart';
+import 'package:flickloft/home/models/db/home_layout.dart';
+import 'package:flickloft/main.dart';
+import 'package:flickloft/player/states/player.dart';
+import 'package:flickloft/router.dart';
+import 'package:flickloft/settings/states/settings.dart';
+import 'package:flickloft/utils/sembast_sqflite_database.dart';
+import 'package:flickloft/videos/views/screens/video.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';

@@ -1,12 +1,12 @@
 import 'package:bloc/bloc.dart';
-import 'package:clipious/videos/models/video.dart';
+import 'package:flickloft/videos/models/video.dart';
 import 'package:easy_debounce/easy_debounce.dart';
 import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:clipious/globals.dart';
-import 'package:clipious/search/models/db/search_history_item.dart';
-import 'package:clipious/search/models/search_sort_by.dart';
-import 'package:clipious/search/states/search_filter.dart';
+import 'package:flickloft/globals.dart';
+import 'package:flickloft/search/models/db/search_history_item.dart';
+import 'package:flickloft/search/models/search_sort_by.dart';
+import 'package:flickloft/search/states/search_filter.dart';
 
 import '../../channels/models/channel.dart';
 import '../../playlists/models/playlist.dart';

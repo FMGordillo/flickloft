@@ -3,7 +3,7 @@ library;
 
 import 'dart:js_interop';
 
-import 'package:clipious/player/states/web_adaptive_player.dart';
+import 'package:flickloft/player/states/web_adaptive_player.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:media_kit/media_kit.dart';
 

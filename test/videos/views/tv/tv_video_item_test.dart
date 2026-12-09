@@ -2,12 +2,12 @@ import 'package:flutter/gestures.dart' show kLongPressTimeout;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:clipious/globals.dart';
-import 'package:clipious/l10n/generated/app_localizations.dart';
-import 'package:clipious/settings/models/db/server.dart';
-import 'package:clipious/utils/sembast_sqflite_database.dart';
-import 'package:clipious/videos/models/video.dart';
-import 'package:clipious/videos/views/tv/components/video_item.dart';
+import 'package:flickloft/globals.dart';
+import 'package:flickloft/l10n/generated/app_localizations.dart';
+import 'package:flickloft/settings/models/db/server.dart';
+import 'package:flickloft/utils/sembast_sqflite_database.dart';
+import 'package:flickloft/videos/models/video.dart';
+import 'package:flickloft/videos/views/tv/components/video_item.dart';
 
 import '../../../globals.dart';
 

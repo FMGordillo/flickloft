@@ -1,7 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
-import 'package:clipious/globals.dart';
-import 'package:clipious/router.dart';
+import 'package:flickloft/globals.dart';
+import 'package:flickloft/router.dart';
 
 import '../../../../utils.dart';
 

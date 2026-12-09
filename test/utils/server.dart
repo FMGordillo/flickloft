@@ -1,6 +1,6 @@
-import 'package:clipious/globals.dart';
-import 'package:clipious/settings/models/db/server.dart';
-import 'package:clipious/utils/sembast_sqflite_database.dart';
+import 'package:flickloft/globals.dart';
+import 'package:flickloft/settings/models/db/server.dart';
+import 'package:flickloft/utils/sembast_sqflite_database.dart';
 
 import '../globals.dart';
 

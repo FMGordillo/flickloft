@@ -1,10 +1,10 @@
 import 'package:bloc/bloc.dart';
-import 'package:clipious/downloads/states/download_manager.dart';
-import 'package:clipious/videos/models/video.dart';
+import 'package:flickloft/downloads/states/download_manager.dart';
+import 'package:flickloft/videos/models/video.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:clipious/extensions.dart';
-import 'package:clipious/globals.dart';
-import 'package:clipious/videos/models/adaptive_format.dart';
+import 'package:flickloft/extensions.dart';
+import 'package:flickloft/globals.dart';
+import 'package:flickloft/videos/models/adaptive_format.dart';
 
 part 'download_modal_sheet.freezed.dart';
 

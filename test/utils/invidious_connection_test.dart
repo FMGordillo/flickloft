@@ -1,14 +1,14 @@
 import 'dart:io';
 
-import 'package:clipious/globals.dart' as globals;
-import 'package:clipious/service.dart';
-import 'package:clipious/settings/models/db/server.dart';
-import 'package:clipious/settings/models/db/settings.dart';
-import 'package:clipious/settings/models/errors/invidious_service_error.dart';
-import 'package:clipious/settings/models/errors/server_already_exists.dart';
-import 'package:clipious/settings/models/errors/unreacheable_server.dart';
-import 'package:clipious/settings/states/add_server.dart';
-import 'package:clipious/utils/sembast_sqflite_database.dart';
+import 'package:flickloft/globals.dart' as globals;
+import 'package:flickloft/service.dart';
+import 'package:flickloft/settings/models/db/server.dart';
+import 'package:flickloft/settings/models/db/settings.dart';
+import 'package:flickloft/settings/models/errors/invidious_service_error.dart';
+import 'package:flickloft/settings/models/errors/server_already_exists.dart';
+import 'package:flickloft/settings/models/errors/unreacheable_server.dart';
+import 'package:flickloft/settings/states/add_server.dart';
+import 'package:flickloft/utils/sembast_sqflite_database.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const stats = '{"software":{"name":"invidious"}}';

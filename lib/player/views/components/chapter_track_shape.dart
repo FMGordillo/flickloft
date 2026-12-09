@@ -1,4 +1,4 @@
-import 'package:clipious/videos/models/chapter.dart';
+import 'package:flickloft/videos/models/chapter.dart';
 import 'package:flutter/material.dart';
 
 /// Slider track that also draws a tick at the start of each chapter.

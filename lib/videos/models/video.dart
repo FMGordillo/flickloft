@@ -1,8 +1,8 @@
-import 'package:clipious/settings/models/db/server.dart';
-import 'package:clipious/settings/models/db/video_filter.dart';
-import 'package:clipious/utils/models/sharelink.dart';
-import 'package:clipious/videos/models/chapter.dart';
-import 'package:clipious/videos/models/ided_video.dart';
+import 'package:flickloft/settings/models/db/server.dart';
+import 'package:flickloft/settings/models/db/video_filter.dart';
+import 'package:flickloft/utils/models/sharelink.dart';
+import 'package:flickloft/videos/models/chapter.dart';
+import 'package:flickloft/videos/models/ided_video.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../../utils/models/image_object.dart';

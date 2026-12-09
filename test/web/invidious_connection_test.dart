@@ -3,13 +3,13 @@ library;
 
 import 'dart:async';
 
-import 'package:clipious/channels/states/channel.dart';
-import 'package:clipious/globals.dart';
-import 'package:clipious/service.dart';
-import 'package:clipious/settings/models/db/server.dart';
-import 'package:clipious/settings/models/errors/unreacheable_server.dart';
-import 'package:clipious/settings/states/add_server.dart';
-import 'package:clipious/utils/sembast_sqflite_database.dart';
+import 'package:flickloft/channels/states/channel.dart';
+import 'package:flickloft/globals.dart';
+import 'package:flickloft/service.dart';
+import 'package:flickloft/settings/models/db/server.dart';
+import 'package:flickloft/settings/models/errors/unreacheable_server.dart';
+import 'package:flickloft/settings/states/add_server.dart';
+import 'package:flickloft/utils/sembast_sqflite_database.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart';
 import 'package:http/testing.dart';

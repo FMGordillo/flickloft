@@ -1,5 +1,5 @@
-import 'package:clipious/player/views/components/chapter_track_shape.dart';
-import 'package:clipious/videos/models/chapter.dart';
+import 'package:flickloft/player/views/components/chapter_track_shape.dart';
+import 'package:flickloft/videos/models/chapter.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

@@ -1,13 +1,13 @@
-import 'package:clipious/videos/models/ided_video.dart';
-import 'package:clipious/videos/models/video.dart';
+import 'package:flickloft/videos/models/ided_video.dart';
+import 'package:flickloft/videos/models/video.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:clipious/l10n/generated/app_localizations.dart';
-import 'package:clipious/utils.dart';
-import 'package:clipious/utils/states/item_list.dart';
-import 'package:clipious/utils/views/components/placeholders.dart';
-import 'package:clipious/utils/views/components/top_loading.dart';
-import 'package:clipious/videos/views/components/video_in_list.dart';
+import 'package:flickloft/l10n/generated/app_localizations.dart';
+import 'package:flickloft/utils.dart';
+import 'package:flickloft/utils/states/item_list.dart';
+import 'package:flickloft/utils/views/components/placeholders.dart';
+import 'package:flickloft/utils/views/components/top_loading.dart';
+import 'package:flickloft/videos/views/components/video_in_list.dart';
 
 // import 'package:pull_to_refresh/pull_to_refresh.dart';
 

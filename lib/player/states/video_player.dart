@@ -1,17 +1,17 @@
 import 'dart:async';
 
-import 'package:clipious/player/models/dash_audio_track.dart';
-import 'package:clipious/player/models/track_labels.dart';
-import 'package:clipious/videos/models/ided_video.dart';
+import 'package:flickloft/player/models/dash_audio_track.dart';
+import 'package:flickloft/player/models/track_labels.dart';
+import 'package:flickloft/videos/models/ided_video.dart';
 import 'package:easy_debounce/easy_throttle.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:clipious/downloads/models/downloaded_video.dart';
-import 'package:clipious/extensions.dart';
-import 'package:clipious/player/models/media_event.dart';
-import 'package:clipious/settings/states/settings.dart';
+import 'package:flickloft/downloads/models/downloaded_video.dart';
+import 'package:flickloft/extensions.dart';
+import 'package:flickloft/player/models/media_event.dart';
+import 'package:flickloft/settings/states/settings.dart';
 import 'package:logging/logging.dart';
 import 'package:river_player/river_player.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';

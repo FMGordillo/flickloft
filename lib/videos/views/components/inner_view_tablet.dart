@@ -1,10 +1,10 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:clipious/l10n/generated/app_localizations.dart';
-import 'package:clipious/utils/views/components/conditional_wrap.dart';
-import 'package:clipious/videos/models/video.dart';
-import 'package:clipious/videos/views/components/play_button.dart';
+import 'package:flickloft/l10n/generated/app_localizations.dart';
+import 'package:flickloft/utils/views/components/conditional_wrap.dart';
+import 'package:flickloft/videos/models/video.dart';
+import 'package:flickloft/videos/views/components/play_button.dart';
 
 import '../../../player/states/player.dart';
 import '../../../settings/states/settings.dart';

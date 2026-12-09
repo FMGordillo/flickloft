@@ -1,10 +1,10 @@
 import 'dart:async';
 
-import 'package:clipious/videos/models/video.dart';
+import 'package:flickloft/videos/models/video.dart';
 import 'package:flutter/material.dart';
-import 'package:clipious/channels/models/channel_videos.dart';
-import 'package:clipious/globals.dart';
-import 'package:clipious/videos/views/components/video_list.dart';
+import 'package:flickloft/channels/models/channel_videos.dart';
+import 'package:flickloft/globals.dart';
+import 'package:flickloft/videos/views/components/video_list.dart';
 
 import '../../../utils/models/paginated_list.dart';
 import '../../models/channel.dart';

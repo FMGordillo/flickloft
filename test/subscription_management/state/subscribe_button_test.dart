@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:clipious/globals.dart';
-import 'package:clipious/subscription_management/states/subscribe_button.dart';
+import 'package:flickloft/globals.dart';
+import 'package:flickloft/subscription_management/states/subscribe_button.dart';
 
 import '../../utils/server.dart';
 

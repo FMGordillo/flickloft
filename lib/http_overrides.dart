@@ -1,7 +1,7 @@
 import 'dart:io';
 
-import 'package:clipious/globals.dart';
-import 'package:clipious/settings/models/db/settings.dart';
+import 'package:flickloft/globals.dart';
+import 'package:flickloft/settings/models/db/settings.dart';
 
 class MyHttpOverrides extends HttpOverrides {
   @override

@@ -1,15 +1,15 @@
 @TestOn('browser')
 library;
 
-import 'package:clipious/app/states/app.dart';
-import 'package:clipious/globals.dart';
-import 'package:clipious/home/models/db/home_layout.dart';
-import 'package:clipious/service.dart';
-import 'package:clipious/settings/models/db/server.dart';
-import 'package:clipious/settings/states/add_server.dart';
-import 'package:clipious/settings/states/server_settings.dart';
-import 'package:clipious/utils/invidious_web_url.dart';
-import 'package:clipious/utils/sembast_sqflite_database.dart';
+import 'package:flickloft/app/states/app.dart';
+import 'package:flickloft/globals.dart';
+import 'package:flickloft/home/models/db/home_layout.dart';
+import 'package:flickloft/service.dart';
+import 'package:flickloft/settings/models/db/server.dart';
+import 'package:flickloft/settings/states/add_server.dart';
+import 'package:flickloft/settings/states/server_settings.dart';
+import 'package:flickloft/utils/invidious_web_url.dart';
+import 'package:flickloft/utils/sembast_sqflite_database.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../test_app_cubit.dart';

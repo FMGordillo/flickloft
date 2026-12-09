@@ -1,17 +1,17 @@
 import 'dart:async';
 
 import 'package:audio_service/audio_service.dart';
-import 'package:clipious/app/states/app.dart';
-import 'package:clipious/globals.dart';
-import 'package:clipious/home/models/db/home_layout.dart';
-import 'package:clipious/media_handler.dart';
-import 'package:clipious/player/models/media_command.dart';
-import 'package:clipious/player/models/media_event.dart';
-import 'package:clipious/player/states/player.dart';
-import 'package:clipious/settings/states/settings.dart';
-import 'package:clipious/utils/models/image_object.dart';
-import 'package:clipious/utils/sembast_sqflite_database.dart';
-import 'package:clipious/videos/models/video.dart';
+import 'package:flickloft/app/states/app.dart';
+import 'package:flickloft/globals.dart';
+import 'package:flickloft/home/models/db/home_layout.dart';
+import 'package:flickloft/media_handler.dart';
+import 'package:flickloft/player/models/media_command.dart';
+import 'package:flickloft/player/models/media_event.dart';
+import 'package:flickloft/player/states/player.dart';
+import 'package:flickloft/settings/states/settings.dart';
+import 'package:flickloft/utils/models/image_object.dart';
+import 'package:flickloft/utils/sembast_sqflite_database.dart';
+import 'package:flickloft/videos/models/video.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../test_app_cubit.dart';

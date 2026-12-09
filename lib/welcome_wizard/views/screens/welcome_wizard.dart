@@ -1,14 +1,14 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:clipious/l10n/generated/app_localizations.dart';
-import 'package:clipious/app/states/app.dart';
-import 'package:clipious/globals.dart';
-import 'package:clipious/router.dart';
-import 'package:clipious/settings/states/server_list_settings.dart';
-import 'package:clipious/settings/views/components/manager_server_inner.dart';
-import 'package:clipious/utils/views/components/app_icon.dart';
-import 'package:clipious/welcome_wizard/states/welcome_wizard.dart';
+import 'package:flickloft/l10n/generated/app_localizations.dart';
+import 'package:flickloft/app/states/app.dart';
+import 'package:flickloft/globals.dart';
+import 'package:flickloft/router.dart';
+import 'package:flickloft/settings/states/server_list_settings.dart';
+import 'package:flickloft/settings/views/components/manager_server_inner.dart';
+import 'package:flickloft/utils/views/components/app_icon.dart';
+import 'package:flickloft/welcome_wizard/states/welcome_wizard.dart';
 
 import '../../../settings/models/db/server.dart';
 

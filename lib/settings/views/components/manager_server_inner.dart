@@ -1,13 +1,13 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:clipious/router.dart';
-import 'package:clipious/settings/models/errors/cannot_add_server_error.dart';
-import 'package:clipious/settings/models/errors/missing_software_key.dart';
-import 'package:clipious/settings/models/errors/unreacheable_server.dart';
-import 'package:clipious/settings/states/server_list_settings.dart';
-import 'package:clipious/settings/states/settings.dart';
+import 'package:flickloft/router.dart';
+import 'package:flickloft/settings/models/errors/cannot_add_server_error.dart';
+import 'package:flickloft/settings/models/errors/missing_software_key.dart';
+import 'package:flickloft/settings/models/errors/unreacheable_server.dart';
+import 'package:flickloft/settings/states/server_list_settings.dart';
+import 'package:flickloft/settings/states/settings.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:clipious/l10n/generated/app_localizations.dart';
+import 'package:flickloft/l10n/generated/app_localizations.dart';
 import 'package:settings_ui/settings_ui.dart';
 
 import '../../../utils.dart';

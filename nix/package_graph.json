@@ -1,10 +1,10 @@
 {
   "roots": [
-    "clipious"
+    "flickloft"
   ],
   "packages": [
     {
-      "name": "clipious",
+      "name": "flickloft",
       "version": "1.0.1+2",
       "dependencies": [
         "after_layout",

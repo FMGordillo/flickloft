@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:clipious/l10n/generated/app_localizations.dart';
-import 'package:clipious/videos/models/video.dart';
-import 'package:clipious/videos/views/components/video_in_list.dart';
+import 'package:flickloft/l10n/generated/app_localizations.dart';
+import 'package:flickloft/videos/models/video.dart';
+import 'package:flickloft/videos/views/components/video_in_list.dart';
 
 class RecommendedVideos extends StatelessWidget {
   final Video video;

@@ -1,13 +1,13 @@
 import 'dart:async';
 
-import 'package:clipious/downloads/models/downloaded_video.dart';
-import 'package:clipious/globals.dart';
-import 'package:clipious/player/models/media_event.dart';
-import 'package:clipious/player/states/audio_player.dart';
-import 'package:clipious/player/states/interfaces/media_player.dart';
-import 'package:clipious/player/states/linux_stream_url.dart';
-import 'package:clipious/settings/states/settings.dart';
-import 'package:clipious/videos/models/video.dart';
+import 'package:flickloft/downloads/models/downloaded_video.dart';
+import 'package:flickloft/globals.dart';
+import 'package:flickloft/player/models/media_event.dart';
+import 'package:flickloft/player/states/audio_player.dart';
+import 'package:flickloft/player/states/interfaces/media_player.dart';
+import 'package:flickloft/player/states/linux_stream_url.dart';
+import 'package:flickloft/settings/states/settings.dart';
+import 'package:flickloft/videos/models/video.dart';
 import 'package:easy_debounce/easy_throttle.dart';
 import 'package:logging/logging.dart';
 import 'package:media_kit/media_kit.dart';

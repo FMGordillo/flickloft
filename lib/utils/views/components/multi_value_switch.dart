@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:clipious/globals.dart';
+import 'package:flickloft/globals.dart';
 
 enum MultiValueSwitchPosition { left, right }
 

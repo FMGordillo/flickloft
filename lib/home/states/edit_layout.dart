@@ -1,6 +1,6 @@
 import 'package:bloc/bloc.dart';
-import 'package:clipious/globals.dart';
-import 'package:clipious/home/models/db/home_layout.dart';
+import 'package:flickloft/globals.dart';
+import 'package:flickloft/home/models/db/home_layout.dart';
 
 const int maxSmallSources = 2;
 

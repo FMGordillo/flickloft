@@ -1,7 +1,7 @@
-import 'package:clipious/videos/models/video.dart';
+import 'package:flickloft/videos/models/video.dart';
 import 'package:flutter/material.dart';
-import 'package:clipious/globals.dart';
-import 'package:clipious/utils/views/tv/components/tv_horizontal_item_list.dart';
+import 'package:flickloft/globals.dart';
+import 'package:flickloft/utils/views/tv/components/tv_horizontal_item_list.dart';
 
 import '../../../main.dart';
 import '../../../utils/models/paginated_list.dart';

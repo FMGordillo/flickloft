@@ -1,4 +1,4 @@
-import 'package:clipious/l10n/generated/app_localizations.dart';
+import 'package:flickloft/l10n/generated/app_localizations.dart';
 
 import '../../settings/models/db/settings.dart';
 

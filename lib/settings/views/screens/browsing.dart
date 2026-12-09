@@ -1,11 +1,11 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:clipious/l10n/generated/app_localizations.dart';
-import 'package:clipious/globals.dart';
-import 'package:clipious/router.dart';
-import 'package:clipious/settings/states/settings.dart';
-import 'package:clipious/settings/views/screens/settings.dart';
+import 'package:flickloft/l10n/generated/app_localizations.dart';
+import 'package:flickloft/globals.dart';
+import 'package:flickloft/router.dart';
+import 'package:flickloft/settings/states/settings.dart';
+import 'package:flickloft/settings/views/screens/settings.dart';
 import 'package:locale_names/locale_names.dart';
 import 'package:settings_ui/settings_ui.dart';
 

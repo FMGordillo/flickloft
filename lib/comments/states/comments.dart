@@ -1,7 +1,7 @@
 import 'package:bloc/bloc.dart';
-import 'package:clipious/videos/models/video.dart';
+import 'package:flickloft/videos/models/video.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:clipious/comments/models/video_comments.dart';
+import 'package:flickloft/comments/models/video_comments.dart';
 
 import '../../globals.dart';
 import '../../settings/models/errors/invidious_service_error.dart';

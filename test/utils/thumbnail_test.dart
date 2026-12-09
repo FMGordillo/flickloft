@@ -1,9 +1,9 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:clipious/globals.dart';
-import 'package:clipious/settings/models/db/app_logs.dart';
-import 'package:clipious/settings/models/db/server.dart';
-import 'package:clipious/utils/interfaces/db.dart';
-import 'package:clipious/videos/views/components/video_thumbnail.dart';
+import 'package:flickloft/globals.dart';
+import 'package:flickloft/settings/models/db/app_logs.dart';
+import 'package:flickloft/settings/models/db/server.dart';
+import 'package:flickloft/utils/interfaces/db.dart';
+import 'package:flickloft/videos/views/components/video_thumbnail.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

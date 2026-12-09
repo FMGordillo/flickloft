@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_fadein/flutter_fadein.dart';
-import 'package:clipious/l10n/generated/app_localizations.dart';
-import 'package:clipious/playlists/models/playlist.dart';
-import 'package:clipious/playlists/states/playlist_list.dart';
-import 'package:clipious/playlists/views/components/add_to_playlist_list.dart';
-import 'package:clipious/playlists/views/components/playlist_in_list.dart';
-import 'package:clipious/utils.dart';
-import 'package:clipious/utils/models/paginated_list.dart';
-import 'package:clipious/utils/views/components/device_widget.dart';
-import 'package:clipious/utils/views/components/top_loading.dart';
+import 'package:flickloft/l10n/generated/app_localizations.dart';
+import 'package:flickloft/playlists/models/playlist.dart';
+import 'package:flickloft/playlists/states/playlist_list.dart';
+import 'package:flickloft/playlists/views/components/add_to_playlist_list.dart';
+import 'package:flickloft/playlists/views/components/playlist_in_list.dart';
+import 'package:flickloft/utils.dart';
+import 'package:flickloft/utils/models/paginated_list.dart';
+import 'package:flickloft/utils/views/components/device_widget.dart';
+import 'package:flickloft/utils/views/components/top_loading.dart';
 
 import '../../../globals.dart';
 import '../../../utils/views/components/placeholders.dart';

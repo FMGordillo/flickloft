@@ -1,8 +1,8 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:clipious/globals.dart';
-import 'package:clipious/settings/models/db/server.dart';
-import 'package:clipious/utils/invidious_web_url.dart';
-import 'package:clipious/utils/states/thumbnail.dart';
+import 'package:flickloft/globals.dart';
+import 'package:flickloft/settings/models/db/server.dart';
+import 'package:flickloft/utils/invidious_web_url.dart';
+import 'package:flickloft/utils/states/thumbnail.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';

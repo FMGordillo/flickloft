@@ -1,14 +1,14 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:clipious/globals.dart';
-import 'package:clipious/service.dart';
-import 'package:clipious/settings/models/db/server.dart';
-import 'package:clipious/utils/models/paginated_list.dart';
-import 'package:clipious/utils/sembast_sqflite_database.dart';
-import 'package:clipious/utils/states/item_list.dart';
-import 'package:clipious/videos/models/db/progress.dart';
-import 'package:clipious/videos/models/user_feed.dart';
-import 'package:clipious/videos/models/video.dart';
-import 'package:clipious/videos/states/video_in_list.dart';
+import 'package:flickloft/globals.dart';
+import 'package:flickloft/service.dart';
+import 'package:flickloft/settings/models/db/server.dart';
+import 'package:flickloft/utils/models/paginated_list.dart';
+import 'package:flickloft/utils/sembast_sqflite_database.dart';
+import 'package:flickloft/utils/states/item_list.dart';
+import 'package:flickloft/videos/models/db/progress.dart';
+import 'package:flickloft/videos/models/user_feed.dart';
+import 'package:flickloft/videos/models/video.dart';
+import 'package:flickloft/videos/states/video_in_list.dart';
 
 import '../../globals.dart';
 

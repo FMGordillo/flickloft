@@ -1,13 +1,13 @@
-import 'package:clipious/videos/models/video.dart';
+import 'package:flickloft/videos/models/video.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:clipious/globals.dart';
-import 'package:clipious/l10n/generated/app_localizations.dart';
-import 'package:clipious/player/states/player.dart';
-import 'package:clipious/utils.dart';
-import 'package:clipious/videos/views/components/add_to_playlist_button.dart';
-import 'package:clipious/videos/views/components/download_modal_sheet.dart';
+import 'package:flickloft/globals.dart';
+import 'package:flickloft/l10n/generated/app_localizations.dart';
+import 'package:flickloft/player/states/player.dart';
+import 'package:flickloft/utils.dart';
+import 'package:flickloft/videos/views/components/add_to_playlist_button.dart';
+import 'package:flickloft/videos/views/components/download_modal_sheet.dart';
 
 import '../../../main.dart';
 import 'add_to_queue_button.dart';

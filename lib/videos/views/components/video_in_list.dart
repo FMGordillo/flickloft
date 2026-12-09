@@ -1,16 +1,16 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:clipious/videos/models/video.dart';
+import 'package:flickloft/videos/models/video.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:clipious/l10n/generated/app_localizations.dart';
-import 'package:clipious/globals.dart';
-import 'package:clipious/player/states/player.dart';
-import 'package:clipious/router.dart';
-import 'package:clipious/utils/views/components/navigation_switcher.dart';
-import 'package:clipious/videos/states/video_in_list.dart';
-import 'package:clipious/videos/views/components/offline_video_thumbnail.dart';
-import 'package:clipious/videos/views/components/video_modal_sheet.dart';
-import 'package:clipious/videos/views/components/video_thumbnail.dart';
+import 'package:flickloft/l10n/generated/app_localizations.dart';
+import 'package:flickloft/globals.dart';
+import 'package:flickloft/player/states/player.dart';
+import 'package:flickloft/router.dart';
+import 'package:flickloft/utils/views/components/navigation_switcher.dart';
+import 'package:flickloft/videos/states/video_in_list.dart';
+import 'package:flickloft/videos/views/components/offline_video_thumbnail.dart';
+import 'package:flickloft/videos/views/components/video_modal_sheet.dart';
+import 'package:flickloft/videos/views/components/video_thumbnail.dart';
 import 'package:logging/logging.dart';
 
 import '../../../downloads/models/downloaded_video.dart';
