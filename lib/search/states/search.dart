@@ -16,17 +16,28 @@ part 'search.freezed.dart';
 
 class SearchCubit<T extends SearchState> extends Cubit<SearchState> {
   final SettingsCubit settings;
+  late String _observedQuery;
+  String? _submittedQuery;
+  int _suggestionRequest = 0;
 
   SearchCubit(super.initialState, this.settings) {
     onInit();
   }
 
   void onInit() {
-    state.queryController.addListener(getSuggestions);
+    _observedQuery = state.queryController.text;
+    state.queryController.addListener(_queryChanged);
     getHistory();
     if (state.searchNow) {
       search(state.queryController.value.text);
     }
+  }
+
+  void _queryChanged() {
+    final query = state.queryController.text;
+    if (query == _observedQuery) return;
+    _observedQuery = query;
+    getSuggestions();
   }
 
   @override
@@ -50,10 +61,24 @@ class SearchCubit<T extends SearchState> extends Cubit<SearchState> {
     if (state.queryController.value.text.isEmpty) {
       return true;
     } else {
+      _submittedQuery = null;
       state.queryController.clear();
       emit(state.copyWith(showResults: false));
       return false;
     }
+  }
+
+  void discardDraft() {
+    EasyDebounce.cancel('search-suggestions');
+    _suggestionRequest++;
+    _observedQuery = _submittedQuery ?? '';
+    if (state.queryController.text != _observedQuery) {
+      state.queryController.value = TextEditingValue(
+        text: _observedQuery,
+        selection: TextSelection.collapsed(offset: _observedQuery.length),
+      );
+    }
+    emit(state.copyWith(showResults: _submittedQuery != null, suggestions: []));
   }
 
   clearSearch() {
@@ -61,6 +86,7 @@ class SearchCubit<T extends SearchState> extends Cubit<SearchState> {
   }
 
   void getSuggestions({bool hideResult = true}) {
+    final request = ++_suggestionRequest;
     emit(state.copyWith(showResults: !hideResult));
     if (!settings.state.distractionFreeMode) {
       EasyDebounce.debounce(
@@ -72,7 +98,9 @@ class SearchCubit<T extends SearchState> extends Cubit<SearchState> {
             var suggestions = (await service.getSearchSuggestion(
               state.queryController.value.text,
             )).suggestions;
-            if (!isClosed) emit(state.copyWith(suggestions: suggestions));
+            if (!isClosed && request == _suggestionRequest) {
+              emit(state.copyWith(suggestions: suggestions));
+            }
           } catch (_) {
             // Suggestions are best-effort; ignore transient server errors.
           }
@@ -92,9 +120,9 @@ class SearchCubit<T extends SearchState> extends Cubit<SearchState> {
   }
 
   search(String value) async {
-    emit(state.copyWith(showResults: true));
-
     final query = state.queryController.text;
+    _submittedQuery = query;
+    emit(state.copyWith(showResults: true));
     if (query.isNotEmpty && settings.state.useSearchHistory) {
       await db.addToSearchHistory(
         SearchHistoryItem(
