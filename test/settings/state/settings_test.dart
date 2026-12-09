@@ -19,6 +19,12 @@ Future<void> main() async {
   });
   tearDown(() async => await db.close());
 
+  test('remembers subtitle language by default unless disabled', () async {
+    expect(settingsCubit.state.rememberSubtitles, isTrue);
+    await settingsCubit.setRememberSubtitles(false);
+    expect(settingsCubit.state.rememberSubtitles, isFalse);
+  });
+
   test('setting and reading settings', () async {
     // testing boolean setting
     expect(settingsCubit.state.disableBrightnessAdjustment, false);

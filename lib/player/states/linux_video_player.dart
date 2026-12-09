@@ -533,7 +533,7 @@ class LinuxVideoPlayerCubit extends MediaPlayerCubit<VideoPlayerState> {
   @override
   Future<void> toggleSubtitles() => _setSubtitle(
     subtitleToggleIndex(settings.state.lastSubtitles),
-    remember: false,
+    remember: !subtitlesEnabled && settings.state.lastSubtitles.isEmpty,
   );
 
   @override

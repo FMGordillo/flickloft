@@ -486,7 +486,7 @@ sealed class SettingsState with _$SettingsState {
 
   bool get blackBackground => _get(blackBackgroundSettingName)?.value == 'true';
 
-  bool get rememberSubtitles => _get(rememberLastSubtitle)?.value == 'true';
+  bool get rememberSubtitles => _get(rememberLastSubtitle)?.value != 'false';
 
   bool get rememberPlayBackSpeed => _get(remeberPlaybackSpeed)?.value == 'true';
 
