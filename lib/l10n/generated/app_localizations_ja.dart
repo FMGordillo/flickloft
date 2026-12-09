@@ -12,6 +12,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get subscriptions => '登録チャンネル';
 
   @override
+  String get suggestions => 'Suggestions';
+
+  @override
   String get playlists => '再生リスト';
 
   @override

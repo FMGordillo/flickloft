@@ -12,6 +12,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get subscriptions => 'Abonelikler';
 
   @override
+  String get suggestions => 'Suggestions';
+
+  @override
   String get playlists => 'Çalma listeleri';
 
   @override

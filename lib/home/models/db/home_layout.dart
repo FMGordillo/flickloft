@@ -31,6 +31,7 @@ enum HomeDataSource {
   popular(route: PopularRoute()),
   trending(route: TrendingRoute()),
   subscription(route: SubscriptionRoute()),
+  suggestions(route: SuggestionsRoute()),
   history(route: HistoryRoute()),
   playlist(route: PlaylistsRoute()),
   downloads(showOn: HomeDataSourceAppearance.phone, route: DownloadsRoute()),
@@ -57,8 +58,16 @@ enum HomeDataSource {
 
   static List<HomeDataSource> defaultSettings() {
     return isTv
-        ? [search, subscription, playlist, history, popular, trending]
-        : [home, subscription, playlist, history];
+        ? [
+            search,
+            subscription,
+            playlist,
+            history,
+            popular,
+            trending,
+            suggestions,
+          ]
+        : [home, subscription, playlist, history, suggestions];
   }
 
   String getLabel(AppLocalizations locals) {
@@ -70,6 +79,7 @@ enum HomeDataSource {
       (HomeDataSource.downloads) => locals.downloads,
       (HomeDataSource.searchHistory) => locals.searchHistory,
       (HomeDataSource.subscription) => locals.subscriptions,
+      (HomeDataSource.suggestions) => locals.suggestions,
       (HomeDataSource.home) => locals.home,
       (HomeDataSource.search) => locals.search,
     };
@@ -84,6 +94,7 @@ enum HomeDataSource {
       (HomeDataSource.downloads) => Icons.download,
       (HomeDataSource.searchHistory) => Icons.saved_search,
       (HomeDataSource.subscription) => Icons.subscriptions,
+      (HomeDataSource.suggestions) => Icons.shuffle,
       (HomeDataSource.home) => Icons.home,
       (HomeDataSource.search) => Icons.search,
     };
@@ -126,10 +137,8 @@ enum HomeDataSource {
         icon: Icon(getIcon()),
         label: getLabel(locals),
       ),
-      (HomeDataSource.subscription) => NavigationDestination(
-        icon: Icon(getIcon()),
-        label: getLabel(locals),
-      ),
+      (HomeDataSource.subscription || HomeDataSource.suggestions) =>
+        NavigationDestination(icon: Icon(getIcon()), label: getLabel(locals)),
       (HomeDataSource.home) => NavigationDestination(
         icon: Icon(getIcon()),
         label: getLabel(locals),
@@ -168,10 +177,11 @@ enum HomeDataSource {
         icon: Icon(getIcon()),
         label: Text(getLabel(locals)),
       ),
-      (HomeDataSource.subscription) => NavigationRailDestination(
-        icon: Icon(getIcon()),
-        label: Text(getLabel(locals)),
-      ),
+      (HomeDataSource.subscription || HomeDataSource.suggestions) =>
+        NavigationRailDestination(
+          icon: Icon(getIcon()),
+          label: Text(getLabel(locals)),
+        ),
       (HomeDataSource.home) => NavigationRailDestination(
         icon: Icon(getIcon()),
         label: Text(getLabel(locals)),
@@ -194,13 +204,15 @@ enum HomeDataSource {
           paginatedVideoList: SingleEndpointList(service.getTrending),
         ),
       ),
-      (HomeDataSource.subscription) => SizedBox(
+      (HomeDataSource.subscription || HomeDataSource.suggestions) => SizedBox(
         height: small ? smallVideoViewHeight : null,
         child: VideoList(
           scrollDirection: small ? Axis.horizontal : Axis.vertical,
           small: small,
           animateDownload: true,
-          paginatedVideoList: SubscriptionVideoList(),
+          paginatedVideoList: this == HomeDataSource.suggestions
+              ? SubscriptionVideoList.suggestions()
+              : SubscriptionVideoList(),
         ),
       ),
       (HomeDataSource.popular) => SizedBox(

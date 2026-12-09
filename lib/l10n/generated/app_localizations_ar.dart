@@ -12,6 +12,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get subscriptions => 'اشتراكات';
 
   @override
+  String get suggestions => 'Suggestions';
+
+  @override
   String get playlists => 'قوائم التشغيل';
 
   @override

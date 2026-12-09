@@ -3,6 +3,7 @@
   "@subscriptions": {
     "description": "User subscriptions"
   },
+  "suggestions": "Suggestions",
   "playlists": "Playlists",
   "@playlists": {
     "description": "User playlists"

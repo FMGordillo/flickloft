@@ -12,6 +12,9 @@ class AppLocalizationsAz extends AppLocalizations {
   String get subscriptions => 'Abunəliklər';
 
   @override
+  String get suggestions => 'Suggestions';
+
+  @override
   String get playlists => 'Oynatma siyahıları';
 
   @override

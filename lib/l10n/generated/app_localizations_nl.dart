@@ -12,6 +12,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get subscriptions => 'Abonnementen';
 
   @override
+  String get suggestions => 'Suggestions';
+
+  @override
   String get playlists => 'Afspeellijsten';
 
   @override

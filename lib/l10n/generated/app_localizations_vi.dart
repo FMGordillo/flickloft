@@ -12,6 +12,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get subscriptions => 'Đăng ký';
 
   @override
+  String get suggestions => 'Suggestions';
+
+  @override
   String get playlists => 'Danh sách phát';
 
   @override

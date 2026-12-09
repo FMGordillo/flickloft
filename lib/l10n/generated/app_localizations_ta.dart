@@ -12,6 +12,9 @@ class AppLocalizationsTa extends AppLocalizations {
   String get subscriptions => 'சந்தாக்கள்';
 
   @override
+  String get suggestions => 'Suggestions';
+
+  @override
   String get playlists => 'பிளேலிச்ட்கள்';
 
   @override

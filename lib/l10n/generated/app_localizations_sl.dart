@@ -12,6 +12,9 @@ class AppLocalizationsSl extends AppLocalizations {
   String get subscriptions => 'Naročnine';
 
   @override
+  String get suggestions => 'Suggestions';
+
+  @override
   String get playlists => 'Seznami predvajanja';
 
   @override

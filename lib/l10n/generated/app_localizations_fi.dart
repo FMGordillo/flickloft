@@ -12,6 +12,9 @@ class AppLocalizationsFi extends AppLocalizations {
   String get subscriptions => 'Tilaukset';
 
   @override
+  String get suggestions => 'Suggestions';
+
+  @override
   String get playlists => 'Soittolistat';
 
   @override
