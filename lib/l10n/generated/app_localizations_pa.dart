@@ -1265,7 +1265,7 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String get usageMonitoringDisclosure =>
-      'Off by default. If enabled, Flickloft sends counts of feature visits and errors to its operator’s Grafana when configured. On Android and iOS, it also shares screen visits, masked interactions, performance data, and crash diagnostics with Dynatrace when available. Flickloft does not report account IDs, which videos you watch, or what you search for as usage events. No session recordings. Turn this off at any time to stop sharing.';
+      'Helps us see which features to improve and what to fix.\n• Grafana (when configured): counts of feature visits and errors\n• Dynatrace (Android and iOS): screens visited, taps without their content, performance and crash reports\n• Never shared: account IDs, videos you watch, searches, or session recordings\nTurn this off any time to stop sharing.';
 
   @override
   String get forceTvUiExplanation =>
