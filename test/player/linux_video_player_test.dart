@@ -328,6 +328,29 @@ void main() {
     await cubit.toggleSubtitles();
     expect(cubit.selectedSubtitle(), 1);
     expect(settings.state.lastSubtitles, 'Unavailable language');
+
+    await cubit.selectSubtitle(0);
+    await cubit.toggleSubtitles();
+    expect(settings.state.lastSubtitles, 'Français');
+
+    const nextRoute = '/api/v1/captions/next?label=Fran%C3%A7ais';
+    final nextRestored = mkPlayer.stream.track.firstWhere(
+      (t) => t.subtitle.data,
+    );
+    cubit.switchVideo(
+      Video(
+        videoId: 'next',
+        hlsUrl: 'https://cdn.example/next.m3u8',
+        captions: [
+          Caption('English', 'en', '/api/v1/captions/next?label=English'),
+          Caption('Français', 'fr', nextRoute),
+        ],
+      ),
+    );
+    expect((await nextRestored).subtitle.id, cues);
+    await Future<void>.delayed(Duration.zero);
+    expect(cubit.selectedSubtitle(), 2);
+    expect(requests.last.url.toString(), 'https://invidious.example$nextRoute');
   });
 
   test('Linux switches DASH audio languages without reopening video', () async {

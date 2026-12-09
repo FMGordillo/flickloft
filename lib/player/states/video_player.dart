@@ -242,7 +242,7 @@ class VideoPlayerCubit extends MediaPlayerCubit<VideoPlayerState> {
             }
           }
         }
-        if (!_togglingSubtitles &&
+        if ((!_togglingSubtitles || settings.state.lastSubtitles.isEmpty) &&
             source != null &&
             source.type != BetterPlayerSubtitlesSourceType.none) {
           settings.setLastSubtitle(_subtitleToString(source));
