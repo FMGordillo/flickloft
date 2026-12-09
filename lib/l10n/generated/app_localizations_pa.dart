@@ -1265,7 +1265,7 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String get grafanaTelemetryDisclosure =>
-      'Off by default. If enabled, Flickloft sends counts of feature visits, playback failures, and unexpected app errors to its operator’s Grafana to help improve the app. Reports do not include account or device IDs, videos, searches, or error details. Turn this off at any time to stop sharing.';
+      'Helps us see which features to improve and what to fix.\n• Grafana (when configured): counts of feature visits and errors\n• Never shared: account IDs, videos you watch, searches, or session recordings\nTurn this off any time to stop sharing.';
 
   @override
   String get forceTvUiExplanation =>
