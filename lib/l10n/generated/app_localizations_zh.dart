@@ -12,6 +12,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get subscriptions => '订阅内容';
 
   @override
+  String get suggestions => 'Suggestions';
+
+  @override
   String get playlists => '播放列表';
 
   @override

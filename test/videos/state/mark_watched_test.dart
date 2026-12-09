@@ -14,8 +14,9 @@ import '../../globals.dart';
 
 class _FakeFeedService extends Service {
   final List<Video> feedVideos;
+  final bool ignoresPage;
 
-  _FakeFeedService(this.feedVideos);
+  _FakeFeedService(this.feedVideos, {this.ignoresPage = false});
 
   @override
   Future<bool> isLoggedIn() async => true;
@@ -28,7 +29,17 @@ class _FakeFeedService extends Service {
     int? maxResults,
     int? page,
     bool saveLastSeen = true,
-  }) async => UserFeed([], feedVideos);
+  }) async {
+    if (ignoresPage) {
+      expect(page, lessThanOrEqualTo(2));
+      return UserFeed([], feedVideos);
+    }
+    final pageSize = maxResults ?? feedVideos.length;
+    return UserFeed(
+      [],
+      feedVideos.skip(((page ?? 1) - 1) * pageSize).take(pageSize).toList(),
+    );
+  }
 }
 
 void main() {
@@ -73,6 +84,42 @@ void main() {
       final items = await SubscriptionVideoList().getItems();
 
       expect(items.map((v) => v.videoId), ['partial', 'unwatched']);
+    },
+  );
+
+  test(
+    'Suggestions skip Shorts and watched videos, including on an empty first page',
+    () async {
+      service = _FakeFeedService([
+        for (var i = 0; i < 50; i++)
+          Video(videoId: 'short-$i', lengthSeconds: 180),
+        const Video(videoId: 'watched', lengthSeconds: 600),
+        const Video(videoId: 'partial', lengthSeconds: 181),
+        const Video(videoId: 'unwatched', lengthSeconds: 600),
+      ]);
+      await db.saveProgress(Progress.named(progress: 1, videoId: 'watched'));
+      await db.saveProgress(Progress.named(progress: 0.5, videoId: 'partial'));
+
+      final items = await SubscriptionVideoList.suggestions().getItems();
+
+      expect(
+        items.map((v) => v.videoId),
+        unorderedEquals(['partial', 'unwatched']),
+      );
+    },
+  );
+
+  test(
+    'Suggestions stop when a server returns the same filtered page again',
+    () async {
+      service = _FakeFeedService([
+        for (var i = 0; i < 50; i++)
+          Video(videoId: 'short-$i', lengthSeconds: 180),
+      ], ignoresPage: true);
+
+      final list = SubscriptionVideoList.suggestions();
+      expect(await list.getItems(), isEmpty);
+      expect(list.getHasMore(), isFalse);
     },
   );
 

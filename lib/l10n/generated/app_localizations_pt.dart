@@ -12,6 +12,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get subscriptions => 'Subscrições';
 
   @override
+  String get suggestions => 'Suggestions';
+
+  @override
   String get playlists => 'Listas de reprodução';
 
   @override

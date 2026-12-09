@@ -12,6 +12,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get subscriptions => 'Підписки';
 
   @override
+  String get suggestions => 'Suggestions';
+
+  @override
   String get playlists => 'Добірки';
 
   @override

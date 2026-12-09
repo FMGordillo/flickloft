@@ -12,6 +12,9 @@ class AppLocalizationsSv extends AppLocalizations {
   String get subscriptions => 'prenumerationer';
 
   @override
+  String get suggestions => 'Suggestions';
+
+  @override
   String get playlists => 'Spellistor';
 
   @override

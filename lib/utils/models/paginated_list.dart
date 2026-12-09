@@ -1,4 +1,3 @@
-import 'package:flickloft/channels/models/channel_videos.dart';
 import 'package:flickloft/search/models/search_results.dart';
 import 'package:flickloft/search/models/search_sort_by.dart';
 import 'package:flickloft/search/models/search_type.dart';
@@ -146,80 +145,94 @@ class FixedItemList<T> extends PaginatedList<T> {
 
 /// User subscription_management
 class SubscriptionVideoList extends PaginatedVideoList {
+  final bool _suggestions;
   final maxResults = 50;
   int page = 1;
   bool hasMoreOnline = true;
   Map<String, String> continuations = {};
+  final _seenOnlineSuggestions = <String>{};
+
+  SubscriptionVideoList() : _suggestions = false;
+
+  SubscriptionVideoList.suggestions() : _suggestions = true;
 
   @override
-  Future<List<Video>> getItems() async {
-    final isLoggedIn = await service.isLoggedIn();
+  Future<List<Video>> getItems() => _getItems();
 
+  Future<List<Video>> _getItems({bool more = false}) async {
+    while (true) {
+      final videos = await _getPage(more: more);
+      if (!_suggestions || videos.isNotEmpty || !getHasMore()) return videos;
+      more = true;
+    }
+  }
+
+  Future<List<Video>> _getPage({required bool more}) async {
     List<Video> videos = [];
 
-    if (isLoggedIn) {
+    if ((!more || hasMoreOnline) && await service.isLoggedIn()) {
       UserFeed feed = await service.getUserFeed(
-        page: page,
+        page: more ? ++page : page,
         maxResults: maxResults,
+        saveLastSeen: !_suggestions,
       );
       videos.addAll(feed.notifications ?? []);
       videos.addAll(feed.videos ?? []);
       hasMoreOnline = videos.length >= maxResults;
+      if (_suggestions) {
+        if (more) {
+          videos.removeWhere((v) => _seenOnlineSuggestions.contains(v.videoId));
+          hasMoreOnline = hasMoreOnline && videos.isNotEmpty;
+        }
+        _seenOnlineSuggestions.addAll(videos.map((v) => v.videoId));
+      }
+    } else {
+      hasMoreOnline = false;
     }
 
     final offlineSubs = await db.getOfflineSubscriptions();
-    List<Future<VideosWithContinuation>> futures = [];
-
-    for (final offlineSub in offlineSubs) {
-      var hasContinuation = continuations.containsKey(offlineSub.channelId);
-      // if we don't have continuation, we've never seen the channel so we retrive videos
-      // if there is a continuation but it's null, then there's no more videos to fetch
-      if (!hasContinuation ||
-          (hasContinuation && continuations[offlineSub.channelId] != _done)) {
-        futures.add(
-          service.getChannelVideos(
-            offlineSub.channelId,
-            hasContinuation ? continuations[offlineSub.channelId] : null,
-          ),
-        );
-      }
-    }
-
-    if (futures.isNotEmpty) {
-      List<VideosWithContinuation> offlineSubVideos = await Future.wait(
-        futures,
-      );
-      for (final v in offlineSubVideos) {
-        if (v.videos.isNotEmpty) {
-          videos.addAll(v.videos);
-          if (v.videos[0].authorUrl != null) {
-            continuations[v.videos[0].authorUrl!] = v.continuation ?? _done;
-          }
-        }
-      }
-    }
+    final offlineSubVideos = await Future.wait(
+      offlineSubs
+          .map((sub) => sub.channelId)
+          .where((id) => continuations[id] != _done)
+          .map((id) async {
+            final continuation = continuations[id];
+            final result = await service.getChannelVideos(
+              id,
+              continuation,
+              saveLastSeen: !_suggestions,
+            );
+            continuations[id] = result.continuation == continuation
+                ? _done
+                : result.continuation ?? _done;
+            return result.videos;
+          }),
+    );
+    videos.addAll(offlineSubVideos.expand((videos) => videos));
 
     videos = videos
         .unique((element) => element.videoId)
         .where((v) => db.getVideoProgress(v.videoId) < 1)
         .toList();
-    videos.sort((a, b) => (b.published ?? 0).compareTo(a.published ?? 0));
+    if (_suggestions) {
+      // shortcut: duration can exclude short regular uploads, replace when the feed exposes a Shorts flag.
+      videos.removeWhere((v) => (v.lengthSeconds ?? 0) <= 180);
+      videos.shuffle();
+    } else {
+      videos.sort((a, b) => (b.published ?? 0).compareTo(a.published ?? 0));
+    }
 
     return videos;
   }
 
   @override
-  Future<List<Video>> getMoreItems() async {
-    if (hasMoreOnline) {
-      page = page + 1;
-    }
-    return getItems();
-  }
+  Future<List<Video>> getMoreItems() => _getItems(more: true);
 
   @override
   Future<List<Video>> refresh() async {
     page = 1;
     continuations = {};
+    _seenOnlineSuggestions.clear();
     return getItems();
   }
 

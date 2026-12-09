@@ -12,6 +12,9 @@ class AppLocalizationsCa extends AppLocalizations {
   String get subscriptions => 'Subscripcions';
 
   @override
+  String get suggestions => 'Suggestions';
+
+  @override
   String get playlists => 'Llistes de reproducció';
 
   @override

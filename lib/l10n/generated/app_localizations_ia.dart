@@ -12,6 +12,9 @@ class AppLocalizationsIa extends AppLocalizations {
   String get subscriptions => 'Subscriptiones';
 
   @override
+  String get suggestions => 'Suggestions';
+
+  @override
   String get playlists => 'Listas de reproduction';
 
   @override

@@ -53,12 +53,14 @@ class TvHomeScreen extends StatelessWidget {
     );
   }
 
-  openSubscriptions(BuildContext context) {
+  openSubscriptions(BuildContext context, HomeDataSource source) {
     var locals = AppLocalizations.of(context)!;
     AutoRouter.of(context).push(
       TvGridRoute(
-        paginatedVideoList: SubscriptionVideoList(),
-        title: locals.subscriptions,
+        paginatedVideoList: source == HomeDataSource.suggestions
+            ? SubscriptionVideoList.suggestions()
+            : SubscriptionVideoList(),
+        title: source.getLabel(locals),
       ),
     );
   }
@@ -179,8 +181,9 @@ class TvHomeScreen extends StatelessWidget {
                                             onPressed: (context) => switch (e) {
                                               (HomeDataSource.search) =>
                                                 openSearch(context),
-                                              (HomeDataSource.subscription) =>
-                                                openSubscriptions(context),
+                                              (HomeDataSource.subscription ||
+                                                  HomeDataSource.suggestions) =>
+                                                openSubscriptions(context, e),
                                               (HomeDataSource.playlist) =>
                                                 openPlaylists(context),
                                               (HomeDataSource.history) =>

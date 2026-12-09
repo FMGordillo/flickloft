@@ -12,6 +12,9 @@ class AppLocalizationsCs extends AppLocalizations {
   String get subscriptions => 'Odběry';
 
   @override
+  String get suggestions => 'Suggestions';
+
+  @override
   String get playlists => 'Seznamy Videí';
 
   @override

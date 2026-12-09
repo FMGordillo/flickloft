@@ -937,6 +937,26 @@ class SubscriptionRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [SuggestionsTab]
+class SuggestionsRoute extends PageRouteInfo<void> {
+  const SuggestionsRoute({List<PageRouteInfo>? children})
+    : super(
+        SuggestionsRoute.name,
+        initialChildren: children,
+        argsEquality: false,
+      );
+
+  static const String name = 'SuggestionsRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const SuggestionsTab();
+    },
+  );
+}
+
+/// generated route for
 /// [TVSettingsScreen]
 class TVSettingsRoute extends PageRouteInfo<void> {
   const TVSettingsRoute({List<PageRouteInfo>? children})

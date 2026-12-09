@@ -12,6 +12,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get subscriptions => '구독';
 
   @override
+  String get suggestions => 'Suggestions';
+
+  @override
   String get playlists => '재생목록';
 
   @override

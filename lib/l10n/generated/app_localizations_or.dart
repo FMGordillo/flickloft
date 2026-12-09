@@ -12,6 +12,9 @@ class AppLocalizationsOr extends AppLocalizations {
   String get subscriptions => 'ସଦସ୍ୟତା';
 
   @override
+  String get suggestions => 'Suggestions';
+
+  @override
   String get playlists => 'ପ୍ଲେଲିଷ୍ଟଗୁଡିକ';
 
   @override

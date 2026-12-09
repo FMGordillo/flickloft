@@ -12,6 +12,9 @@ class AppLocalizationsHu extends AppLocalizations {
   String get subscriptions => 'Feliratkozásaim';
 
   @override
+  String get suggestions => 'Suggestions';
+
+  @override
   String get playlists => 'Lejátszási listáim';
 
   @override

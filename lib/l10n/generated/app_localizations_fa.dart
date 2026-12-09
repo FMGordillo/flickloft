@@ -12,6 +12,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get subscriptions => 'اشتراک‌ها';
 
   @override
+  String get suggestions => 'Suggestions';
+
+  @override
   String get playlists => 'فهرست‌های پخش';
 
   @override

@@ -78,6 +78,7 @@ import 'home/views/screens/playlists_tab.dart';
 import 'home/views/screens/popular_tab.dart';
 import 'home/views/screens/search_history_tab.dart';
 import 'home/views/screens/subscription_tab.dart';
+import 'home/views/screens/suggestions_tab.dart';
 import 'home/views/screens/trending_tab.dart';
 import 'main.dart';
 
@@ -176,6 +177,7 @@ class AppRouter extends RootStackRouter {
                       page: SubscriptionRoute.page,
                       path: subscriptionPath,
                     ),
+                    AutoRoute(page: SuggestionsRoute.page, path: 'suggestions'),
                     AutoRoute(page: HistoryRoute.page, path: historyPath),
                     AutoRoute(page: PlaylistsRoute.page, path: playlistsPath),
                     AutoRoute(page: PopularRoute.page, path: popularPath),

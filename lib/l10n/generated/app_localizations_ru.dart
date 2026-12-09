@@ -12,6 +12,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get subscriptions => 'Подписки';
 
   @override
+  String get suggestions => 'Suggestions';
+
+  @override
   String get playlists => 'Плейлисты';
 
   @override
