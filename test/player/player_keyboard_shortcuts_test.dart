@@ -2,6 +2,7 @@ import 'package:flickloft/app/states/app.dart';
 import 'package:flickloft/app/views/components/browse_keyboard_shortcuts.dart';
 import 'package:flickloft/globals.dart';
 import 'package:flickloft/home/models/db/home_layout.dart';
+import 'package:flickloft/l10n/generated/app_localizations.dart';
 import 'package:flickloft/player/models/media_command.dart';
 import 'package:flickloft/player/states/interfaces/media_player.dart';
 import 'package:flickloft/player/states/player.dart';
@@ -9,6 +10,7 @@ import 'package:flickloft/player/views/components/player_keyboard_shortcuts.dart
 import 'package:flickloft/settings/states/settings.dart';
 import 'package:flickloft/utils/sembast_sqflite_database.dart';
 import 'package:flickloft/videos/models/video.dart';
+import 'package:flickloft/videos/views/components/video_in_list.dart';
 import 'package:easy_debounce/easy_debounce.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -28,6 +30,106 @@ class _Player extends TestPlayerCubit {
 }
 
 void main() {
+  testWidgets(
+    'Vim focus follows video cards, not their nested actions',
+    (tester) async {
+      db = await SembastSqfDb.createInMemory();
+      final app = TestAppCubit(AppState(0, null, HomeLayout()));
+      final settings = TestSettingsCubit(SettingsState.init(), app);
+      final player = _Player(PlayerState.init([]), settings);
+      addTearDown(app.close);
+      addTearDown(settings.close);
+      addTearDown(player.close);
+      final opened = <String>[];
+
+      await tester.pumpWidget(
+        BlocProvider<PlayerCubit>.value(
+          value: player,
+          child: MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            home: BrowseKeyboardShortcuts(
+              onSearch: () {},
+              child: Navigator(
+                onGenerateRoute: (_) => MaterialPageRoute<void>(
+                  builder: (_) => Scaffold(
+                    body: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        TextButton(
+                          autofocus: true,
+                          onPressed: () {},
+                          child: const Text('Refresh'),
+                        ),
+                        Expanded(
+                          child: GridView.count(
+                            crossAxisCount: 2,
+                            crossAxisSpacing: 5,
+                            childAspectRatio: 16 / 15,
+                            children: [
+                              for (final id in ['first', 'second'])
+                                VideoListItem(
+                                  key: ValueKey(id),
+                                  video: Video(videoId: id, author: 'Channel'),
+                                  openVideoOverride: (_, video) =>
+                                      opened.add(video.videoId),
+                                ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      Finder highlight(String id) => find.descendant(
+        of: find.byKey(ValueKey(id)),
+        matching: find.byWidgetPredicate(
+          (widget) =>
+              widget is DecoratedBox &&
+              widget.position == DecorationPosition.foreground &&
+              (widget.decoration as BoxDecoration).border != null,
+        ),
+      );
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyJ);
+      await tester.pumpAndSettle();
+      expect(highlight('first'), findsOneWidget);
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyL);
+      await tester.pumpAndSettle();
+      expect(highlight('first'), findsNothing);
+      expect(highlight('second'), findsOneWidget);
+
+      final target = FocusManager.instance.primaryFocus!;
+      expect(
+        target.context
+            ?.findAncestorWidgetOfExactType<VideoListItem>()
+            ?.video
+            ?.videoId,
+        'second',
+      );
+      expect(
+        target.rect.width,
+        greaterThan(300),
+        reason: 'focus the full card',
+      );
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      expect(opened, ['second']);
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyH);
+      await tester.pumpAndSettle();
+      expect(highlight('first'), findsOneWidget);
+    },
+    variant: TargetPlatformVariant.only(
+      kIsWeb ? TargetPlatform.android : TargetPlatform.linux,
+    ),
+  );
+
   testWidgets(
     'Vim keys navigate a nested route without intercepting text or the player',
     (tester) async {

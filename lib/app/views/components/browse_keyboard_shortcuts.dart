@@ -1,10 +1,11 @@
 import 'package:flickloft/globals.dart';
 import 'package:flickloft/player/states/player.dart';
+import 'package:flickloft/videos/views/components/video_in_list.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-class BrowseKeyboardShortcuts extends StatelessWidget {
+class BrowseKeyboardShortcuts extends StatefulWidget {
   const BrowseKeyboardShortcuts({
     super.key,
     required this.onSearch,
@@ -15,8 +16,27 @@ class BrowseKeyboardShortcuts extends StatelessWidget {
   final Widget child;
 
   @override
+  State<BrowseKeyboardShortcuts> createState() =>
+      _BrowseKeyboardShortcutsState();
+}
+
+class _BrowseKeyboardShortcutsState extends State<BrowseKeyboardShortcuts> {
+  late final _vimTraversal = ReadingOrderTraversalPolicy(
+    requestFocusCallback:
+        (node, {alignmentPolicy, alignment, duration, curve}) {
+          FocusTraversalPolicy.defaultTraversalRequestFocusCallback(
+            VideoListItem.primaryFocusTarget(node),
+            alignmentPolicy: alignmentPolicy,
+            alignment: alignment,
+            duration: duration,
+            curve: curve,
+          );
+        },
+  );
+
+  @override
   Widget build(BuildContext context) {
-    if (!supportsKeyboardShortcuts) return child;
+    if (!supportsKeyboardShortcuts) return widget.child;
 
     return Focus(
       canRequestFocus: false,
@@ -35,7 +55,7 @@ class BrowseKeyboardShortcuts extends StatelessWidget {
           '/',
           includeRepeats: false,
         ).accepts(event, keyboard)) {
-          onSearch();
+          widget.onSearch();
           return KeyEventResult.handled;
         }
 
@@ -52,11 +72,11 @@ class BrowseKeyboardShortcuts extends StatelessWidget {
           return KeyEventResult.ignored;
         }
 
-        return focused!.focusInDirection(direction)
+        return _vimTraversal.inDirection(focused!, direction)
             ? KeyEventResult.handled
             : KeyEventResult.ignored;
       },
-      child: child,
+      child: widget.child,
     );
   }
 }
