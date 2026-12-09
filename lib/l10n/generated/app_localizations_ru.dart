@@ -1273,6 +1273,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get forceTvUi => 'Принудительный интерфейс телевизора';
 
   @override
+  String get grafanaTelemetry => 'Share usage and error counts';
+
+  @override
+  String get grafanaTelemetryDisclosure =>
+      'Helps us see which features to improve and what to fix.\n• Grafana (when configured): counts of feature visits and errors\n• Never shared: account IDs, videos you watch, searches, or session recordings\nTurn this off any time to stop sharing.';
+
+  @override
   String get forceTvUiExplanation =>
       'Принудительное использование интерфейса телевизора, что может быть полезно для устройств, не имеющих системной конфигурации leanback. Требуется перезапуск';
 

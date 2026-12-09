@@ -1270,6 +1270,13 @@ class AppLocalizationsUk extends AppLocalizations {
   String get forceTvUi => 'Force TV інтерфейс';
 
   @override
+  String get grafanaTelemetry => 'Share usage and error counts';
+
+  @override
+  String get grafanaTelemetryDisclosure =>
+      'Helps us see which features to improve and what to fix.\n• Grafana (when configured): counts of feature visits and errors\n• Never shared: account IDs, videos you watch, searches, or session recordings\nTurn this off any time to stop sharing.';
+
+  @override
   String get forceTvUiExplanation =>
       'Змусити інтерфейс бути телевізійним, може бути корисним для деяких пристроїв, які не мають конфігурації системи Leanback. Потрібен перезапуск програми';
 

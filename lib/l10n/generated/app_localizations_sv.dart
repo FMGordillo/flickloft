@@ -1278,6 +1278,13 @@ class AppLocalizationsSv extends AppLocalizations {
   String get forceTvUi => 'Tvinga TV-gränssnitt';
 
   @override
+  String get grafanaTelemetry => 'Share usage and error counts';
+
+  @override
+  String get grafanaTelemetryDisclosure =>
+      'Helps us see which features to improve and what to fix.\n• Grafana (when configured): counts of feature visits and errors\n• Never shared: account IDs, videos you watch, searches, or session recordings\nTurn this off any time to stop sharing.';
+
+  @override
   String get forceTvUiExplanation =>
       'Tvinga gränssnittet att vara TV-upplevelsen, kan vara användbart för vissa enheter som inte har leanback-systemkonfiguration. Omstart av appen krävs';
 

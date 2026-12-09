@@ -3,6 +3,7 @@ import 'package:flickloft/app/states/app.dart';
 import 'package:flickloft/extensions.dart';
 import 'package:flickloft/router.dart';
 import 'package:flickloft/utils.dart';
+import 'package:flickloft/utils/app_telemetry.dart';
 import 'package:flickloft/utils/views/tv/components/tv_button.dart';
 import 'package:flickloft/utils/views/tv/components/tv_overscan.dart';
 import 'package:flutter/material.dart';
@@ -381,6 +382,17 @@ class TVSettingsScreen extends StatelessWidget {
                       value: state.forceTvUi,
                     ),
                   ),
+                  if (appTelemetry.endpoint != null)
+                    SettingsTile(
+                      title: locals.grafanaTelemetry,
+                      description: locals.grafanaTelemetryDisclosure,
+                      onSelected: (context) =>
+                          cubit.setGrafanaTelemetry(!state.grafanaTelemetry),
+                      trailing: Switch(
+                        onChanged: cubit.setGrafanaTelemetry,
+                        value: state.grafanaTelemetry,
+                      ),
+                    ),
                   SettingsTitle(title: locals.about),
                   SettingsTile(
                     title: '${locals.name}: $appName',

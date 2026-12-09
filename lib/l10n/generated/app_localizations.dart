@@ -2260,6 +2260,18 @@ abstract class AppLocalizations {
   /// **'Force TV interface'**
   String get forceTvUi;
 
+  /// No description provided for @grafanaTelemetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Share usage and error counts'**
+  String get grafanaTelemetry;
+
+  /// No description provided for @grafanaTelemetryDisclosure.
+  ///
+  /// In en, this message translates to:
+  /// **'Helps us see which features to improve and what to fix.\n• Grafana (when configured): counts of feature visits and errors\n• Never shared: account IDs, videos you watch, searches, or session recordings\nTurn this off any time to stop sharing.'**
+  String get grafanaTelemetryDisclosure;
+
   /// No description provided for @forceTvUiExplanation.
   ///
   /// In en, this message translates to:

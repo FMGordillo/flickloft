@@ -1215,6 +1215,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get forceTvUi => '強制的にテレビ向けの表示';
 
   @override
+  String get grafanaTelemetry => 'Share usage and error counts';
+
+  @override
+  String get grafanaTelemetryDisclosure =>
+      'Helps us see which features to improve and what to fix.\n• Grafana (when configured): counts of feature visits and errors\n• Never shared: account IDs, videos you watch, searches, or session recordings\nTurn this off any time to stop sharing.';
+
+  @override
   String get forceTvUiExplanation =>
       '表示を強制的にテレビ用にすることで、リーンバックシステム設定がない一部の端末でも役立ちます。アプリの再起動が必要';
 

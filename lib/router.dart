@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -45,6 +47,7 @@ import 'package:flickloft/settings/views/tv/screens/search_history_settings.dart
 import 'package:flickloft/settings/views/tv/screens/settings.dart';
 import 'package:flickloft/settings/views/tv/screens/sponsor_block_settings.dart';
 import 'package:flickloft/subscription_management/view/screens/manage_subscriptions.dart';
+import 'package:flickloft/utils/app_telemetry.dart';
 import 'package:flickloft/utils/models/paginated_list.dart';
 import 'package:flickloft/utils/views/tv/components/select_from_list.dart';
 import 'package:flickloft/utils/views/tv/components/tv_plain_text.dart';
@@ -317,8 +320,34 @@ class AppRouter extends RootStackRouter {
 }
 
 class MyRouteObserver extends AutoRouterObserver {
+  void _recordFeature(String? name) {
+    final event = switch (name) {
+      HomeRoute.name || TvHomeRoute.name => TelemetryEvent.home,
+      SearchRoute.name || TvSearchRoute.name => TelemetryEvent.search,
+      VideoRoute.name || TvVideoRoute.name => TelemetryEvent.videos,
+      ChannelRoute.name || TvChannelRoute.name => TelemetryEvent.channels,
+      SubscriptionRoute.name => TelemetryEvent.subscriptions,
+      SuggestionsRoute.name => TelemetryEvent.suggestions,
+      PlaylistsRoute.name ||
+      TvPlaylistGridRoute.name => TelemetryEvent.playlists,
+      DownloadsRoute.name => TelemetryEvent.downloads,
+      CommentsRoute.name => TelemetryEvent.comments,
+      _ => null,
+    };
+    if (event != null) unawaited(appTelemetry.record(event));
+  }
+
+  @override
+  void didInitTabRoute(TabPageRoute route, TabPageRoute? previousRoute) =>
+      _recordFeature(route.name);
+
+  @override
+  void didChangeTabRoute(TabPageRoute route, TabPageRoute previousRoute) =>
+      _recordFeature(route.name);
+
   @override
   void didPush(Route route, Route? previousRoute) {
+    _recordFeature(route.data?.name);
     log.fine(
       'New route pushed: ${route.settings.name}, ${route.runtimeType}, previous route: ${previousRoute?.settings.name}, ${previousRoute.runtimeType}',
     );
@@ -337,17 +366,4 @@ class MyRouteObserver extends AutoRouterObserver {
     log.fine('current route: ${appRouter.current.name}');
     super.didPop(route, previousRoute);
   }
-
-  /*
-  // only override to observer tab routes
-  @override
-  void didInitTabRoute(TabPageRoute route, TabPageRoute? previousRoute) {
-    print('Tab route visited: ${route.name}');
-  }
-
-  @override
-  void didChangeTabRoute(TabPageRoute route, TabPageRoute previousRoute) {
-    print('Tab route re-visited: ${route.name}');
-  }
-*/
 }
