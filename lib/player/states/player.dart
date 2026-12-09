@@ -19,6 +19,7 @@ import 'package:flickloft/player/models/media_command.dart';
 import 'package:flickloft/player/models/media_event.dart';
 import 'package:flickloft/player/states/interfaces/media_player.dart';
 import 'package:flickloft/utils.dart';
+import 'package:flickloft/utils/app_telemetry.dart';
 import 'package:flickloft/utils/models/image_object.dart';
 import 'package:logging/logging.dart';
 import 'package:simple_pip_mode/simple_pip.dart';
@@ -113,6 +114,10 @@ class PlayerCubit extends Cubit<PlayerState> with WidgetsBindingObserver {
   }
 
   void setEvent(MediaEvent event) {
+    if (event.state == MediaState.error &&
+        state.mediaEvent.state != MediaState.error) {
+      unawaited(appTelemetry.record(TelemetryEvent.playbackError));
+    }
     handleMediaEvent(event);
     if (event.type != MediaEventType.progress) {
       _publishPlaybackState(event);

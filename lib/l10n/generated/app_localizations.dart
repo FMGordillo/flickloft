@@ -2260,6 +2260,18 @@ abstract class AppLocalizations {
   /// **'Force TV interface'**
   String get forceTvUi;
 
+  /// No description provided for @grafanaTelemetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Share usage and error counts'**
+  String get grafanaTelemetry;
+
+  /// No description provided for @grafanaTelemetryDisclosure.
+  ///
+  /// In en, this message translates to:
+  /// **'Off by default. If enabled, Flickloft sends counts of feature visits, playback failures, and unexpected app errors to its operator’s Grafana to help improve the app. Reports do not include account or device IDs, videos, searches, or error details. Turn this off at any time to stop sharing.'**
+  String get grafanaTelemetryDisclosure;
+
   /// No description provided for @forceTvUiExplanation.
   ///
   /// In en, this message translates to:

@@ -25,6 +25,19 @@ Future<void> main() async {
     expect(settingsCubit.state.rememberSubtitles, isFalse);
   });
 
+  test(
+    'Grafana monitoring is off until opted in and persists changes',
+    () async {
+      expect(settingsCubit.state.grafanaTelemetry, isFalse);
+      await settingsCubit.setGrafanaTelemetry(true);
+      expect(settingsCubit.state.grafanaTelemetry, isTrue);
+      expect(SettingsState.init().grafanaTelemetry, isTrue);
+      await settingsCubit.setGrafanaTelemetry(false);
+      expect(settingsCubit.state.grafanaTelemetry, isFalse);
+      expect(SettingsState.init().grafanaTelemetry, isFalse);
+    },
+  );
+
   test('setting and reading settings', () async {
     // testing boolean setting
     expect(settingsCubit.state.disableBrightnessAdjustment, false);

@@ -1409,6 +1409,8 @@
   "disableBrightnessAdjustmentExplanation": "Disable dragging on the left of the player to adjust the screen brightness, in case the app gets stuck overriding the system brightness",
   "retry": "Retry",
   "forceTvUi": "Force TV interface",
+  "grafanaTelemetry": "Share usage and error counts",
+  "grafanaTelemetryDisclosure": "Off by default. If enabled, Flickloft sends counts of feature visits, playback failures, and unexpected app errors to its operator’s Grafana to help improve the app. Reports do not include account or device IDs, videos, searches, or error details. Turn this off at any time to stop sharing.",
   "forceTvUiExplanation": "Force the interface to be the TV experience, can be useful for some devices that do not have the leanback system config. App restart required",
   "noPublicServers": "No public servers are available",
   "tapToSeeHow": "Tap to see how to host your own",

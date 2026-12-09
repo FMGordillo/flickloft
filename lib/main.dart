@@ -21,6 +21,7 @@ import 'package:flickloft/settings/models/db/settings.dart';
 import 'package:flickloft/settings/models/errors/no_server_selected.dart';
 import 'package:flickloft/settings/states/settings.dart';
 import 'package:flickloft/utils.dart';
+import 'package:flickloft/utils/app_telemetry.dart';
 import 'package:flickloft/utils/models/pending_crash.dart';
 import 'package:flickloft/utils/sembast_sqflite_database.dart';
 import 'package:flickloft/workmanager.dart';
@@ -76,6 +77,10 @@ Future<void> main() async {
   // FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
   db = await SembastSqfDb.create();
   await fileDb.syncWithDb();
+  if (appTelemetry.endpoint != null) {
+    appTelemetry.enabled =
+        db.getSettings(grafanaTelemetrySettingName)?.value == 'true';
+  }
 
   Logger.root.onRecord.listen((record) async {
     if (record.level == Level.INFO || record.level == Level.SEVERE) {
@@ -120,10 +125,12 @@ Future<void> main() async {
 
   // Uncaught errors are kept for the next launch, which offers to report them.
   FlutterError.onError = (details) {
+    unawaited(appTelemetry.record(TelemetryEvent.frameworkError));
     FlutterError.presentError(details);
     _savePendingCrash(details.exceptionAsString(), details.stack);
   };
   PlatformDispatcher.instance.onError = (error, stack) {
+    unawaited(appTelemetry.record(TelemetryEvent.uncaughtError));
     _savePendingCrash(error, stack);
     return false; // not handled here: keep the default engine behaviour
   };

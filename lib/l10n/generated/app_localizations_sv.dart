@@ -1278,6 +1278,13 @@ class AppLocalizationsSv extends AppLocalizations {
   String get forceTvUi => 'Tvinga TV-gränssnitt';
 
   @override
+  String get grafanaTelemetry => 'Share usage and error counts';
+
+  @override
+  String get grafanaTelemetryDisclosure =>
+      'Off by default. If enabled, Flickloft sends counts of feature visits, playback failures, and unexpected app errors to its operator’s Grafana to help improve the app. Reports do not include account or device IDs, videos, searches, or error details. Turn this off at any time to stop sharing.';
+
+  @override
   String get forceTvUiExplanation =>
       'Tvinga gränssnittet att vara TV-upplevelsen, kan vara användbart för vissa enheter som inte har leanback-systemkonfiguration. Omstart av appen krävs';
 

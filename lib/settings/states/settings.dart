@@ -16,6 +16,7 @@ import '../../globals.dart';
 import '../../home/models/db/home_layout.dart';
 import '../../player/states/player.dart';
 import '../../utils.dart';
+import '../../utils/app_telemetry.dart';
 import '../../utils/models/country.dart';
 import '../models/db/settings.dart';
 
@@ -386,6 +387,12 @@ class SettingsCubit extends Cubit<SettingsState> {
   setUseSearchHistory(bool b) async =>
       await _set(useSearchHistorySettingName, b);
 
+  Future<void> setGrafanaTelemetry(bool enabled) async {
+    if (!enabled) appTelemetry.enabled = false;
+    await _set(grafanaTelemetrySettingName, enabled);
+    if (enabled) appTelemetry.enabled = true;
+  }
+
   setAppLayout(List<HomeDataSource> layout) async {
     var layoutToString = layout.map((e) => e.name).join(",");
     await _set(appLayoutSettingName, layoutToString);
@@ -479,6 +486,9 @@ sealed class SettingsState with _$SettingsState {
   //late Map<String, SettingsValue> settings;
 
   bool get sponsorBlock => _get(useSponsorBlock)?.value == 'true';
+
+  bool get grafanaTelemetry =>
+      _get(grafanaTelemetrySettingName)?.value == 'true';
 
   int get onOpen => int.parse(_get(onOpenSettingName)?.value ?? '0');
 

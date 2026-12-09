@@ -276,6 +276,20 @@ CORS policy must allow the `Authorization` header for signed-in requests and
 `DELETE` for actions such as unsubscribing. Cookie login, downloads, and
 background notifications are not available on the web.
 
+### Optional Grafana monitoring
+
+Standard builds have no collector configured. For a managed build, pass
+`--dart-define=GRAFANA_TELEMETRY_URL=/path/to/collector` on HTTPS web (same
+origin), or use the full HTTPS collector URL for native builds. The endpoint
+must accept [Faro](https://grafana.com/docs/alloy/latest/reference/components/faro/faro.receiver/)
+event POSTs. There is no client secret; keep the endpoint behind your deployment's
+access controls rather than bypassing them for native clients.
+
+Users must explicitly opt in under **Settings → Share usage and error counts**.
+Only fixed feature and error-category names are sent, with no account, device,
+session, media, search or error details. Requests are best-effort and are not
+queued or retried. The separate, manually submitted bug report is unchanged.
+
 ### Translations
 
 ![Translation status](https://hosted.weblate.org/widgets/clipious/-/app-translation/multi-auto.svg)
