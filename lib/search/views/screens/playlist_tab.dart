@@ -1,13 +1,13 @@
 import 'package:auto_route/annotations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:clipious/globals.dart';
-import 'package:clipious/playlists/models/playlist.dart';
-import 'package:clipious/playlists/views/components/playlist_list.dart';
-import 'package:clipious/search/models/search_type.dart';
-import 'package:clipious/search/states/search.dart';
-import 'package:clipious/search/views/screens/search.dart';
-import 'package:clipious/utils/models/paginated_list.dart';
+import 'package:flickloft/globals.dart';
+import 'package:flickloft/playlists/models/playlist.dart';
+import 'package:flickloft/playlists/views/components/playlist_list.dart';
+import 'package:flickloft/search/models/search_type.dart';
+import 'package:flickloft/search/states/search.dart';
+import 'package:flickloft/search/views/screens/search.dart';
+import 'package:flickloft/utils/models/paginated_list.dart';
 
 @RoutePage()
 class SearchPlaylistTab extends StatelessWidget {

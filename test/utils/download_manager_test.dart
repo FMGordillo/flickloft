@@ -1,13 +1,13 @@
 import 'dart:io';
 
-import 'package:clipious/downloads/states/download_manager.dart';
-import 'package:clipious/globals.dart';
-import 'package:clipious/player/states/player.dart';
-import 'package:clipious/service.dart';
-import 'package:clipious/settings/models/db/server.dart';
-import 'package:clipious/utils/sembast_sqflite_database.dart';
-import 'package:clipious/videos/models/format_stream.dart';
-import 'package:clipious/videos/models/video.dart';
+import 'package:flickloft/downloads/states/download_manager.dart';
+import 'package:flickloft/globals.dart';
+import 'package:flickloft/player/states/player.dart';
+import 'package:flickloft/service.dart';
+import 'package:flickloft/settings/models/db/server.dart';
+import 'package:flickloft/utils/sembast_sqflite_database.dart';
+import 'package:flickloft/videos/models/format_stream.dart';
+import 'package:flickloft/videos/models/video.dart';
 import 'package:easy_debounce/easy_throttle.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';

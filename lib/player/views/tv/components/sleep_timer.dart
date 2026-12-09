@@ -1,10 +1,10 @@
-import 'package:clipious/player/models/sleep_timer.dart';
-import 'package:clipious/l10n/generated/app_localizations.dart';
+import 'package:flickloft/player/models/sleep_timer.dart';
+import 'package:flickloft/l10n/generated/app_localizations.dart';
 
-import 'package:clipious/player/states/sleep_timer.dart';
-import 'package:clipious/player/views/tv/components/player_settings.dart';
-import 'package:clipious/utils.dart';
-import 'package:clipious/utils/views/tv/components/tv_button.dart';
+import 'package:flickloft/player/states/sleep_timer.dart';
+import 'package:flickloft/player/views/tv/components/player_settings.dart';
+import 'package:flickloft/utils.dart';
+import 'package:flickloft/utils/views/tv/components/tv_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';

@@ -1,8 +1,8 @@
 import 'dart:async';
 
-import 'package:clipious/settings/models/errors/invidious_service_error.dart';
-import 'package:clipious/utils/models/paginated_list.dart';
-import 'package:clipious/utils/states/item_list.dart';
+import 'package:flickloft/settings/models/errors/invidious_service_error.dart';
+import 'package:flickloft/utils/models/paginated_list.dart';
+import 'package:flickloft/utils/states/item_list.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 class _FailingList extends PaginatedList<String> {

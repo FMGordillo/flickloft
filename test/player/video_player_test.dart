@@ -1,11 +1,11 @@
-import 'package:clipious/app/states/app.dart';
-import 'package:clipious/home/models/db/home_layout.dart';
-import 'package:clipious/player/models/media_event.dart';
-import 'package:clipious/player/states/player.dart';
-import 'package:clipious/player/states/video_player.dart';
-import 'package:clipious/settings/models/db/server.dart';
-import 'package:clipious/settings/states/settings.dart';
-import 'package:clipious/videos/models/video.dart';
+import 'package:flickloft/app/states/app.dart';
+import 'package:flickloft/home/models/db/home_layout.dart';
+import 'package:flickloft/player/models/media_event.dart';
+import 'package:flickloft/player/states/player.dart';
+import 'package:flickloft/player/states/video_player.dart';
+import 'package:flickloft/settings/models/db/server.dart';
+import 'package:flickloft/settings/states/settings.dart';
+import 'package:flickloft/videos/models/video.dart';
 import 'dart:collection';
 
 import 'package:flutter/material.dart';
@@ -16,8 +16,8 @@ import 'package:river_player/src/video_player/video_player.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 import 'package:wakelock_plus_platform_interface/wakelock_plus_platform_interface.dart';
 
-import 'package:clipious/globals.dart';
-import 'package:clipious/utils/sembast_sqflite_database.dart';
+import 'package:flickloft/globals.dart';
+import 'package:flickloft/utils/sembast_sqflite_database.dart';
 
 import '../test_app_cubit.dart';
 import '../test_player_cubit.dart';

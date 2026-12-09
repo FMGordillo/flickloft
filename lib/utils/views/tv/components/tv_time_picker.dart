@@ -2,11 +2,11 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:clipious/globals.dart';
-import 'package:clipious/router.dart';
-import 'package:clipious/utils/states/tv/time_picker.dart';
-import 'package:clipious/utils/views/tv/components/tv_button.dart';
-import 'package:clipious/utils/views/tv/components/tv_overscan.dart';
+import 'package:flickloft/globals.dart';
+import 'package:flickloft/router.dart';
+import 'package:flickloft/utils/states/tv/time_picker.dart';
+import 'package:flickloft/utils/views/tv/components/tv_button.dart';
+import 'package:flickloft/utils/views/tv/components/tv_overscan.dart';
 
 RegExp time = RegExp(r'^[0-2][0-3]:[0-5][0-9]:[0-5][0-9]$');
 

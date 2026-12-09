@@ -1,12 +1,12 @@
 import 'package:auto_route/annotations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:clipious/l10n/generated/app_localizations.dart';
+import 'package:flickloft/l10n/generated/app_localizations.dart';
 import 'package:gap/gap.dart';
-import 'package:clipious/settings/views/tv/screens/settings.dart';
-import 'package:clipious/utils/string.dart';
-import 'package:clipious/utils/views/tv/components/tv_button.dart';
-import 'package:clipious/utils/views/tv/components/tv_overscan.dart';
+import 'package:flickloft/settings/views/tv/screens/settings.dart';
+import 'package:flickloft/utils/string.dart';
+import 'package:flickloft/utils/views/tv/components/tv_button.dart';
+import 'package:flickloft/utils/views/tv/components/tv_overscan.dart';
 
 import '../../../../app/states/app.dart';
 import '../../../../utils.dart';

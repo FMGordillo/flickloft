@@ -1,8 +1,8 @@
 import 'dart:io';
 
-import 'package:clipious/globals.dart';
-import 'package:clipious/settings/models/db/server.dart';
-import 'package:clipious/utils/sembast_sqflite_database.dart';
+import 'package:flickloft/globals.dart';
+import 'package:flickloft/settings/models/db/server.dart';
+import 'package:flickloft/utils/sembast_sqflite_database.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';

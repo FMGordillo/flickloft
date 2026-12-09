@@ -1,10 +1,10 @@
 import 'dart:io';
 
-import 'package:clipious/globals.dart';
-import 'package:clipious/l10n/generated/app_localizations.dart';
-import 'package:clipious/settings/states/settings.dart';
-import 'package:clipious/utils/bug_report.dart';
-import 'package:clipious/utils/models/pending_crash.dart';
+import 'package:flickloft/globals.dart';
+import 'package:flickloft/l10n/generated/app_localizations.dart';
+import 'package:flickloft/settings/states/settings.dart';
+import 'package:flickloft/utils/bug_report.dart';
+import 'package:flickloft/utils/models/pending_crash.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:clipious/l10n/generated/app_localizations.dart';
-import 'package:clipious/channels/models/channel_sort_by.dart';
+import 'package:flickloft/l10n/generated/app_localizations.dart';
+import 'package:flickloft/channels/models/channel_sort_by.dart';
 
 class SortDropdownButton extends StatelessWidget {
   final ChannelSortBy selectedSortingOption;

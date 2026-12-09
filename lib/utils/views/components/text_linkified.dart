@@ -1,9 +1,9 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:clipious/videos/models/video.dart';
+import 'package:flickloft/videos/models/video.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_linkify/flutter_linkify.dart';
-import 'package:clipious/player/states/player.dart';
-import 'package:clipious/router.dart';
+import 'package:flickloft/player/states/player.dart';
+import 'package:flickloft/router.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../globals.dart';

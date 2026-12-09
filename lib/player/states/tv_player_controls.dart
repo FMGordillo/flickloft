@@ -1,11 +1,11 @@
 import 'package:bloc/bloc.dart';
-import 'package:clipious/videos/models/video.dart';
+import 'package:flickloft/videos/models/video.dart';
 import 'package:easy_debounce/easy_debounce.dart';
 import 'package:easy_debounce/easy_throttle.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:clipious/player/states/player.dart';
+import 'package:flickloft/player/states/player.dart';
 import 'package:logging/logging.dart';
 
 import '../../utils.dart';

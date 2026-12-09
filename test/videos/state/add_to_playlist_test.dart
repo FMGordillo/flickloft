@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:clipious/globals.dart';
-import 'package:clipious/videos/states/add_to_playlist.dart';
+import 'package:flickloft/globals.dart';
+import 'package:flickloft/videos/states/add_to_playlist.dart';
 
 import '../../utils/server.dart';
 

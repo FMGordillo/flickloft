@@ -1,12 +1,12 @@
 import 'package:easy_debounce/easy_throttle.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:clipious/downloads/models/downloaded_video.dart';
-import 'package:clipious/globals.dart';
-import 'package:clipious/player/models/dash_audio_track.dart';
-import 'package:clipious/player/models/track_labels.dart';
-import 'package:clipious/player/states/interfaces/media_player.dart';
-import 'package:clipious/settings/models/db/server.dart';
-import 'package:clipious/videos/models/video.dart';
+import 'package:flickloft/downloads/models/downloaded_video.dart';
+import 'package:flickloft/globals.dart';
+import 'package:flickloft/player/models/dash_audio_track.dart';
+import 'package:flickloft/player/models/track_labels.dart';
+import 'package:flickloft/player/states/interfaces/media_player.dart';
+import 'package:flickloft/settings/models/db/server.dart';
+import 'package:flickloft/videos/models/video.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:logging/logging.dart';
 

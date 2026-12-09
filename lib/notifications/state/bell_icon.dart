@@ -1,7 +1,7 @@
 import 'package:bloc/bloc.dart';
-import 'package:clipious/globals.dart';
-import 'package:clipious/notifications/models/db/channel_notifications.dart';
-import 'package:clipious/notifications/models/db/playlist_notifications.dart';
+import 'package:flickloft/globals.dart';
+import 'package:flickloft/notifications/models/db/channel_notifications.dart';
+import 'package:flickloft/notifications/models/db/playlist_notifications.dart';
 
 import '../../settings/states/settings.dart';
 import '../views/components/bell_icon.dart';

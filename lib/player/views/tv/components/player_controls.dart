@@ -1,13 +1,13 @@
-import 'package:clipious/player/states/tv_player_controls.dart';
-import 'package:clipious/player/views/tv/components/player_settings.dart';
-import 'package:clipious/utils/views/components/thumbnail.dart';
-import 'package:clipious/utils/views/tv/components/tv_button.dart';
-import 'package:clipious/utils/views/tv/components/tv_horizontal_item_list.dart';
-import 'package:clipious/utils/views/tv/components/tv_overscan.dart';
-import 'package:clipious/videos/models/video.dart';
+import 'package:flickloft/player/states/tv_player_controls.dart';
+import 'package:flickloft/player/views/tv/components/player_settings.dart';
+import 'package:flickloft/utils/views/components/thumbnail.dart';
+import 'package:flickloft/utils/views/tv/components/tv_button.dart';
+import 'package:flickloft/utils/views/tv/components/tv_horizontal_item_list.dart';
+import 'package:flickloft/utils/views/tv/components/tv_overscan.dart';
+import 'package:flickloft/videos/models/video.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:clipious/l10n/generated/app_localizations.dart';
+import 'package:flickloft/l10n/generated/app_localizations.dart';
 
 import '../../../../globals.dart';
 import '../../../../utils.dart';

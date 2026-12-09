@@ -1,14 +1,14 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:clipious/comments/states/single_comment.dart';
-import 'package:clipious/comments/views/components/comments.dart';
-import 'package:clipious/router.dart';
-import 'package:clipious/utils/views/components/text_linkified.dart';
-import 'package:clipious/utils/views/components/thumbnail.dart';
-import 'package:clipious/videos/models/video.dart';
+import 'package:flickloft/comments/states/single_comment.dart';
+import 'package:flickloft/comments/views/components/comments.dart';
+import 'package:flickloft/router.dart';
+import 'package:flickloft/utils/views/components/text_linkified.dart';
+import 'package:flickloft/utils/views/components/thumbnail.dart';
+import 'package:flickloft/videos/models/video.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:clipious/l10n/generated/app_localizations.dart';
+import 'package:flickloft/l10n/generated/app_localizations.dart';
 
 import '../../../player/states/player.dart';
 import '../../../utils/models/image_object.dart';

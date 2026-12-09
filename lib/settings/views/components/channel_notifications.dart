@@ -1,11 +1,11 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:clipious/l10n/generated/app_localizations.dart';
-import 'package:clipious/notifications/models/db/channel_notifications.dart';
-import 'package:clipious/router.dart';
-import 'package:clipious/settings/states/channel_notifications.dart';
-import 'package:clipious/utils.dart';
+import 'package:flickloft/l10n/generated/app_localizations.dart';
+import 'package:flickloft/notifications/models/db/channel_notifications.dart';
+import 'package:flickloft/router.dart';
+import 'package:flickloft/settings/states/channel_notifications.dart';
+import 'package:flickloft/utils.dart';
 
 class ChannelNotificationList extends StatelessWidget {
   const ChannelNotificationList({super.key});

@@ -1,21 +1,21 @@
 import 'dart:io' show Platform;
 import 'dart:math';
 
-import 'package:clipious/router.dart';
-import 'package:clipious/settings/models/db/settings.dart';
+import 'package:flickloft/router.dart';
+import 'package:flickloft/settings/models/db/settings.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:clipious/l10n/generated/app_localizations.dart';
+import 'package:flickloft/l10n/generated/app_localizations.dart';
 import 'package:intl/intl.dart';
-import 'package:clipious/globals.dart';
-import 'package:clipious/player/states/player.dart';
-import 'package:clipious/settings/states/settings.dart';
-import 'package:clipious/utils/models/sharelink.dart';
-import 'package:clipious/utils/views/tv/components/tv_button.dart';
-import 'package:clipious/utils/views/tv/components/tv_overscan.dart';
+import 'package:flickloft/globals.dart';
+import 'package:flickloft/player/states/player.dart';
+import 'package:flickloft/settings/states/settings.dart';
+import 'package:flickloft/utils/models/sharelink.dart';
+import 'package:flickloft/utils/views/tv/components/tv_button.dart';
+import 'package:flickloft/utils/views/tv/components/tv_overscan.dart';
 import 'package:logging/logging.dart';
 import 'package:share_plus/share_plus.dart';
 

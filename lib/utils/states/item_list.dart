@@ -1,12 +1,12 @@
 import 'dart:async';
 
 import 'package:bloc/bloc.dart';
-import 'package:clipious/globals.dart';
-import 'package:clipious/videos/models/video.dart';
+import 'package:flickloft/globals.dart';
+import 'package:flickloft/videos/models/video.dart';
 import 'package:easy_debounce/easy_debounce.dart';
 import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:clipious/settings/models/errors/invidious_service_error.dart';
+import 'package:flickloft/settings/models/errors/invidious_service_error.dart';
 import 'package:logging/logging.dart';
 
 import '../models/paginated_list.dart';

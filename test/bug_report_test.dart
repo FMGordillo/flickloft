@@ -1,4 +1,4 @@
-import 'package:clipious/utils/bug_report.dart';
+import 'package:flickloft/utils/bug_report.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 String _body({String? stack, String description = 'Button does nothing'}) =>
@@ -15,7 +15,7 @@ void main() {
   test('huge stack trace is truncated so the URL stays under the limit', () {
     final hugeStack = List.generate(
       5000,
-      (i) => '#$i package:clipious/some/file.dart:$i:1 ünïcödé 🔥',
+      (i) => '#$i package:flickloft/some/file.dart:$i:1 ünïcödé 🔥',
     ).join('\n');
     final issue = buildIssueUrl(
       buildIssueTitle(description: '', error: 'StateError: boom'),

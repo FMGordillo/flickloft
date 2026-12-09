@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:clipious/downloads/models/downloaded_video.dart';
-import 'package:clipious/player/states/player.dart';
-import 'package:clipious/player/views/components/mini_player_controls.dart';
-import 'package:clipious/player/views/components/mini_player_progress.dart';
+import 'package:flickloft/downloads/models/downloaded_video.dart';
+import 'package:flickloft/player/states/player.dart';
+import 'package:flickloft/player/views/components/mini_player_controls.dart';
+import 'package:flickloft/player/views/components/mini_player_progress.dart';
 
 import '../../../videos/models/video.dart';
 

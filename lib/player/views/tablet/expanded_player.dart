@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:clipious/globals.dart';
-import 'package:clipious/player/states/interfaces/media_player.dart';
-import 'package:clipious/player/states/player.dart';
+import 'package:flickloft/globals.dart';
+import 'package:flickloft/player/states/interfaces/media_player.dart';
+import 'package:flickloft/player/states/player.dart';
 import '../../../videos/views/components/info.dart';
 import '../components/mini_player_controls.dart';
 

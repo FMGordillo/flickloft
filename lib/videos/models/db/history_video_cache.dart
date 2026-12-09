@@ -1,4 +1,4 @@
-import 'package:clipious/videos/models/video.dart';
+import 'package:flickloft/videos/models/video.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 import '../../../globals.dart';

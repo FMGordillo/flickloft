@@ -1,11 +1,11 @@
-import 'package:clipious/videos/models/video.dart';
+import 'package:flickloft/videos/models/video.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_swipe_action_cell/core/cell.dart';
-import 'package:clipious/playlists/views/components/playlist_thumbnail.dart';
-import 'package:clipious/utils.dart';
-import 'package:clipious/utils/views/components/placeholders.dart';
-import 'package:clipious/videos/views/components/compact_video.dart';
+import 'package:flickloft/playlists/views/components/playlist_thumbnail.dart';
+import 'package:flickloft/utils.dart';
+import 'package:flickloft/utils/views/components/placeholders.dart';
+import 'package:flickloft/videos/views/components/compact_video.dart';
 
 import '../../../globals.dart';
 import '../../../videos/views/components/add_to_queue_button.dart';

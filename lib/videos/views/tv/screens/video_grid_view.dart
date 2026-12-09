@@ -1,12 +1,12 @@
 import 'package:auto_route/annotations.dart';
-import 'package:clipious/l10n/generated/app_localizations.dart';
-import 'package:clipious/videos/models/video.dart';
+import 'package:flickloft/l10n/generated/app_localizations.dart';
+import 'package:flickloft/videos/models/video.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:clipious/utils/models/paginated_list.dart';
-import 'package:clipious/utils/views/components/placeholders.dart';
-import 'package:clipious/utils/views/tv/components/tv_overscan.dart';
-import 'package:clipious/videos/views/tv/components/video_item.dart';
+import 'package:flickloft/utils/models/paginated_list.dart';
+import 'package:flickloft/utils/views/components/placeholders.dart';
+import 'package:flickloft/utils/views/tv/components/tv_overscan.dart';
+import 'package:flickloft/videos/views/tv/components/video_item.dart';
 
 import '../../../../utils/states/item_list.dart';
 

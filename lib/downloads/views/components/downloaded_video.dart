@@ -1,12 +1,12 @@
-import 'package:clipious/utils.dart';
+import 'package:flickloft/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:clipious/l10n/generated/app_localizations.dart';
-import 'package:clipious/downloads/models/downloaded_video.dart';
-import 'package:clipious/downloads/states/download_manager.dart';
-import 'package:clipious/downloads/states/downloaded_video.dart';
-import 'package:clipious/globals.dart';
-import 'package:clipious/player/states/player.dart';
+import 'package:flickloft/l10n/generated/app_localizations.dart';
+import 'package:flickloft/downloads/models/downloaded_video.dart';
+import 'package:flickloft/downloads/states/download_manager.dart';
+import 'package:flickloft/downloads/states/downloaded_video.dart';
+import 'package:flickloft/globals.dart';
+import 'package:flickloft/player/states/player.dart';
 
 import '../../../videos/views/components/compact_video.dart';
 

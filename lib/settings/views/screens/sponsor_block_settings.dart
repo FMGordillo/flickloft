@@ -1,10 +1,10 @@
 import 'package:auto_route/annotations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:clipious/l10n/generated/app_localizations.dart';
-import 'package:clipious/settings/models/db/settings.dart';
-import 'package:clipious/settings/states/settings.dart';
-import 'package:clipious/videos/models/sponsor_segment_types.dart';
+import 'package:flickloft/l10n/generated/app_localizations.dart';
+import 'package:flickloft/settings/models/db/settings.dart';
+import 'package:flickloft/settings/states/settings.dart';
+import 'package:flickloft/videos/models/sponsor_segment_types.dart';
 import 'package:settings_ui/settings_ui.dart';
 
 import 'settings.dart';

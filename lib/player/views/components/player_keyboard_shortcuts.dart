@@ -1,5 +1,5 @@
-import 'package:clipious/player/states/interfaces/media_player.dart';
-import 'package:clipious/player/states/player.dart';
+import 'package:flickloft/player/states/interfaces/media_player.dart';
+import 'package:flickloft/player/states/player.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';

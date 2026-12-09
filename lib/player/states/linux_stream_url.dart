@@ -1,8 +1,8 @@
-import 'package:clipious/globals.dart';
-import 'package:clipious/settings/models/db/server.dart';
-import 'package:clipious/utils/invidious_web_url.dart';
-import 'package:clipious/videos/models/adaptive_format.dart';
-import 'package:clipious/videos/models/video.dart';
+import 'package:flickloft/globals.dart';
+import 'package:flickloft/settings/models/db/server.dart';
+import 'package:flickloft/utils/invidious_web_url.dart';
+import 'package:flickloft/videos/models/adaptive_format.dart';
+import 'package:flickloft/videos/models/video.dart';
 import 'package:flutter/foundation.dart';
 
 final _googleCdnRegex = RegExp(r'https://(.+)googlevideo.com/');

@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:clipious/player/models/dash_audio_track.dart';
+import 'package:flickloft/player/models/dash_audio_track.dart';
 
 const _manifest = '''
 <?xml version="1.0" encoding="UTF-8"?>

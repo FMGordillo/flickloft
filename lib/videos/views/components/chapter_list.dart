@@ -1,5 +1,5 @@
-import 'package:clipious/utils.dart';
-import 'package:clipious/videos/models/chapter.dart';
+import 'package:flickloft/utils.dart';
+import 'package:flickloft/videos/models/chapter.dart';
 import 'package:flutter/material.dart';
 
 class ChapterList extends StatelessWidget {

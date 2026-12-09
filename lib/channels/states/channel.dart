@@ -1,6 +1,6 @@
 import 'package:bloc/bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:clipious/channels/models/channel_sort_by.dart';
+import 'package:flickloft/channels/models/channel_sort_by.dart';
 import 'package:logging/logging.dart';
 
 import '../../globals.dart';

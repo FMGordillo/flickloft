@@ -1,22 +1,22 @@
 import 'dart:ui';
 
 import 'package:auto_route/auto_route.dart';
-import 'package:clipious/utils/views/components/thumbnail.dart';
+import 'package:flickloft/utils/views/components/thumbnail.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:clipious/l10n/generated/app_localizations.dart';
-import 'package:clipious/app/views/tv/screens/tv_home.dart';
-import 'package:clipious/downloads/states/download_manager.dart';
-import 'package:clipious/globals.dart';
-import 'package:clipious/router.dart';
-import 'package:clipious/settings/states/settings.dart';
-import 'package:clipious/subscription_management/view/tv/tv_subscribe_button.dart';
-import 'package:clipious/utils/models/paginated_list.dart';
-import 'package:clipious/utils/views/tv/components/tv_button.dart';
-import 'package:clipious/utils/views/tv/components/tv_expandable_text.dart';
-import 'package:clipious/utils/views/tv/components/tv_horizontal_item_list.dart';
-import 'package:clipious/utils/views/tv/components/tv_overscan.dart';
-import 'package:clipious/videos/views/components/video_metrics.dart';
+import 'package:flickloft/l10n/generated/app_localizations.dart';
+import 'package:flickloft/app/views/tv/screens/tv_home.dart';
+import 'package:flickloft/downloads/states/download_manager.dart';
+import 'package:flickloft/globals.dart';
+import 'package:flickloft/router.dart';
+import 'package:flickloft/settings/states/settings.dart';
+import 'package:flickloft/subscription_management/view/tv/tv_subscribe_button.dart';
+import 'package:flickloft/utils/models/paginated_list.dart';
+import 'package:flickloft/utils/views/tv/components/tv_button.dart';
+import 'package:flickloft/utils/views/tv/components/tv_expandable_text.dart';
+import 'package:flickloft/utils/views/tv/components/tv_horizontal_item_list.dart';
+import 'package:flickloft/utils/views/tv/components/tv_overscan.dart';
+import 'package:flickloft/videos/views/components/video_metrics.dart';
 
 import '../../../../player/states/player.dart';
 import '../../../../utils/models/image_object.dart';

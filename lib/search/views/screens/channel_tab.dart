@@ -1,15 +1,15 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:clipious/channels/models/channel.dart';
-import 'package:clipious/globals.dart';
-import 'package:clipious/router.dart';
-import 'package:clipious/search/models/search_type.dart';
-import 'package:clipious/search/states/search.dart';
-import 'package:clipious/search/views/screens/search.dart';
-import 'package:clipious/utils.dart';
-import 'package:clipious/utils/models/paginated_list.dart';
-import 'package:clipious/utils/views/components/paginated_list_view.dart';
+import 'package:flickloft/channels/models/channel.dart';
+import 'package:flickloft/globals.dart';
+import 'package:flickloft/router.dart';
+import 'package:flickloft/search/models/search_type.dart';
+import 'package:flickloft/search/states/search.dart';
+import 'package:flickloft/search/views/screens/search.dart';
+import 'package:flickloft/utils.dart';
+import 'package:flickloft/utils/models/paginated_list.dart';
+import 'package:flickloft/utils/views/components/paginated_list_view.dart';
 
 @RoutePage()
 class SearchChannelTab extends StatelessWidget {
