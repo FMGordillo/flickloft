@@ -35,6 +35,7 @@ class _SearchScreenState extends State<SearchScreen> {
         LogicalKeyboardKey.escape,
         includeRepeats: false,
       ).accepts(event, keyboard)) {
+        _queryFocus.context!.read<SearchCubit>().discardDraft();
         _queryFocus.unfocus(
           disposition: UnfocusDisposition.previouslyFocusedChild,
         );

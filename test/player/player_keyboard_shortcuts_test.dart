@@ -9,7 +9,9 @@ import 'package:flickloft/player/states/interfaces/media_player.dart';
 import 'package:flickloft/player/states/player.dart';
 import 'package:flickloft/player/views/components/player_keyboard_shortcuts.dart';
 import 'package:flickloft/router.dart';
-import 'package:flickloft/settings/models/db/settings.dart';
+import 'package:flickloft/search/models/search_suggestion.dart';
+import 'package:flickloft/search/states/search.dart';
+import 'package:flickloft/service.dart';
 import 'package:flickloft/settings/states/settings.dart';
 import 'package:flickloft/utils/sembast_sqflite_database.dart';
 import 'package:flickloft/videos/models/video.dart';
@@ -32,23 +34,22 @@ class _Player extends TestPlayerCubit {
   void hide() => emit(state.copyWith(isHidden: true, currentlyPlaying: null));
 }
 
+class _SearchService extends Service {
+  @override
+  Future<SearchSuggestion> getSearchSuggestion(String query) async =>
+      SearchSuggestion(query, ['Suggestion for $query']);
+}
+
 void main() {
   testWidgets(
-    'Search Esc and submit release typing focus, slash restores it',
+    'Search Escape discards drafts and Vim navigation skips the query field',
     (tester) async {
       db = await SembastSqfDb.createInMemory();
+      final originalService = service;
+      service = _SearchService();
+      addTearDown(() => service = originalService);
       final app = TestAppCubit(AppState(0, null, HomeLayout()));
-      final settings = TestSettingsCubit(
-        SettingsState.init().copyWith(
-          settings: {
-            distractionFreeModeSettingName: SettingsValue(
-              distractionFreeModeSettingName,
-              'true',
-            ),
-          },
-        ),
-        app,
-      );
+      final settings = TestSettingsCubit(SettingsState.init(), app);
       final player = _Player(PlayerState.init([]), settings);
       addTearDown(app.close);
       addTearDown(settings.close);
@@ -76,7 +77,11 @@ void main() {
                             ? resultFocus
                             : null,
                         onPressed: () {},
-                        child: const Text('Search result'),
+                        child: Builder(
+                          builder: (context) => Text(
+                            'Results for ${context.watch<SearchCubit>().state.queryController.text}',
+                          ),
+                        ),
                       ),
                     ),
                   ),
@@ -112,17 +117,36 @@ void main() {
       expect(queryFocus.hasPrimaryFocus, isTrue);
       expect(find.byType(AlertDialog), findsNothing);
       await tester.enterText(find.byType(TextField), 'jkl/?');
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pump();
+      expect(find.text('Suggestion for jkl/?'), findsOneWidget);
       await tester.sendKeyEvent(LogicalKeyboardKey.escape);
       await tester.pump();
       expect(queryFocus.hasFocus, isFalse);
-      expect(field.controller!.text, 'jkl/?');
+      expect(field.controller!.text, isEmpty);
+      expect(find.text('Suggestion for jkl/?'), findsNothing);
+      expect(find.textContaining('Results for'), findsNothing);
       await tester.sendKeyEvent(LogicalKeyboardKey.slash, character: '/');
       await tester.pump();
       expect(queryFocus.hasPrimaryFocus, isTrue);
+      await tester.enterText(find.byType(TextField), 'original');
       await tester.testTextInput.receiveAction(TextInputAction.search);
       await tester.pumpAndSettle();
       expect(queryFocus.hasFocus, isFalse);
-      expect(find.text('Search result'), findsOneWidget);
+      expect(find.text('Results for original'), findsOneWidget);
+      await tester.sendKeyEvent(LogicalKeyboardKey.slash, character: '/');
+      await tester.pump();
+      await tester.enterText(find.byType(TextField), 'draft');
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pump();
+      expect(find.text('Suggestion for draft'), findsOneWidget);
+      expect(find.text('Results for original'), findsNothing);
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.pumpAndSettle();
+      expect(queryFocus.hasFocus, isFalse);
+      expect(field.controller!.text, 'original');
+      expect(find.text('Suggestion for draft'), findsNothing);
+      expect(find.text('Results for original'), findsOneWidget);
       await tester.sendKeyEvent(LogicalKeyboardKey.keyJ);
       await tester.pumpAndSettle();
       if (!resultFocus.hasFocus) {
@@ -130,6 +154,14 @@ void main() {
         await tester.pumpAndSettle();
       }
       expect(resultFocus.hasPrimaryFocus, isTrue);
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyK);
+      await tester.pump();
+      expect(queryFocus.hasFocus, isFalse);
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyL, character: 'l');
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyH, character: 'h');
+      await tester.pump();
+      expect(queryFocus.hasFocus, isFalse);
+      expect(field.controller!.text, 'original');
     },
     variant: TargetPlatformVariant.only(
       kIsWeb ? TargetPlatform.android : TargetPlatform.linux,
@@ -361,6 +393,7 @@ void main() {
                           onPressed: () {},
                           child: const Text('Top'),
                         ),
+                        FocusScope(child: TextField(focusNode: input)),
                         Row(
                           children: [
                             TextButton(
@@ -375,7 +408,6 @@ void main() {
                             ),
                           ],
                         ),
-                        TextField(focusNode: input),
                       ],
                     ),
                   ),
@@ -407,8 +439,8 @@ void main() {
       await press(LogicalKeyboardKey.slash, character: '/');
       expect(searches, 1);
 
-      input.requestFocus();
-      await tester.pump();
+      await press(LogicalKeyboardKey.tab);
+      expect(input.hasPrimaryFocus, isTrue);
       expect(
         await tester.sendKeyEvent(LogicalKeyboardKey.keyK, character: 'k'),
         isFalse,
@@ -419,6 +451,11 @@ void main() {
       );
       expect(input.hasPrimaryFocus, isTrue);
       expect(searches, 1);
+
+      top.requestFocus();
+      await tester.pump();
+      await press(LogicalKeyboardKey.keyJ);
+      expect(bottom.hasPrimaryFocus, isTrue);
 
       top.requestFocus();
       player.showBigPlayer();

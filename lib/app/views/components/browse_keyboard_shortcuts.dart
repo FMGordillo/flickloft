@@ -22,9 +22,23 @@ class BrowseKeyboardShortcuts extends StatefulWidget {
 }
 
 class _BrowseKeyboardShortcutsState extends State<BrowseKeyboardShortcuts> {
+  static bool _isEditable(FocusNode node) =>
+      node.context?.findAncestorWidgetOfExactType<EditableText>() != null;
+
+  static bool _targetsEditable(FocusNode node) {
+    if (node is! FocusScopeNode) return _isEditable(node);
+    final child = node.focusedChild;
+    if (child != null) return _targetsEditable(child);
+    final controls = node.traversalDescendants.where(
+      (descendant) => descendant is! FocusScopeNode,
+    );
+    return controls.isNotEmpty && controls.every(_isEditable);
+  }
+
   late final _vimTraversal = ReadingOrderTraversalPolicy(
     requestFocusCallback:
         (node, {alignmentPolicy, alignment, duration, curve}) {
+          if (_targetsEditable(node)) return;
           FocusTraversalPolicy.defaultTraversalRequestFocusCallback(
             VideoListItem.primaryFocusTarget(node),
             alignmentPolicy: alignmentPolicy,
@@ -34,6 +48,32 @@ class _BrowseKeyboardShortcutsState extends State<BrowseKeyboardShortcuts> {
           );
         },
   );
+
+  bool _moveFocus(FocusNode focused, TraversalDirection direction) {
+    final nearestScope = focused.nearestScope;
+    if (nearestScope == null) return false;
+    var scope = nearestScope;
+    while (scope.directionalTraversalEdgeBehavior ==
+        TraversalEdgeBehavior.parentScope) {
+      final parent = scope.enclosingScope;
+      if (parent == null || parent == FocusManager.instance.rootScope) break;
+      scope = parent;
+    }
+    // Skip text fields for Vim motions without changing normal Tab traversal.
+    final editables = scope.traversalDescendants
+        .where(_targetsEditable)
+        .toList();
+    for (final node in editables) {
+      node.skipTraversal = true;
+    }
+    try {
+      return _vimTraversal.inDirection(focused, direction);
+    } finally {
+      for (final node in editables) {
+        node.skipTraversal = false;
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -46,9 +86,7 @@ class _BrowseKeyboardShortcutsState extends State<BrowseKeyboardShortcuts> {
       onKeyEvent: (_, event) {
         final focused = FocusManager.instance.primaryFocus;
         final focusedContext = focused?.context;
-        if (focusedContext == null ||
-            focusedContext.findAncestorWidgetOfExactType<EditableText>() !=
-                null) {
+        if (focused == null || focusedContext == null || _isEditable(focused)) {
           return KeyEventResult.ignored;
         }
 
@@ -85,7 +123,7 @@ class _BrowseKeyboardShortcutsState extends State<BrowseKeyboardShortcuts> {
           return KeyEventResult.ignored;
         }
 
-        return _vimTraversal.inDirection(focused!, direction)
+        return _moveFocus(focused, direction)
             ? KeyEventResult.handled
             : KeyEventResult.ignored;
       },
