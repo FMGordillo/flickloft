@@ -2283,6 +2283,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Refer to Invidious website for instructions on how to host invidious'**
   String get referToInvidiousWebsiteForHostingInstructions;
+
+  /// No description provided for @keyboardShortcuts.
+  ///
+  /// In en, this message translates to:
+  /// **'Keyboard shortcuts'**
+  String get keyboardShortcuts;
+
+  /// No description provided for @browsingShortcutGuide.
+  ///
+  /// In en, this message translates to:
+  /// **'H / J / K / L: Move focus left / down / up / right\nTab / Shift+Tab: Move to the next / previous control\nEnter: Activate the focused control\n/: Open search\n?: Open or close this guide'**
+  String get browsingShortcutGuide;
+
+  /// No description provided for @searchShortcutGuide.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter while editing: Run the search and leave the search field\nEsc while editing: Leave the search field without submitting\n/: Return to the search field'**
+  String get searchShortcutGuide;
+
+  /// No description provided for @playerShortcutGuide.
+  ///
+  /// In en, this message translates to:
+  /// **'Esc: Exit fullscreen or close the expanded player\nSpace / K: Play or pause (Space activates a focused player button)\nLeft / J: Seek backward\nRight / L: Seek forward\nF: Toggle fullscreen\nM: Toggle mute\nC: Toggle captions'**
+  String get playerShortcutGuide;
 }
 
 class _AppLocalizationsDelegate

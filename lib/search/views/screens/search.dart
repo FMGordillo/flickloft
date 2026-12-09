@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flickloft/l10n/generated/app_localizations.dart';
 import 'package:flickloft/globals.dart';
@@ -14,23 +15,64 @@ import '../../states/search.dart';
 const searchPageSize = 20;
 
 @RoutePage()
-class SearchScreen extends StatelessWidget {
+class SearchScreen extends StatefulWidget {
   final String? query;
   final bool? searchNow;
 
   const SearchScreen({super.key, this.query, this.searchNow});
 
   @override
+  State<SearchScreen> createState() => _SearchScreenState();
+}
+
+class _SearchScreenState extends State<SearchScreen> {
+  final _queryFocus = FocusNode();
+
+  KeyEventResult _searchKeys(FocusNode node, KeyEvent event) {
+    final keyboard = HardwareKeyboard.instance;
+    if (_queryFocus.hasFocus) {
+      if (const SingleActivator(
+        LogicalKeyboardKey.escape,
+        includeRepeats: false,
+      ).accepts(event, keyboard)) {
+        _queryFocus.unfocus(
+          disposition: UnfocusDisposition.previouslyFocusedChild,
+        );
+        return KeyEventResult.handled;
+      }
+    } else if (const CharacterActivator(
+      '/',
+      includeRepeats: false,
+    ).accepts(event, keyboard)) {
+      final focusedContext = FocusManager.instance.primaryFocus?.context;
+      if (focusedContext != null &&
+          ModalRoute.of(focusedContext) is! PopupRoute &&
+          focusedContext.findAncestorWidgetOfExactType<EditableText>() ==
+              null) {
+        _queryFocus.requestFocus();
+        return KeyEventResult.handled;
+      }
+    }
+    return KeyEventResult.ignored;
+  }
+
+  @override
+  void dispose() {
+    _queryFocus.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     var locals = AppLocalizations.of(context)!;
     var settings = context.read<SettingsCubit>();
-    return OrientationBuilder(
+    final search = OrientationBuilder(
       builder: (context, orientation) {
         final deviceType = getDeviceType();
         final deviceOrientation = getOrientation();
         return BlocProvider(
           create: (context) => SearchCubit<SearchState>(
-            SearchState.init(query: query, searchNow: searchNow),
+            SearchState.init(query: widget.query, searchNow: widget.searchNow),
             settings,
           ),
           child: BlocBuilder<SearchCubit, SearchState>(
@@ -70,10 +112,14 @@ class SearchScreen extends StatelessWidget {
                         : null,
                     appBar: AppBar(
                       title: TextField(
-                        autofocus: query == null,
+                        autofocus: widget.query == null,
+                        focusNode: _queryFocus,
                         controller: state.queryController,
                         textInputAction: TextInputAction.search,
-                        onSubmitted: cubit.search,
+                        onSubmitted: (query) {
+                          cubit.search(query);
+                          if (supportsKeyboardShortcuts) _queryFocus.unfocus();
+                        },
                       ),
                       actions: [
                         IconButton(
@@ -194,6 +240,13 @@ class SearchScreen extends StatelessWidget {
           ),
         );
       },
+    );
+    if (!supportsKeyboardShortcuts) return search;
+    return Focus(
+      canRequestFocus: false,
+      includeSemantics: false,
+      onKeyEvent: _searchKeys,
+      child: FocusScope(child: search),
     );
   }
 }

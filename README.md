@@ -45,10 +45,16 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 - Video filtering
 - Return YouTube dislikes
 
+On desktop and web, **H/J/K/L** move keyboard focus left/down/up/right,
+**Enter** activates the focused control, and **/** opens search or returns to
+the search field. In the search field, **Esc** leaves it and **Enter** submits
+and leaves it. Browsing shortcuts do not run while typing or in the expanded
+player. Press **?** for the shortcut guide; close it with **?** or **Esc**.
+
 While the player is expanded on desktop or web: **Esc** exits fullscreen or
 closes the player, **Space/K** plays or pauses, **Left/J** and **Right/L** seek
-back and forward, **F** toggles fullscreen, and **M** toggles mute. Space still
-activates a focused player button.
+back and forward, **F** toggles fullscreen, **M** toggles mute, and **C**
+toggles captions. Space still activates a focused player button.
 
 ## Installation
 Install from the [GitHub releases page](https://github.com/FMGordillo/flickloft/releases/latest) or [add Flickloft to Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/FMGordillo/flickloft) to get updates.

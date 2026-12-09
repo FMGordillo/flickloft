@@ -1,7 +1,9 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:auto_route/auto_route.dart';
 import 'package:dynamic_color/dynamic_color.dart';
+import 'package:flickloft/app/views/components/browse_keyboard_shortcuts.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -276,6 +278,19 @@ class MyApp extends StatelessWidget {
             );
 
             return MaterialApp.router(
+              builder: (context, child) => BrowseKeyboardShortcuts(
+                onSearch: () {
+                  if (appRouter.current.name != MainRoute.name) return;
+                  final router = appRouter.innerRouterOf<StackRouter>(
+                    MainRoute.name,
+                  );
+                  if (router != null &&
+                      router.current.name != SearchRoute.name) {
+                    router.push(SearchRoute());
+                  }
+                },
+                child: child!,
+              ),
               routerConfig: appRouter.config(
                 navigatorObservers: () => [MyRouteObserver()],
                 includePrefixMatches: true,

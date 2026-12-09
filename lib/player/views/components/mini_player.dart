@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flickloft/downloads/models/downloaded_video.dart';
+import 'package:flickloft/globals.dart';
+import 'package:flickloft/l10n/generated/app_localizations.dart';
 import 'package:flickloft/player/states/player.dart';
 import 'package:flickloft/player/views/components/mini_player_controls.dart';
 import 'package:flickloft/player/views/components/mini_player_progress.dart';
@@ -42,16 +44,30 @@ class MiniPlayer extends StatelessWidget {
                                   vid?.author ?? offlineVid?.author ?? '';
                               String videoId =
                                   vid?.videoId ?? offlineVid?.videoId ?? '';
+                              final titleLabel = Text(
+                                '$title - $author',
+                                overflow: TextOverflow.ellipsis,
+                                style: textTheme.bodySmall,
+                              );
 
                               return Column(
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
                                 children: [
-                                  Text(
-                                    '$title - $author',
-                                    overflow: TextOverflow.ellipsis,
-                                    style: textTheme.bodySmall,
-                                  ),
+                                  if (supportsKeyboardShortcuts)
+                                    Tooltip(
+                                      message: AppLocalizations.of(
+                                        context,
+                                      )!.videoPlayer,
+                                      child: InkWell(
+                                        onTap: context
+                                            .read<PlayerCubit>()
+                                            .showBigPlayer,
+                                        child: titleLabel,
+                                      ),
+                                    )
+                                  else
+                                    titleLabel,
                                   MiniPlayerControls(videoId: videoId),
                                   const MiniPlayerProgress(),
                                 ],

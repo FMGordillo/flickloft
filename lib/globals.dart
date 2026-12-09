@@ -16,6 +16,15 @@ bool get isLinuxDesktop => !kIsWeb && Platform.isLinux;
 
 bool get supportsDownloads => !kIsWeb && !isLinuxDesktop;
 
+bool get supportsKeyboardShortcuts =>
+    kIsWeb ||
+    switch (defaultTargetPlatform) {
+      TargetPlatform.linux ||
+      TargetPlatform.macOS ||
+      TargetPlatform.windows => true,
+      _ => false,
+    };
+
 const appName = 'Flickloft';
 
 // const BROADCAST_SERVER_CHANGED = 'server-changed';

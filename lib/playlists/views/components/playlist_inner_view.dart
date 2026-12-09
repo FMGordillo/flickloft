@@ -1,4 +1,5 @@
 import 'package:flickloft/videos/models/video.dart';
+import 'package:flickloft/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_swipe_action_cell/core/cell.dart';
@@ -131,6 +132,18 @@ class PlaylistInnerView extends StatelessWidget {
                                   video: v,
                                   onTap: () => openVideo(context, v.videoId),
                                   key: ValueKey(v.videoId),
+                                  trailing: [
+                                    if (supportsKeyboardShortcuts &&
+                                        canDeleteVideos)
+                                      IconButton(
+                                        tooltip: AppLocalizations.of(
+                                          context,
+                                        )!.removeFromPlayList,
+                                        onPressed: () =>
+                                            removeVideoFromPlaylist(context, v),
+                                        icon: const Icon(Icons.delete),
+                                      ),
+                                  ],
                                 ),
                               ),
                             ),

@@ -44,6 +44,11 @@ class VideoListItem extends StatelessWidget {
          'cannot provide both video and offline video\n',
        );
 
+  static FocusNode primaryFocusTarget(FocusNode node) {
+    if (node is _VideoCardFocusNode) return node;
+    return node.ancestors.whereType<_VideoCardFocusNode>().firstOrNull ?? node;
+  }
+
   openVideo(BuildContext context) {
     if (video != null) {
       if (openVideoOverride != null) {
@@ -89,7 +94,7 @@ class VideoListItem extends StatelessWidget {
               previous.position != current.position,
           listener: (context, state) =>
               context.read<VideoInListCubit>().updateProgress(),
-          child: InkWell(
+          child: _VideoCardInkWell(
             onTap: () => openVideo(context),
             onLongPress:
                 (video?.isUpcoming ?? false) ||
@@ -406,5 +411,63 @@ class VideoListItem extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+class _VideoCardFocusNode extends FocusNode {}
+
+class _VideoCardInkWell extends StatefulWidget {
+  const _VideoCardInkWell({
+    required this.onTap,
+    required this.onLongPress,
+    required this.child,
+  });
+
+  final VoidCallback onTap;
+  final VoidCallback? onLongPress;
+  final Widget child;
+
+  @override
+  State<_VideoCardInkWell> createState() => _VideoCardInkWellState();
+}
+
+class _VideoCardInkWellState extends State<_VideoCardInkWell> {
+  final _focus = _VideoCardFocusNode();
+
+  @override
+  Widget build(BuildContext context) {
+    final card = InkWell(
+      focusNode: _focus,
+      onTap: widget.onTap,
+      onLongPress: widget.onLongPress,
+      child: widget.child,
+    );
+    if (!supportsKeyboardShortcuts) return card;
+
+    return ListenableBuilder(
+      listenable: _focus,
+      child: card,
+      builder: (context, child) {
+        return DecoratedBox(
+          position: DecorationPosition.foreground,
+          decoration: BoxDecoration(
+            border: _focus.hasPrimaryFocus
+                ? Border.all(
+                    color: Theme.of(context).colorScheme.primary,
+                    width: 3,
+                  )
+                : null,
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: child,
+        );
+      },
+    );
+  }
+
+  @override
+  void dispose() {
+    _focus.dispose();
+    super.dispose();
   }
 }

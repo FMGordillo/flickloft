@@ -87,7 +87,7 @@ class SelectList<T> extends StatelessWidget {
                       itemCount: state.filteredItems.length,
                       itemBuilder: (context, index) => Padding(
                         padding: const EdgeInsets.symmetric(vertical: 16),
-                        child: GestureDetector(
+                        child: InkWell(
                           key: ValueKey(state.filteredItems[index]),
                           onTap: () {
                             onSelect(state.filteredItems[index]);

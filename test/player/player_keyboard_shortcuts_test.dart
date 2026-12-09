@@ -1,13 +1,19 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flickloft/app/states/app.dart';
+import 'package:flickloft/app/views/components/browse_keyboard_shortcuts.dart';
 import 'package:flickloft/globals.dart';
 import 'package:flickloft/home/models/db/home_layout.dart';
+import 'package:flickloft/l10n/generated/app_localizations.dart';
 import 'package:flickloft/player/models/media_command.dart';
 import 'package:flickloft/player/states/interfaces/media_player.dart';
 import 'package:flickloft/player/states/player.dart';
 import 'package:flickloft/player/views/components/player_keyboard_shortcuts.dart';
+import 'package:flickloft/router.dart';
+import 'package:flickloft/settings/models/db/settings.dart';
 import 'package:flickloft/settings/states/settings.dart';
 import 'package:flickloft/utils/sembast_sqflite_database.dart';
 import 'package:flickloft/videos/models/video.dart';
+import 'package:flickloft/videos/views/components/video_in_list.dart';
 import 'package:easy_debounce/easy_debounce.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -27,6 +33,406 @@ class _Player extends TestPlayerCubit {
 }
 
 void main() {
+  testWidgets(
+    'Search Esc and submit release typing focus, slash restores it',
+    (tester) async {
+      db = await SembastSqfDb.createInMemory();
+      final app = TestAppCubit(AppState(0, null, HomeLayout()));
+      final settings = TestSettingsCubit(
+        SettingsState.init().copyWith(
+          settings: {
+            distractionFreeModeSettingName: SettingsValue(
+              distractionFreeModeSettingName,
+              'true',
+            ),
+          },
+        ),
+        app,
+      );
+      final player = _Player(PlayerState.init([]), settings);
+      addTearDown(app.close);
+      addTearDown(settings.close);
+      addTearDown(player.close);
+      final resultFocus = FocusNode();
+      addTearDown(resultFocus.dispose);
+      final router = RootStackRouter.build(
+        routes: [
+          AutoRoute(
+            page: SearchRoute.page,
+            initial: true,
+            children: [
+              for (final name in [
+                SearchVideoRoute.name,
+                SearchChannelRoute.name,
+                SearchPlaylistRoute.name,
+              ])
+                AutoRoute(
+                  page: PageInfo(
+                    name,
+                    builder: (_) => Align(
+                      alignment: Alignment.topLeft,
+                      child: TextButton(
+                        focusNode: name == SearchVideoRoute.name
+                            ? resultFocus
+                            : null,
+                        onPressed: () {},
+                        child: const Text('Search result'),
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ],
+      );
+      await tester.pumpWidget(
+        MultiBlocProvider(
+          providers: [
+            BlocProvider<PlayerCubit>.value(value: player),
+            BlocProvider<SettingsCubit>.value(value: settings),
+          ],
+          child: MaterialApp.router(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            routerConfig: router.config(),
+            builder: (_, child) => BrowseKeyboardShortcuts(
+              onSearch: () => fail('Slash should focus the existing field'),
+              child: child!,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final field = tester.widget<TextField>(find.byType(TextField));
+      final queryFocus = field.focusNode!;
+      expect(queryFocus.hasPrimaryFocus, isTrue);
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyJ, character: 'j');
+      await tester.sendKeyEvent(LogicalKeyboardKey.slash, character: '/');
+      await tester.sendKeyEvent(LogicalKeyboardKey.slash, character: '?');
+      await tester.pump();
+      expect(queryFocus.hasPrimaryFocus, isTrue);
+      expect(find.byType(AlertDialog), findsNothing);
+      await tester.enterText(find.byType(TextField), 'jkl/?');
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.pump();
+      expect(queryFocus.hasFocus, isFalse);
+      expect(field.controller!.text, 'jkl/?');
+      await tester.sendKeyEvent(LogicalKeyboardKey.slash, character: '/');
+      await tester.pump();
+      expect(queryFocus.hasPrimaryFocus, isTrue);
+      await tester.testTextInput.receiveAction(TextInputAction.search);
+      await tester.pumpAndSettle();
+      expect(queryFocus.hasFocus, isFalse);
+      expect(find.text('Search result'), findsOneWidget);
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyJ);
+      await tester.pumpAndSettle();
+      if (!resultFocus.hasFocus) {
+        await tester.sendKeyEvent(LogicalKeyboardKey.keyJ);
+        await tester.pumpAndSettle();
+      }
+      expect(resultFocus.hasPrimaryFocus, isTrue);
+    },
+    variant: TargetPlatformVariant.only(
+      kIsWeb ? TargetPlatform.android : TargetPlatform.linux,
+    ),
+  );
+
+  testWidgets(
+    'Root dialogs support Vim navigation and shortcut help',
+    (tester) async {
+      db = await SembastSqfDb.createInMemory();
+      final app = TestAppCubit(AppState(0, null, HomeLayout()));
+      final settings = TestSettingsCubit(SettingsState.init(), app);
+      final player = _Player(PlayerState.init([]), settings);
+      addTearDown(app.close);
+      addTearDown(settings.close);
+      addTearDown(player.close);
+      var accepted = false;
+
+      await tester.pumpWidget(
+        BlocProvider<PlayerCubit>.value(
+          value: player,
+          child: MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            builder: (_, child) => BrowseKeyboardShortcuts(
+              onSearch: () => fail('Slash should not leave a dialog'),
+              child: child!,
+            ),
+            home: Scaffold(
+              body: Builder(
+                builder: (context) => TextButton(
+                  autofocus: true,
+                  onPressed: () => showDialog<void>(
+                    context: context,
+                    builder: (_) => AlertDialog(
+                      content: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          TextButton(
+                            autofocus: true,
+                            onPressed: () {},
+                            child: const Text('First option'),
+                          ),
+                          TextButton(
+                            onPressed: () => accepted = true,
+                            child: const Text('Second option'),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  child: const Text('Open dialog'),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pumpAndSettle();
+      Future<void> question() async {
+        await tester.sendKeyEvent(LogicalKeyboardKey.slash, character: '?');
+        await tester.pumpAndSettle();
+      }
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.slash, character: '/');
+      await question();
+      expect(find.text('Keyboard shortcuts'), findsOneWidget);
+      expect(find.text('Browsing'), findsOneWidget);
+      expect(find.text('Search'), findsOneWidget);
+      expect(find.text('Video player'), findsOneWidget);
+      await question();
+      expect(find.text('Keyboard shortcuts'), findsNothing);
+      await question();
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.pumpAndSettle();
+      expect(find.text('Keyboard shortcuts'), findsNothing);
+      expect(find.text('First option'), findsOneWidget);
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyJ);
+      await tester.pumpAndSettle();
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      expect(accepted, isTrue);
+    },
+    variant: TargetPlatformVariant.only(
+      kIsWeb ? TargetPlatform.android : TargetPlatform.linux,
+    ),
+  );
+
+  testWidgets(
+    'Vim focus follows video cards, not their nested actions',
+    (tester) async {
+      db = await SembastSqfDb.createInMemory();
+      final app = TestAppCubit(AppState(0, null, HomeLayout()));
+      final settings = TestSettingsCubit(SettingsState.init(), app);
+      final player = _Player(PlayerState.init([]), settings);
+      addTearDown(app.close);
+      addTearDown(settings.close);
+      addTearDown(player.close);
+      final opened = <String>[];
+
+      await tester.pumpWidget(
+        BlocProvider<PlayerCubit>.value(
+          value: player,
+          child: MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            home: BrowseKeyboardShortcuts(
+              onSearch: () {},
+              child: Navigator(
+                onGenerateRoute: (_) => MaterialPageRoute<void>(
+                  builder: (_) => Scaffold(
+                    body: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        TextButton(
+                          autofocus: true,
+                          onPressed: () {},
+                          child: const Text('Refresh'),
+                        ),
+                        Expanded(
+                          child: GridView.count(
+                            crossAxisCount: 2,
+                            crossAxisSpacing: 5,
+                            childAspectRatio: 16 / 15,
+                            children: [
+                              for (final id in ['first', 'second'])
+                                VideoListItem(
+                                  key: ValueKey(id),
+                                  video: Video(videoId: id, author: 'Channel'),
+                                  openVideoOverride: (_, video) =>
+                                      opened.add(video.videoId),
+                                ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      Finder highlight(String id) => find.descendant(
+        of: find.byKey(ValueKey(id)),
+        matching: find.byWidgetPredicate(
+          (widget) =>
+              widget is DecoratedBox &&
+              widget.position == DecorationPosition.foreground &&
+              (widget.decoration as BoxDecoration).border != null,
+        ),
+      );
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyJ);
+      await tester.pumpAndSettle();
+      expect(highlight('first'), findsOneWidget);
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyL);
+      await tester.pumpAndSettle();
+      expect(highlight('first'), findsNothing);
+      expect(highlight('second'), findsOneWidget);
+
+      final target = FocusManager.instance.primaryFocus!;
+      expect(
+        target.context
+            ?.findAncestorWidgetOfExactType<VideoListItem>()
+            ?.video
+            ?.videoId,
+        'second',
+      );
+      expect(
+        target.rect.width,
+        greaterThan(300),
+        reason: 'focus the full card',
+      );
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      expect(opened, ['second']);
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyH);
+      await tester.pumpAndSettle();
+      expect(highlight('first'), findsOneWidget);
+    },
+    variant: TargetPlatformVariant.only(
+      kIsWeb ? TargetPlatform.android : TargetPlatform.linux,
+    ),
+  );
+
+  testWidgets(
+    'Vim keys navigate a nested route without intercepting text or the player',
+    (tester) async {
+      db = await SembastSqfDb.createInMemory();
+      final app = TestAppCubit(AppState(0, null, HomeLayout()));
+      final settings = TestSettingsCubit(SettingsState.init(), app);
+      final player = _Player(
+        PlayerState.init(
+          [],
+        ).copyWith(currentlyPlaying: const Video(videoId: 'video')),
+        settings,
+      );
+      addTearDown(app.close);
+      addTearDown(settings.close);
+      addTearDown(player.close);
+      player.showMiniPlayer();
+
+      final top = FocusNode();
+      final bottom = FocusNode();
+      final right = FocusNode();
+      final input = FocusNode();
+      for (final node in [top, bottom, right, input]) {
+        addTearDown(node.dispose);
+      }
+      var searches = 0;
+      var activations = 0;
+      await tester.pumpWidget(
+        BlocProvider<PlayerCubit>.value(
+          value: player,
+          child: MaterialApp(
+            home: BrowseKeyboardShortcuts(
+              onSearch: () => searches++,
+              child: Navigator(
+                onGenerateRoute: (_) => MaterialPageRoute<void>(
+                  builder: (_) => Scaffold(
+                    body: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        TextButton(
+                          focusNode: top,
+                          onPressed: () {},
+                          child: const Text('Top'),
+                        ),
+                        Row(
+                          children: [
+                            TextButton(
+                              focusNode: bottom,
+                              onPressed: () => activations++,
+                              child: const Text('Bottom'),
+                            ),
+                            TextButton(
+                              focusNode: right,
+                              onPressed: () {},
+                              child: const Text('Right'),
+                            ),
+                          ],
+                        ),
+                        TextField(focusNode: input),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      Future<void> press(LogicalKeyboardKey key, {String? character}) async {
+        await tester.sendKeyEvent(key, character: character);
+        await tester.pump();
+      }
+
+      await press(LogicalKeyboardKey.keyJ);
+      expect(top.hasPrimaryFocus, isTrue);
+      await press(LogicalKeyboardKey.keyJ);
+      expect(bottom.hasPrimaryFocus, isTrue);
+      await press(LogicalKeyboardKey.enter);
+      expect(activations, 1);
+      await press(LogicalKeyboardKey.keyL);
+      expect(right.hasPrimaryFocus, isTrue);
+      await press(LogicalKeyboardKey.keyH);
+      expect(bottom.hasPrimaryFocus, isTrue);
+      await press(LogicalKeyboardKey.keyK);
+      expect(top.hasPrimaryFocus, isTrue);
+      await press(LogicalKeyboardKey.slash, character: '/');
+      expect(searches, 1);
+
+      input.requestFocus();
+      await tester.pump();
+      expect(
+        await tester.sendKeyEvent(LogicalKeyboardKey.keyK, character: 'k'),
+        isFalse,
+      );
+      expect(
+        await tester.sendKeyEvent(LogicalKeyboardKey.slash, character: '/'),
+        isFalse,
+      );
+      expect(input.hasPrimaryFocus, isTrue);
+      expect(searches, 1);
+
+      top.requestFocus();
+      player.showBigPlayer();
+      await tester.pump();
+      await press(LogicalKeyboardKey.keyJ);
+      await press(LogicalKeyboardKey.slash, character: '/');
+      expect(top.hasPrimaryFocus, isTrue);
+      expect(searches, 1);
+    },
+    variant: TargetPlatformVariant.only(
+      kIsWeb ? TargetPlatform.android : TargetPlatform.linux,
+    ),
+  );
+
   testWidgets(
     'takes focus when expanded and limits shortcuts to the player',
     (tester) async {

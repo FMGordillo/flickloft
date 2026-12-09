@@ -1,5 +1,6 @@
 import 'package:flickloft/videos/models/ided_video.dart';
 import 'package:flickloft/videos/models/video.dart';
+import 'package:flickloft/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_swipe_action_cell/core/cell.dart';
@@ -12,6 +13,40 @@ import '../../../globals.dart';
 
 class VideoQueue extends StatelessWidget {
   const VideoQueue({super.key});
+
+  List<Widget> _keyboardActions(
+    BuildContext context,
+    int index,
+    int length,
+    String videoId,
+    bool isPlaying,
+  ) {
+    if (!supportsKeyboardShortcuts) return const [];
+    final player = context.read<PlayerCubit>();
+    final locals = WidgetsLocalizations.of(context);
+    return [
+      IconButton(
+        tooltip: locals.reorderItemUp,
+        onPressed: index > 0
+            ? () => player.onQueueReorder(index, index - 1)
+            : null,
+        icon: const Icon(Icons.arrow_upward),
+      ),
+      IconButton(
+        tooltip: locals.reorderItemDown,
+        onPressed: index + 1 < length
+            ? () => player.onQueueReorder(index, index + 1)
+            : null,
+        icon: const Icon(Icons.arrow_downward),
+      ),
+      if (!isPlaying)
+        IconButton(
+          tooltip: AppLocalizations.of(context)!.delete,
+          onPressed: () => player.removeVideoFromQueue(videoId),
+          icon: const Icon(Icons.clear),
+        ),
+    ];
+  }
 
   Widget onlineVideoQueue(BuildContext context, int index, Video video) {
     var controller = context.read<PlayerCubit>();
@@ -36,6 +71,13 @@ class VideoQueue extends StatelessWidget {
         onTap: isPlaying ? () {} : () => controller.skipToVideo(index),
         video: video,
         highlighted: isPlaying,
+        trailing: _keyboardActions(
+          context,
+          index,
+          state.videos.length,
+          video.videoId,
+          isPlaying,
+        ),
       ),
     );
   }
@@ -66,6 +108,13 @@ class VideoQueue extends StatelessWidget {
         offlineVideo: v,
         highlighted: isPlaying,
         trailing: [
+          ..._keyboardActions(
+            context,
+            index,
+            state.offlineVideos.length,
+            v.videoId,
+            isPlaying,
+          ),
           v.audioOnly
               ? Icon(Icons.audiotrack, color: colors.secondary)
               : const SizedBox.shrink(),

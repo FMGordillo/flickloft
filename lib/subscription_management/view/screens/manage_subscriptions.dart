@@ -63,7 +63,7 @@ class ManageSubscriptionsScreen extends StatelessWidget {
                                                   Subscription sub =
                                                       state.subs[index];
 
-                                                  return GestureDetector(
+                                                  return InkWell(
                                                     onTap: () =>
                                                         AutoRouter.of(context)
                                                             .push(
@@ -134,7 +134,7 @@ class ManageSubscriptionsScreen extends StatelessWidget {
                                                 OfflineSubscription sub =
                                                     state.offlineSubs[index];
 
-                                                return GestureDetector(
+                                                return InkWell(
                                                   onTap: () =>
                                                       AutoRouter.of(context)
                                                           .push(
