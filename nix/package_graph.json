@@ -23,6 +23,7 @@
         "downloadsfolder",
         "duration",
         "dynamic_color",
+        "dynatrace_flutter_plugin",
         "easy_debounce",
         "flutter",
         "flutter_animate",
@@ -334,6 +335,16 @@
         "lean_builder",
         "path",
         "source_gen"
+      ]
+    },
+    {
+      "name": "dynatrace_flutter_plugin",
+      "version": "3.351.1",
+      "dependencies": [
+        "flutter",
+        "http",
+        "path",
+        "yaml"
       ]
     },
     {

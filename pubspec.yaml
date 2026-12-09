@@ -74,6 +74,7 @@ dependencies:
       ref: 55f1f374adbeeab7aefba5684dc2b014cbc87a63
   simple_pip_mode: ^1.1.0
   listen: ^1.0.1
+  dynatrace_flutter_plugin: ^3.351.1
 #    git:
 #      url: https://github.com/song011794/simple_pip_mode_flutter.git
 #      ref: main

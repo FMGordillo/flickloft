@@ -4,6 +4,7 @@ import 'package:flickloft/extensions.dart';
 import 'package:flickloft/router.dart';
 import 'package:flickloft/utils.dart';
 import 'package:flickloft/utils/app_telemetry.dart';
+import 'package:flickloft/utils/dynatrace_usage.dart';
 import 'package:flickloft/utils/views/tv/components/tv_button.dart';
 import 'package:flickloft/utils/views/tv/components/tv_overscan.dart';
 import 'package:flutter/material.dart';
@@ -382,15 +383,15 @@ class TVSettingsScreen extends StatelessWidget {
                       value: state.forceTvUi,
                     ),
                   ),
-                  if (appTelemetry.endpoint != null)
+                  if (appTelemetry.endpoint != null || usageMonitoringAvailable)
                     SettingsTile(
-                      title: locals.grafanaTelemetry,
-                      description: locals.grafanaTelemetryDisclosure,
-                      onSelected: (context) =>
-                          cubit.setGrafanaTelemetry(!state.grafanaTelemetry),
+                      title: locals.usageMonitoring,
+                      description: locals.usageMonitoringDisclosure,
+                      onSelected: (_) =>
+                          cubit.setUsageMonitoring(!state.usageMonitoring),
                       trailing: Switch(
-                        onChanged: cubit.setGrafanaTelemetry,
-                        value: state.grafanaTelemetry,
+                        value: state.usageMonitoring,
+                        onChanged: cubit.setUsageMonitoring,
                       ),
                     ),
                   SettingsTitle(title: locals.about),

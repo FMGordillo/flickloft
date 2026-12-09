@@ -580,6 +580,16 @@
       "source": "hosted",
       "version": "1.9.0"
     },
+    "dynatrace_flutter_plugin": {
+      "dependency": "direct main",
+      "description": {
+        "name": "dynatrace_flutter_plugin",
+        "sha256": "8db6b561634c8646d5d7a41fdbe5c3492309e2f0a14df11d26d55dd88434a16c",
+        "url": "https://pub.dev"
+      },
+      "source": "hosted",
+      "version": "3.351.1"
+    },
     "easy_debounce": {
       "dependency": "direct main",
       "description": {

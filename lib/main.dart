@@ -22,6 +22,7 @@ import 'package:flickloft/settings/models/errors/no_server_selected.dart';
 import 'package:flickloft/settings/states/settings.dart';
 import 'package:flickloft/utils.dart';
 import 'package:flickloft/utils/app_telemetry.dart';
+import 'package:flickloft/utils/dynatrace_usage.dart';
 import 'package:flickloft/utils/models/pending_crash.dart';
 import 'package:flickloft/utils/sembast_sqflite_database.dart';
 import 'package:flickloft/workmanager.dart';
@@ -77,10 +78,9 @@ Future<void> main() async {
   // FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
   db = await SembastSqfDb.create();
   await fileDb.syncWithDb();
-  if (appTelemetry.endpoint != null) {
-    appTelemetry.enabled =
-        db.getSettings(grafanaTelemetrySettingName)?.value == 'true';
-  }
+  final usageMonitoring =
+      db.getSettings(usageMonitoringSettingName)?.value == 'true';
+  appTelemetry.enabled = usageMonitoring;
 
   Logger.root.onRecord.listen((record) async {
     if (record.level == Level.INFO || record.level == Level.SEVERE) {
@@ -135,7 +135,7 @@ Future<void> main() async {
     return false; // not handled here: keep the default engine behaviour
   };
 
-  runApp(
+  await runWithUsageMonitoring(
     MultiBlocProvider(
       providers: [
         BlocProvider(
@@ -168,6 +168,7 @@ Future<void> main() async {
       ],
       child: const MyApp(),
     ),
+    optedIn: usageMonitoring,
   );
 }
 
@@ -299,7 +300,10 @@ class MyApp extends StatelessWidget {
                 child: child!,
               ),
               routerConfig: appRouter.config(
-                navigatorObservers: () => [MyRouteObserver()],
+                navigatorObservers: () => [
+                  MyRouteObserver(),
+                  ...usageMonitoringObservers(),
+                ],
                 includePrefixMatches: true,
               ),
               locale: savedLocale,

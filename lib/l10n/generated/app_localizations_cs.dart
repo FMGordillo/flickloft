@@ -1263,11 +1263,11 @@ class AppLocalizationsCs extends AppLocalizations {
   String get forceTvUi => 'Force TV interface';
 
   @override
-  String get grafanaTelemetry => 'Share usage and error counts';
+  String get usageMonitoring => 'Share usage statistics';
 
   @override
-  String get grafanaTelemetryDisclosure =>
-      'Off by default. If enabled, Flickloft sends counts of feature visits, playback failures, and unexpected app errors to its operator’s Grafana to help improve the app. Reports do not include account or device IDs, videos, searches, or error details. Turn this off at any time to stop sharing.';
+  String get usageMonitoringDisclosure =>
+      'Off by default. If enabled, Flickloft sends counts of feature visits and errors to its operator’s Grafana when configured. On Android and iOS, it also shares screen visits, masked interactions, performance data, and crash diagnostics with Dynatrace when available. Flickloft does not report account IDs, which videos you watch, or what you search for as usage events. No session recordings. Turn this off at any time to stop sharing.';
 
   @override
   String get forceTvUiExplanation =>

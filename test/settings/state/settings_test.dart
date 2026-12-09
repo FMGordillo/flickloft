@@ -1,9 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flickloft/app/states/app.dart';
 import 'package:flickloft/globals.dart';
 import 'package:flickloft/home/models/db/home_layout.dart';
 import 'package:flickloft/settings/models/db/settings.dart';
 import 'package:flickloft/settings/states/settings.dart';
+import 'package:flickloft/utils/app_telemetry.dart';
+import 'package:flickloft/utils/dynatrace_usage.dart';
 import 'package:flickloft/utils/sembast_sqflite_database.dart';
 
 import '../../test_app_cubit.dart';
@@ -17,26 +20,37 @@ Future<void> main() async {
     await appCubit.initState();
     settingsCubit = TestSettingsCubit(SettingsState.init(), appCubit);
   });
-  tearDown(() async => await db.close());
+  tearDown(() async {
+    appTelemetry.enabled = false;
+    await db.close();
+  });
+
+  test('usage monitoring is off until enabled and can be disabled', () async {
+    expect(settingsCubit.state.usageMonitoring, isFalse);
+    expect(appTelemetry.enabled, isFalse);
+    await settingsCubit.setUsageMonitoring(true);
+    expect(settingsCubit.state.usageMonitoring, isTrue);
+    expect(SettingsState.init().usageMonitoring, isTrue);
+    expect(appTelemetry.enabled, isTrue);
+    await settingsCubit.setUsageMonitoring(false);
+    expect(settingsCubit.state.usageMonitoring, isFalse);
+    expect(SettingsState.init().usageMonitoring, isFalse);
+    expect(appTelemetry.enabled, isFalse);
+  });
+
+  test('usage monitoring does not load the SDK on Linux', () {
+    debugDefaultTargetPlatformOverride = TargetPlatform.linux;
+    addTearDown(() => debugDefaultTargetPlatformOverride = null);
+    expect(usageMonitoringAvailable, isFalse);
+    expect(usageMonitoringObservers(), isEmpty);
+    setUsageMonitoringConsent(true);
+  });
 
   test('remembers subtitle language by default unless disabled', () async {
     expect(settingsCubit.state.rememberSubtitles, isTrue);
     await settingsCubit.setRememberSubtitles(false);
     expect(settingsCubit.state.rememberSubtitles, isFalse);
   });
-
-  test(
-    'Grafana monitoring is off until opted in and persists changes',
-    () async {
-      expect(settingsCubit.state.grafanaTelemetry, isFalse);
-      await settingsCubit.setGrafanaTelemetry(true);
-      expect(settingsCubit.state.grafanaTelemetry, isTrue);
-      expect(SettingsState.init().grafanaTelemetry, isTrue);
-      await settingsCubit.setGrafanaTelemetry(false);
-      expect(settingsCubit.state.grafanaTelemetry, isFalse);
-      expect(SettingsState.init().grafanaTelemetry, isFalse);
-    },
-  );
 
   test('setting and reading settings', () async {
     // testing boolean setting

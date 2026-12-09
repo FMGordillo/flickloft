@@ -43,7 +43,7 @@ const fullScreenOnLandscapeSettingName = "fullscreen-on-landscape";
 const screenControlsSettingName = "screen-controls";
 const disableBrightnessAdjustmentSettingName = "disable-brightness-adjustment";
 const forceTvUiSettingName = "force-tv-ui";
-const grafanaTelemetrySettingName = 'grafana-telemetry';
+const usageMonitoringSettingName = 'usage-monitoring';
 
 const onOpenSettingName = "on-open";
 

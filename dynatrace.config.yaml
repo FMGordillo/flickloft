@@ -1,0 +1,34 @@
+android:
+  config: "
+    dynatrace {
+      configurations {
+        defaultConfig {
+          autoStart {
+            applicationId 'af7c8653-ff16-4cf6-a529-0e4c0d7c60f9'
+            beaconUrl 'https://bf57778owt.bf-dev.dynatracelabs.com/mbeacon'
+          }
+          agentBehavior.startupWithGrailEnabled true
+          agentBehavior.startupLoadBalancing true
+          userOptIn true
+          webRequests.enabled false
+        }
+      }
+    }"
+ios:
+  config: "
+    <key>DTXApplicationID</key>
+    <string>af7c8653-ff16-4cf6-a529-0e4c0d7c60f9</string>
+    <key>DTXBeaconURL</key>
+    <string>https://bf57778owt.bf-dev.dynatracelabs.com/mbeacon</string>
+    <key>DTXStartupWithGrailEnabled</key>
+    <true/>
+    <key>DTXStartupLoadBalancing</key>
+    <true/>
+    <key>DTXUserOptIn</key>
+    <true/>
+    <key>DTXInstrumentWebRequestTiming</key>
+    <false/>"
+
+# shortcut: Session Replay needs JNI 0.14; enable once the replay SDK supports JNI 1.x.
+sessionReplay:
+  enabled: false

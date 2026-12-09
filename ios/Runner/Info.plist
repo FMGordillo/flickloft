@@ -24,6 +24,22 @@
 		<string>$(FLUTTER_BUILD_NUMBER)</string>
 		<key>LSRequiresIPhoneOS</key>
 		<true/>
+		<key>DTXApplicationID</key>
+		<string>af7c8653-ff16-4cf6-a529-0e4c0d7c60f9</string>
+		<key>DTXBeaconURL</key>
+		<string>https://bf57778owt.bf-dev.dynatracelabs.com/mbeacon</string>
+		<key>DTXFlavor</key>
+		<string>flutter</string>
+		<key>DTXStartupWithGrailEnabled</key>
+		<true/>
+		<key>DTXStartupLoadBalancing</key>
+		<true/>
+		<key>DTXUserOptIn</key>
+		<true/>
+		<key>DTXInstrumentWebRequestTiming</key>
+		<false/>
+		<key>DTXFlutterSessionReplayEnabled</key>
+		<false/>
 		<key>UILaunchStoryboardName</key>
 		<string>LaunchScreen</string>
 		<key>UIMainStoryboardFile</key>

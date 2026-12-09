@@ -17,6 +17,7 @@ import '../../home/models/db/home_layout.dart';
 import '../../player/states/player.dart';
 import '../../utils.dart';
 import '../../utils/app_telemetry.dart';
+import '../../utils/dynatrace_usage.dart';
 import '../../utils/models/country.dart';
 import '../models/db/settings.dart';
 
@@ -325,6 +326,18 @@ class SettingsCubit extends Cubit<SettingsState> {
 
   setUseProxy(bool b) async => await _set(useProxySettingName, b);
 
+  Future<void> setUsageMonitoring(bool enabled) async {
+    if (!enabled) {
+      appTelemetry.enabled = false;
+      setUsageMonitoringConsent(false);
+    }
+    await _set(usageMonitoringSettingName, enabled);
+    if (enabled) {
+      appTelemetry.enabled = true;
+      setUsageMonitoringConsent(true);
+    }
+  }
+
   setBlackBackground(bool b) async => await _set(blackBackgroundSettingName, b);
 
   setRememberSubtitles(bool b) async => await _set(rememberLastSubtitle, b);
@@ -387,12 +400,6 @@ class SettingsCubit extends Cubit<SettingsState> {
   setUseSearchHistory(bool b) async =>
       await _set(useSearchHistorySettingName, b);
 
-  Future<void> setGrafanaTelemetry(bool enabled) async {
-    if (!enabled) appTelemetry.enabled = false;
-    await _set(grafanaTelemetrySettingName, enabled);
-    if (enabled) appTelemetry.enabled = true;
-  }
-
   setAppLayout(List<HomeDataSource> layout) async {
     var layoutToString = layout.map((e) => e.name).join(",");
     await _set(appLayoutSettingName, layoutToString);
@@ -435,14 +442,20 @@ class SettingsCubit extends Cubit<SettingsState> {
       await _set(returnYoutubeDislikeUrlSettingName, url);
 
   Future<void> _set<T>(String name, T value) async {
-    var settings = Map<String, SettingsValue>.from(state.settings);
-    if (value == null) {
+    final setting = value == null
+        ? null
+        : SettingsValue(name, value.toString());
+    if (setting == null) {
       await db.deleteSetting(name);
+    } else {
+      await db.saveSetting(setting);
+    }
+
+    var settings = Map<String, SettingsValue>.from(state.settings);
+    if (setting == null) {
       settings.remove(name);
     } else {
-      var settingsValue = SettingsValue(name, value.toString());
-      settings[name] = settingsValue;
-      await db.saveSetting(settingsValue);
+      settings[name] = setting;
     }
 
     emit(state.copyWith(settings: settings));
@@ -487,8 +500,7 @@ sealed class SettingsState with _$SettingsState {
 
   bool get sponsorBlock => _get(useSponsorBlock)?.value == 'true';
 
-  bool get grafanaTelemetry =>
-      _get(grafanaTelemetrySettingName)?.value == 'true';
+  bool get usageMonitoring => _get(usageMonitoringSettingName)?.value == 'true';
 
   int get onOpen => int.parse(_get(onOpenSettingName)?.value ?? '0');
 

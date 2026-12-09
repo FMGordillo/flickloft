@@ -1,0 +1,21 @@
+ext['dynatrace.instrumentationFlavor'] = 'flutter'
+apply plugin: 'com.dynatrace.instrumentation'
+
+// AUTO - INSERTED
+
+    dynatrace {
+      configurations {
+        defaultConfig {
+          autoStart {
+            applicationId 'af7c8653-ff16-4cf6-a529-0e4c0d7c60f9'
+            beaconUrl 'https://bf57778owt.bf-dev.dynatracelabs.com/mbeacon'
+          }
+          agentBehavior.startupWithGrailEnabled true
+          agentBehavior.startupLoadBalancing true
+          userOptIn true
+          webRequests.enabled false
+          sessionReplay.enabled(false)
+        }
+      }
+    }
+// AUTO - INSERTED

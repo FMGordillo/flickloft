@@ -7,6 +7,7 @@ import 'package:flickloft/app/states/app.dart';
 import 'package:flickloft/globals.dart' show appName;
 import 'package:flickloft/router.dart';
 import 'package:flickloft/utils/app_telemetry.dart';
+import 'package:flickloft/utils/dynatrace_usage.dart';
 import 'package:flickloft/utils/views/components/bug_report_dialog.dart';
 import 'package:flickloft/utils/views/components/app_icon.dart';
 import 'package:settings_ui/settings_ui.dart';
@@ -171,13 +172,14 @@ class SettingsScreen extends StatelessWidget {
                       ),
                       onPressed: openAppearanceSettings,
                     ),
-                    if (appTelemetry.endpoint != null)
+                    if (appTelemetry.endpoint != null ||
+                        usageMonitoringAvailable)
                       SettingsTile.switchTile(
                         leading: const Icon(Icons.analytics_outlined),
-                        title: Text(locals.grafanaTelemetry),
-                        description: Text(locals.grafanaTelemetryDisclosure),
-                        initialValue: state.grafanaTelemetry,
-                        onToggle: cubit.setGrafanaTelemetry,
+                        title: Text(locals.usageMonitoring),
+                        description: Text(locals.usageMonitoringDisclosure),
+                        initialValue: state.usageMonitoring,
+                        onToggle: cubit.setUsageMonitoring,
                       ),
                   ],
                 ),
