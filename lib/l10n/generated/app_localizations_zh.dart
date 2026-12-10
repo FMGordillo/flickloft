@@ -1241,6 +1241,24 @@ class AppLocalizationsZh extends AppLocalizations {
   String get forceTvUi => 'Force TV interface';
 
   @override
+  String get castToTv => 'Cast to Flickloft TV';
+
+  @override
+  String get receiveCast => 'Receive cast';
+
+  @override
+  String get castWaiting =>
+      'On your phone, play a video and tap Cast. Anyone on this network can cast while this screen is open.';
+
+  @override
+  String get castNoReceivers =>
+      'No TVs found. Open Receive cast on your Flickloft TV and connect both devices to the same network.';
+
+  @override
+  String get castFailed =>
+      'Could not cast. Check your connection and try again.';
+
+  @override
   String get grafanaTelemetry => 'Share usage and error counts';
 
   @override

@@ -1,5 +1,7 @@
 import 'dart:math';
 
+import 'package:flickloft/cast/cast_dialogs.dart';
+import 'package:flickloft/cast/lan_cast.dart';
 import 'package:flickloft/globals.dart';
 import 'package:flickloft/main.dart';
 import 'package:flickloft/player/states/interfaces/media_player.dart';
@@ -25,6 +27,35 @@ class PlayerControls extends StatelessWidget {
   final MediaPlayerCubit? mediaPlayerCubit;
 
   const PlayerControls({super.key, this.mediaPlayerCubit});
+
+  Future<void> castToTv(BuildContext context, PlayerCubit player) async {
+    final receiver = await pickCastReceiver(context);
+    if (!context.mounted || receiver == null) return;
+    final video = player.state.currentlyPlaying;
+    if (video == null) return;
+
+    try {
+      await sendCastRequest(
+        receiver,
+        CastRequest(
+          video.videoId,
+          startAt: video.liveNow == true
+              ? null
+              : max(0, player.state.position.inSeconds),
+        ),
+      );
+      if (!player.isClosed &&
+          player.state.currentlyPlaying?.videoId == video.videoId) {
+        player.pause();
+      }
+    } catch (_) {
+      if (!context.mounted) return;
+      final locals = AppLocalizations.of(context)!;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(locals.castFailed)));
+    }
+  }
 
   Future<void> showPlaybackSpeedSelection(
     BuildContext context,
@@ -579,6 +610,15 @@ class PlayerControls extends StatelessWidget {
                                                       onPressed:
                                                           pc.toggleSubtitles,
                                                     ),
+                                            ),
+                                          if (supportsLanCast &&
+                                              !isTv &&
+                                              currentlyPlaying != null)
+                                            IconButton(
+                                              tooltip: locals.castToTv,
+                                              icon: const Icon(Icons.cast),
+                                              onPressed: () =>
+                                                  castToTv(context, player),
                                             ),
                                           IconButton(
                                             onPressed: () => showOptionMenu(

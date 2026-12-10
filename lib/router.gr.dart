@@ -1320,10 +1320,11 @@ class TvPlayerRoute extends PageRouteInfo<TvPlayerRouteArgs> {
   TvPlayerRoute({
     Key? key,
     required List<Video> videos,
+    Duration? startAt,
     List<PageRouteInfo>? children,
   }) : super(
          TvPlayerRoute.name,
-         args: TvPlayerRouteArgs(key: key, videos: videos),
+         args: TvPlayerRouteArgs(key: key, videos: videos, startAt: startAt),
          initialChildren: children,
          argsEquality: false,
        );
@@ -1334,21 +1335,27 @@ class TvPlayerRoute extends PageRouteInfo<TvPlayerRouteArgs> {
     name,
     builder: (data) {
       final args = data.argsAs<TvPlayerRouteArgs>();
-      return TvPlayerScreen(key: args.key, videos: args.videos);
+      return TvPlayerScreen(
+        key: args.key,
+        videos: args.videos,
+        startAt: args.startAt,
+      );
     },
   );
 }
 
 class TvPlayerRouteArgs {
-  const TvPlayerRouteArgs({this.key, required this.videos});
+  const TvPlayerRouteArgs({this.key, required this.videos, this.startAt});
 
   final Key? key;
 
   final List<Video> videos;
 
+  final Duration? startAt;
+
   @override
   String toString() {
-    return 'TvPlayerRouteArgs{key: $key, videos: $videos}';
+    return 'TvPlayerRouteArgs{key: $key, videos: $videos, startAt: $startAt}';
   }
 }
 

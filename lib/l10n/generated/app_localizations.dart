@@ -2260,6 +2260,36 @@ abstract class AppLocalizations {
   /// **'Force TV interface'**
   String get forceTvUi;
 
+  /// No description provided for @castToTv.
+  ///
+  /// In en, this message translates to:
+  /// **'Cast to Flickloft TV'**
+  String get castToTv;
+
+  /// No description provided for @receiveCast.
+  ///
+  /// In en, this message translates to:
+  /// **'Receive cast'**
+  String get receiveCast;
+
+  /// No description provided for @castWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'On your phone, play a video and tap Cast. Anyone on this network can cast while this screen is open.'**
+  String get castWaiting;
+
+  /// No description provided for @castNoReceivers.
+  ///
+  /// In en, this message translates to:
+  /// **'No TVs found. Open Receive cast on your Flickloft TV and connect both devices to the same network.'**
+  String get castNoReceivers;
+
+  /// No description provided for @castFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not cast. Check your connection and try again.'**
+  String get castFailed;
+
   /// No description provided for @grafanaTelemetry.
   ///
   /// In en, this message translates to:

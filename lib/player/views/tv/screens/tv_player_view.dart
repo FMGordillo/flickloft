@@ -11,8 +11,9 @@ import '../../../../main.dart';
 @RoutePage()
 class TvPlayerScreen extends StatelessWidget {
   final List<Video> videos;
+  final Duration? startAt;
 
-  const TvPlayerScreen({super.key, required this.videos});
+  const TvPlayerScreen({super.key, required this.videos, this.startAt});
 
   @override
   Widget build(BuildContext context) {
@@ -32,6 +33,7 @@ class TvPlayerScreen extends StatelessWidget {
                 if (state.hasVideo)
                   VideoPlayer(
                     video: state.currentlyPlaying,
+                    startAt: startAt,
                     miniPlayer: false,
                     playNow: true,
                     disableControls: true,
