@@ -1,8 +1,10 @@
 import 'dart:async';
 
 import 'package:flickloft/l10n/generated/app_localizations.dart';
+import 'package:flickloft/utils.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'lan_cast.dart';
 
@@ -101,6 +103,8 @@ class _ReceiveCastDialogState extends State<ReceiveCastDialog> {
   @override
   Widget build(BuildContext context) {
     final locals = AppLocalizations.of(context)!;
+    void cancel() => Navigator.of(context).pop();
+
     return PopScope<CastRequest>(
       onPopInvokedWithResult: (didPop, _) {
         if (didPop) _stop();
@@ -113,10 +117,24 @@ class _ReceiveCastDialogState extends State<ReceiveCastDialog> {
             ? const Center(heightFactor: 2, child: CircularProgressIndicator())
             : Text(locals.castWaiting),
         actions: [
-          TextButton(
-            autofocus: true,
-            onPressed: () => Navigator.of(context).pop(),
-            child: Text(locals.cancel),
+          Focus(
+            canRequestFocus: false,
+            onKeyEvent: (_, event) {
+              if (!isOk(
+                event.logicalKey,
+                physicalKeyboardKey: event.physicalKey,
+              )) {
+                return KeyEventResult.ignored;
+              }
+              // Close on release so the underlying TV button can't reopen the dialog.
+              if (event is KeyUpEvent) cancel();
+              return KeyEventResult.handled;
+            },
+            child: TextButton(
+              autofocus: true,
+              onPressed: cancel,
+              child: Text(locals.cancel),
+            ),
           ),
         ],
       ),
