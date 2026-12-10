@@ -1,4 +1,6 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:flickloft/cast/cast_dialogs.dart';
+import 'package:flickloft/cast/lan_cast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -31,6 +33,32 @@ class TvHomeScreen extends StatelessWidget {
 
   openSettings(BuildContext context) {
     AutoRouter.of(context).push(const TVSettingsRoute());
+  }
+
+  Future<void> receiveCast(BuildContext context) async {
+    final command = await showDialog<CastRequest>(
+      context: context,
+      builder: (_) => const ReceiveCastDialog(),
+    );
+    if (!context.mounted || command == null) return;
+
+    try {
+      final video = await service.getVideo(command.videoId);
+      if (!context.mounted) return;
+      final seconds = command.startAt;
+      await context.router.push(
+        TvPlayerRoute(
+          videos: [video],
+          startAt: seconds == null ? null : Duration(seconds: seconds),
+        ),
+      );
+    } catch (_) {
+      if (!context.mounted) return;
+      final locals = AppLocalizations.of(context)!;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(locals.castFailed)));
+    }
   }
 
   openPopular(BuildContext context) {
@@ -220,6 +248,27 @@ class TvHomeScreen extends StatelessWidget {
                                       )
                                       .toList(),
                                 ),
+                                if (supportsLanCast)
+                                  TvButton(
+                                    onFocusChanged:
+                                        homeCubit.menuItemFocusChanged,
+                                    onPressed: receiveCast,
+                                    unfocusedColor: colors.secondaryContainer
+                                        .withValues(alpha: 0.0),
+                                    child: Padding(
+                                      padding: const EdgeInsets.all(8),
+                                      child: Row(
+                                        children: [
+                                          const Padding(
+                                            padding: EdgeInsets.only(right: 8),
+                                            child: Icon(Icons.cast_connected),
+                                          ),
+                                          if (homeState)
+                                            MenuItemText(locals.receiveCast),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
                                 TvButton(
                                   onFocusChanged:
                                       homeCubit.menuItemFocusChanged,
