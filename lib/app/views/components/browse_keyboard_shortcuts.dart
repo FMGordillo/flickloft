@@ -111,6 +111,21 @@ class _BrowseKeyboardShortcutsState extends State<BrowseKeyboardShortcuts> {
         }
 
         final key = event.logicalKey;
+        if ((key == LogicalKeyboardKey.escape ||
+                key == LogicalKeyboardKey.backspace) &&
+            SingleActivator(
+              key,
+              includeRepeats: false,
+            ).accepts(event, keyboard)) {
+          final router = Router.maybeOf(focusedContext);
+          if (router != null) {
+            router.routerDelegate.popRoute();
+          } else {
+            Navigator.maybeOf(focusedContext)?.maybePop();
+          }
+          return KeyEventResult.handled;
+        }
+
         final direction = switch (key) {
           LogicalKeyboardKey.keyH => TraversalDirection.left,
           LogicalKeyboardKey.keyJ => TraversalDirection.down,

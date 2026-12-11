@@ -1258,7 +1258,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get browsingShortcutGuide =>
-      'H / J / K / L: Move focus left / down / up / right\nTab / Shift+Tab: Move to the next / previous control\nEnter: Activate the focused control\n/: Open search\n?: Open or close this guide';
+      'H / J / K / L: Move focus left / down / up / right\nTab / Shift+Tab: Move to the next / previous control\nEnter: Activate the focused control\nEsc / Backspace: Go back\n/: Open search\n?: Open or close this guide';
 
   @override
   String get searchShortcutGuide =>
