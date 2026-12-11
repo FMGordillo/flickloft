@@ -42,6 +42,71 @@ class _SearchService extends Service {
 
 void main() {
   testWidgets(
+    'Browse Back keys pop the nested route',
+    (tester) async {
+      db = await SembastSqfDb.createInMemory();
+      final app = TestAppCubit(AppState(0, null, HomeLayout()));
+      final settings = TestSettingsCubit(SettingsState.init(), app);
+      final player = _Player(PlayerState.init([]), settings);
+      addTearDown(app.close);
+      addTearDown(settings.close);
+      addTearDown(player.close);
+      final router = RootStackRouter.build(
+        routes: [
+          AutoRoute(
+            page: PageInfo(MainRoute.name, builder: (_) => const AutoRouter()),
+            initial: true,
+            children: [
+              AutoRoute(
+                page: PageInfo(
+                  HomeRoute.name,
+                  builder: (_) => const Text('Home'),
+                ),
+                initial: true,
+              ),
+              AutoRoute(
+                page: PageInfo(
+                  SettingsRoute.name,
+                  builder: (_) => const Text('Settings'),
+                ),
+              ),
+            ],
+          ),
+        ],
+      );
+      await tester.pumpWidget(
+        BlocProvider<PlayerCubit>.value(
+          value: player,
+          child: MaterialApp.router(
+            routerConfig: router.config(),
+            builder: (_, child) =>
+                BrowseKeyboardShortcuts(onSearch: () {}, child: child!),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      for (final key in [
+        LogicalKeyboardKey.escape,
+        LogicalKeyboardKey.backspace,
+      ]) {
+        router
+            .innerRouterOf<StackRouter>(MainRoute.name)!
+            .push(const SettingsRoute());
+        await tester.pumpAndSettle();
+        expect(find.text('Settings'), findsOneWidget);
+        await tester.sendKeyEvent(key);
+        await tester.pumpAndSettle();
+        expect(find.text('Settings'), findsNothing);
+        expect(find.text('Home'), findsOneWidget);
+      }
+    },
+    variant: TargetPlatformVariant.only(
+      kIsWeb ? TargetPlatform.android : TargetPlatform.linux,
+    ),
+  );
+
+  testWidgets(
     'Search Escape discards drafts and Vim navigation skips the query field',
     (tester) async {
       db = await SembastSqfDb.createInMemory();
@@ -116,6 +181,11 @@ void main() {
       await tester.pump();
       expect(queryFocus.hasPrimaryFocus, isTrue);
       expect(find.byType(AlertDialog), findsNothing);
+      await tester.enterText(find.byType(TextField), 'ab');
+      await tester.sendKeyEvent(LogicalKeyboardKey.backspace);
+      await tester.pump();
+      expect(field.controller!.text, 'a');
+      expect(queryFocus.hasPrimaryFocus, isTrue);
       await tester.enterText(find.byType(TextField), 'jkl/?');
       await tester.pump(const Duration(milliseconds: 500));
       await tester.pump();
@@ -231,6 +301,7 @@ void main() {
       await question();
       expect(find.text('Keyboard shortcuts'), findsOneWidget);
       expect(find.text('Browsing'), findsOneWidget);
+      expect(find.textContaining('Esc / Backspace: Go back'), findsOneWidget);
       expect(find.text('Search'), findsOneWidget);
       expect(find.text('Video player'), findsOneWidget);
       await question();
@@ -244,6 +315,9 @@ void main() {
       await tester.pumpAndSettle();
       await tester.sendKeyEvent(LogicalKeyboardKey.enter);
       expect(accepted, isTrue);
+      await tester.sendKeyEvent(LogicalKeyboardKey.backspace);
+      await tester.pumpAndSettle();
+      expect(find.text('First option'), findsNothing);
     },
     variant: TargetPlatformVariant.only(
       kIsWeb ? TargetPlatform.android : TargetPlatform.linux,
