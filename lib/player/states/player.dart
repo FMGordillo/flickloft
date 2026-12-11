@@ -33,6 +33,8 @@ import '../../videos/models/db/progress.dart' as db_progress;
 import '../../videos/models/sponsor_segment.dart';
 import '../../videos/models/sponsor_segment_types.dart';
 import '../../videos/models/video.dart';
+import 'web_fullscreen_stub.dart'
+    if (dart.library.js_interop) 'web_fullscreen.dart';
 
 part 'player.freezed.dart';
 
@@ -59,9 +61,20 @@ class PlayerCubit extends Cubit<PlayerState> with WidgetsBindingObserver {
   late final Future<bool> isPipAvailable;
   late final SimplePip _pip;
   StreamSubscription<bool>? _autoPipSubscription;
+  VoidCallback? _removeBrowserFullscreenListener;
   bool _isBackgrounded = false;
 
   PlayerCubit(super.initialState, this.settings) {
+    if (kIsWeb) {
+      _removeBrowserFullscreenListener = listenToBrowserFullscreen((active) {
+        if (active && state.fullScreenState != FullScreenState.fullScreen) {
+          unawaited(setBrowserFullscreen(false));
+        } else if (!active &&
+            state.fullScreenState == FullScreenState.fullScreen) {
+          _applyFullScreen(FullScreenState.notFullScreen);
+        }
+      });
+    }
     isPipAvailable = supportsPipPlatform
         ? _initializePip()
         : Future.value(false);
@@ -352,6 +365,8 @@ class PlayerCubit extends Cubit<PlayerState> with WidgetsBindingObserver {
 
   @override
   Future<void> close() async {
+    _removeBrowserFullscreenListener?.call();
+    if (kIsWeb) unawaited(setBrowserFullscreen(false));
     EasyDebounce.cancel(autoplayNextDebounceName);
     BackButtonInterceptor.removeByName('miniPlayer');
     WidgetsBinding.instance.removeObserver(this);
@@ -390,6 +405,7 @@ class PlayerCubit extends Cubit<PlayerState> with WidgetsBindingObserver {
   }
 
   void hide() {
+    _exitWebFullScreen();
     var mediaEvent = MediaEvent(
       state: MediaState.playing,
       type: MediaEventType.miniDisplayChanged,
@@ -511,6 +527,7 @@ class PlayerCubit extends Cubit<PlayerState> with WidgetsBindingObserver {
   void showMiniPlayer() {
     if (state.currentlyPlaying != null ||
         state.offlineCurrentlyPlaying != null) {
+      _exitWebFullScreen();
       var mediaEvent = MediaEvent(
         state: MediaState.playing,
         type: MediaEventType.miniDisplayChanged,
@@ -1137,6 +1154,19 @@ class PlayerCubit extends Cubit<PlayerState> with WidgetsBindingObserver {
   }
 
   void setFullScreen(FullScreenState fsState) {
+    _applyFullScreen(fsState);
+    if (kIsWeb) {
+      unawaited(setBrowserFullscreen(fsState == FullScreenState.fullScreen));
+    }
+  }
+
+  void _exitWebFullScreen() {
+    if (kIsWeb && state.fullScreenState == FullScreenState.fullScreen) {
+      setFullScreen(FullScreenState.notFullScreen);
+    }
+  }
+
+  void _applyFullScreen(FullScreenState fsState) {
     // emit(state.copyWith(mediaCommand: MediaCommand(MediaCommandType.fullScreen, value: fsState)));
     emit(
       state.copyWith(
@@ -1154,6 +1184,7 @@ class PlayerCubit extends Cubit<PlayerState> with WidgetsBindingObserver {
       ),
     );
 
+    if (kIsWeb) return;
     switch (fsState) {
       case FullScreenState.fullScreen:
         SystemChrome.setEnabledSystemUIMode(SystemUiMode.manual, overlays: []);
@@ -1263,7 +1294,7 @@ class PlayerCubit extends Cubit<PlayerState> with WidgetsBindingObserver {
         (state.orientation == Orientation.landscape) &&
         !state.isMini &&
         settings.state.fullscreenOnRotate) {
-      setFullScreen(FullScreenState.fullScreen);
+      _applyFullScreen(FullScreenState.fullScreen);
     }
   }
 
