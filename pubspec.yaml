@@ -1,5 +1,5 @@
 name: flickloft
-version: 1.1.0+3
+version: 1.2.0+4
 publish_to: none
 description: Client for invidious.
 environment:
