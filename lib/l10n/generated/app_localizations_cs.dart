@@ -131,7 +131,7 @@ class AppLocalizationsCs extends AppLocalizations {
       'Vyberte veřejný server nebo přidejte svůj vlastní.(Může být změněno později v nastavení)';
 
   @override
-  String get startUsingClipious => 'Začít používat Flickloft';
+  String get startUsingFlickloft => 'Začít používat Flickloft';
 
   @override
   String get videoAddedToPlaylist => 'Video bylo přidáno do seznamu videí';

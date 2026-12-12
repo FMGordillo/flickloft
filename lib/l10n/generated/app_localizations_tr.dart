@@ -132,7 +132,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Ortak bir sunucu seçin veya kendinizinkini ekleyin. (Daha sonra ayarlarda değiştirilebilir)';
 
   @override
-  String get startUsingClipious => 'Flickloft\'u kullanmaya başlayın';
+  String get startUsingFlickloft => 'Flickloft\'u kullanmaya başlayın';
 
   @override
   String get videoAddedToPlaylist => 'Video oynatma listesine eklendi';

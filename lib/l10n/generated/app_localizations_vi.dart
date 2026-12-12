@@ -131,7 +131,7 @@ class AppLocalizationsVi extends AppLocalizations {
       'Chọn một máy chủ công cộng hoặc thêm máy chủ của riêng bạn. (Có thể thay đổi sau trong cài đặt)';
 
   @override
-  String get startUsingClipious => 'Bắt đầu sử dụng Flickloft';
+  String get startUsingFlickloft => 'Bắt đầu sử dụng Flickloft';
 
   @override
   String get videoAddedToPlaylist => 'Đã thêm video vào danh sách';

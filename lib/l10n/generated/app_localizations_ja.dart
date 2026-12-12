@@ -129,7 +129,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get wizardIntro => '公開サーバーから選ぶか、独自のものを追加します。(設定からも変更可能)';
 
   @override
-  String get startUsingClipious => 'Flickloft の使用を開始';
+  String get startUsingFlickloft => 'Flickloft の使用を開始';
 
   @override
   String get videoAddedToPlaylist => '動画を再生リストに追加しました';

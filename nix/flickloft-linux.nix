@@ -52,8 +52,8 @@
     desktopItems = [
       (makeDesktopItem {
         name = "io.github.fmgordillo.flickloft";
-        exec = "clipious";
-        icon = "clipious";
+        exec = "flickloft";
+        icon = "flickloft";
         desktopName = "Flickloft";
         genericName = "Invidious client";
         comment = "Privacy-focused YouTube client via Invidious";
@@ -63,10 +63,11 @@
 
     postInstall = ''
       mkdir -p $out/share/icons/hicolor/256x256/apps
-      cp ${../assets/icon-with-background.png} $out/share/icons/hicolor/256x256/apps/clipious.png
-      if [ -x "$out/bin/invidious" ] && [ ! -e "$out/bin/clipious" ]; then
-        ln -s invidious "$out/bin/clipious"
+      cp ${../assets/icon-with-background.png} $out/share/icons/hicolor/256x256/apps/flickloft.png
+      if [ -x "$out/bin/invidious" ] && [ ! -e "$out/bin/flickloft" ]; then
+        ln -s invidious "$out/bin/flickloft"
       fi
+      ln -s flickloft "$out/bin/clipious"
     '';
 
     meta = with lib; {
@@ -74,6 +75,6 @@
       homepage = "https://github.com/FMGordillo/flickloft";
       license = licenses.agpl3Plus;
       platforms = ["x86_64-linux"];
-      mainProgram = "clipious";
+      mainProgram = "flickloft";
     };
   })

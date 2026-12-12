@@ -207,14 +207,14 @@ Use `--profile` rather than `--debug` when testing media playback — the native
 | Script | Description |
 |---|---|
 | `setup` | One-time setup |
-| `clipious gen` | Pub get + code generation (`freezed`, `auto_route`, `json_serializable`) |
-| `clipious watch` | Watch mode for code generation |
-| `clipious apk [debug\|profile\|release]` | Universal APK (default debug) |
-| `clipious apk-split [mode]` | Per-ABI release APKs for mobile and Android TV (default release) |
-| `clipious linux [mode]` | Linux desktop build (default debug) |
-| `clipious test` / `fmt` / `lint` | Test, format, analyze |
+| `flickloft gen` | Pub get + code generation (`freezed`, `auto_route`, `json_serializable`) |
+| `flickloft watch` | Watch mode for code generation |
+| `flickloft apk [debug\|profile\|release]` | Universal APK (default debug) |
+| `flickloft apk-split [mode]` | Per-ABI release APKs for mobile and Android TV (default release) |
+| `flickloft linux [mode]` | Linux desktop build (default debug) |
+| `flickloft test` / `fmt` / `lint` | Test, format, analyze |
 
-Run `clipious` with no args for the full list.
+Run `flickloft` with no args for the full list.
 
 ### Linux desktop (local fork)
 
@@ -223,8 +223,8 @@ Dev run (inside `devenv shell`):
 ```bash
 flutter run -d linux
 # or
-clipious linux          # debug build → build/linux/
-clipious linux release
+flickloft linux          # debug build → build/linux/
+flickloft linux release
 ```
 
 Nix package (x86_64-linux):
@@ -248,6 +248,8 @@ For flake-based Home Manager on `x86_64-linux`, add `inputs.flickloft.url = "git
 
 The `clipious` package, app, Home Manager module, and `programs.clipious.enable`
 are deprecated aliases; use the `flickloft` names above.
+
+The Dart package and developer CLI are named `flickloft`. Legacy database filenames, OAuth callback schemes, background-task identifiers, and the Nix executable alias remain unchanged for existing installations. Upstream attribution and service links retain the upstream project's name.
 
 Keep Flickloft's `nixpkgs-build` input on its own pin: its Flutter SDK must support the Dart version in `pubspec.lock`. If your flake sets `inputs.clipious.inputs.nixpkgs.follows = "nixpkgs";`, remove that line and update the Flickloft input from your configuration directory.
 

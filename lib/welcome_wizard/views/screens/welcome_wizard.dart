@@ -14,7 +14,7 @@ import '../../../settings/models/db/server.dart';
 
 @RoutePage()
 class WelcomeWizardScreen extends StatelessWidget {
-  final VoidCallback? onComplete;
+  final void Function()? onComplete;
 
   const WelcomeWizardScreen({super.key, this.onComplete});
 
@@ -74,7 +74,7 @@ class WelcomeWizardScreen extends StatelessWidget {
                                         );
                                   }
                             : null,
-                        child: Text(locals.startUsingClipious),
+                        child: Text(locals.startUsingFlickloft),
                       ),
                     ),
                   ],

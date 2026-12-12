@@ -23,7 +23,7 @@ import '../../videos/models/video.dart';
 part 'download_manager.freezed.dart';
 
 final Logger log = Logger('DownloadState');
-const _downloadMuxer = MethodChannel('clipious/download_muxer');
+const _downloadMuxer = MethodChannel('flickloft/download_muxer');
 
 Future<bool> supportsDownloadMuxing() async =>
     (await DeviceInfoPlugin().androidInfo).version.sdkInt >= 29;

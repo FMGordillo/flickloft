@@ -132,7 +132,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Выберите общедоступный сервер или добавьте свой собственный. (можно изменить позже в настройках)';
 
   @override
-  String get startUsingClipious => 'Начать использовать Flickloft';
+  String get startUsingFlickloft => 'Начать использовать Flickloft';
 
   @override
   String get videoAddedToPlaylist => 'Видео добавлено в плейлист';

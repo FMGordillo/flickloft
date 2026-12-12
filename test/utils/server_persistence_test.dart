@@ -19,7 +19,7 @@ class _FakePathProvider extends PathProviderPlatform {
 
 void main() {
   test('selected server survives close and reopen on file DB', () async {
-    final dir = await Directory.systemTemp.createTemp('clipious_persist_');
+    final dir = await Directory.systemTemp.createTemp('flickloft_persist_');
     addTearDown(() async {
       if (await dir.exists()) {
         await dir.delete(recursive: true);

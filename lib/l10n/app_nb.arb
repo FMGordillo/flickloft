@@ -51,8 +51,8 @@
   "@couldntFetchVideos": {
     "description": "Can't load bunch of videos, asking  user to try again"
   },
-  "startUsingClipious": "Begynn å bruke Flickloft",
-  "@startUsingClipious": {
+  "startUsingFlickloft": "Begynn å bruke Flickloft",
+  "@startUsingFlickloft": {
     "description": "button label to start using the app"
   },
   "errorAddingVideoToPlaylist": "Kunne ikke legge til video på spilleliste",

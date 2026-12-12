@@ -120,8 +120,8 @@
   "@wizardIntro": {
     "description": "Welcome message on frst time use"
   },
-  "startUsingClipious": "开始使用Flickloft",
-  "@startUsingClipious": {
+  "startUsingFlickloft": "开始使用Flickloft",
+  "@startUsingFlickloft": {
     "description": "button label to start using the app"
   },
   "selectPlaylist": "选择播放列表",

@@ -16,28 +16,30 @@
   languages.dart.enable = true;
 
   # Additional packages from shell.nix
-  packages = [
-    pkgs.gh
-    pkgs.git
-    pkgs.invidious
-    pkgs.jdk21
-    pkgs.flutter
-    pkgs.webkitgtk_4_1 # required for Flutter Linux desktop build (webkit2gtk-4.1)
-  ] ++ lib.optionals pkgs.stdenv.isLinux [
-    # Flutter Linux desktop + media_kit/mpv
-    pkgs.cmake
-    pkgs.ninja
-    pkgs.pkg-config
-    pkgs.gtk3
-    pkgs.mpv
-    pkgs.mpv-unwrapped
-    pkgs.alsa-lib
-    pkgs.libpulseaudio
-    pkgs.libass
-    pkgs.clang
-  ];
+  packages =
+    [
+      pkgs.gh
+      pkgs.git
+      pkgs.invidious
+      pkgs.jdk21
+      pkgs.flutter
+      pkgs.webkitgtk_4_1 # required for Flutter Linux desktop build (webkit2gtk-4.1)
+    ]
+    ++ lib.optionals pkgs.stdenv.isLinux [
+      # Flutter Linux desktop + media_kit/mpv
+      pkgs.cmake
+      pkgs.ninja
+      pkgs.pkg-config
+      pkgs.gtk3
+      pkgs.mpv
+      pkgs.mpv-unwrapped
+      pkgs.alsa-lib
+      pkgs.libpulseaudio
+      pkgs.libass
+      pkgs.clang
+    ];
 
-  # PostgreSQL service — replaces the manual postgres setup in nix/clipious.nix
+  # PostgreSQL service — replaces the manual postgres setup in nix/flickloft.nix
   services.postgres = {
     enable = true;
     port = 5433;
@@ -84,7 +86,7 @@
     '';
   };
 
-  # Invidious process — replaces invidious setup in nix/clipious.nix
+  # Invidious process — replaces invidious setup in nix/flickloft.nix
   # Run with: devenv up
   processes.invidious.exec = ''
     cd ${./nix/helpers/invidious}
@@ -105,7 +107,7 @@
   # Environment variables
   env =
     {
-      ANDROID_KEY_FILE = "/home/fmgordillo/code/clipious/android/key.properties";
+      ANDROID_KEY_FILE = "/home/fmgordillo/code/flickloft/android/key.properties";
       PGUSER = "kemal";
       PGPASSWORD = "kemal";
       # PGHOST and PGPORT are set automatically by services.postgres
@@ -122,8 +124,8 @@
     );
 
   # Scripts — replaces shell aliases
-  scripts.clipious = {
-    description = "Project CLI: clipious <command> (run without args for help)";
+  scripts.flickloft = {
+    description = "Project CLI: flickloft <command> (run without args for help)";
     exec = ''
       set -euo pipefail
       cd "$DEVENV_ROOT"
@@ -156,7 +158,7 @@
           echo "-> build/linux/" ;;
         release)   ./release.sh "$@" ;;
         *)
-          echo "Usage: clipious <command> [args]"
+          echo "Usage: flickloft <command> [args]"
           echo ""
           echo "  gen          pub get + build_runner (freezed, auto_route, json)"
           echo "  gen-clean    flutter clean + gen (delete conflicting outputs)"
@@ -185,7 +187,7 @@
       dart-format = {
         enable = true;
         name = "Dart Format";
-        entry = "dart format --output=none --set-exit-if-changed";
+        entry = "dart format --set-exit-if-changed";
         language = "system";
         files = "\\.dart$";
         excludes = ["\\.(freezed|g|gr)\\.dart$" "^lib/l10n/generated/"];
@@ -230,7 +232,7 @@
     export GRADLE_OPTS="''${GRADLE_OPTS//build-tools\/33.0.2\//build-tools/35.0.0/}"
     mkdir -p "$ANDROID_SDK_ROOT" "$GRADLE_USER_HOME"
 
-    echo "Run 'clipious' for dev/build commands (gen, apk, linux, test, ...). Also: setup, check-services"
+    echo "Run 'flickloft' for dev/build commands (gen, apk, linux, test, ...). Also: setup, check-services"
     echo "Run 'devenv up' manually to start PostgreSQL and Invidious for development."
   '';
 }

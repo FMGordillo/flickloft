@@ -33,8 +33,8 @@
   "@servers": {
     "description": "Server management settings category"
   },
-  "startUsingClipious": "Inizia a usare Flickloft",
-  "@startUsingClipious": {
+  "startUsingFlickloft": "Inizia a usare Flickloft",
+  "@startUsingFlickloft": {
     "description": "button label to start using the app"
   },
   "showOnStart": "Seleziona cosa mostrare all’avvio dell’applicazione",

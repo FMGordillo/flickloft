@@ -131,7 +131,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'حدد خادماً عاماً أو أضف خادمك الخاص. (يمكن تغييرها لاحقا في الإعدادات)';
 
   @override
-  String get startUsingClipious => 'ابدأ باستخدام كِلبّيوس';
+  String get startUsingFlickloft => 'ابدأ باستخدام Flickloft';
 
   @override
   String get videoAddedToPlaylist => 'تمت إضافة الفيديو إلى قائمة التشغيل';

@@ -132,7 +132,7 @@ class AppLocalizationsTa extends AppLocalizations {
       'பொது சேவையகத்தைத் தேர்ந்தெடுக்கவும் அல்லது உங்கள் சொந்தத்தைச் சேர்க்கவும். (பின்னர் அமைப்புகளில் மாற்றலாம்)';
 
   @override
-  String get startUsingClipious => 'கிளிபியசைப் பயன்படுத்தத் தொடங்குங்கள்';
+  String get startUsingFlickloft => 'Flickloft பயன்படுத்தத் தொடங்குங்கள்';
 
   @override
   String get videoAddedToPlaylist => 'பிளேலிச்ட்டில் வீடியோ சேர்க்கப்பட்டது';

@@ -64,8 +64,8 @@
   "@recommended": {
     "description": "Recommended label"
   },
-  "startUsingClipious": "Börja använda Flickloft",
-  "@startUsingClipious": {
+  "startUsingFlickloft": "Börja använda Flickloft",
+  "@startUsingFlickloft": {
     "description": "button label to start using the app"
   },
   "videoAddedToQueue": "Filmen har lagts till i kön",

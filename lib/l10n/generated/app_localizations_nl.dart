@@ -131,7 +131,7 @@ class AppLocalizationsNl extends AppLocalizations {
       'Selecteer een openbare server of voeg uw eigen server toe. (Kan later worden gewijzigd in de instellingen)';
 
   @override
-  String get startUsingClipious => 'Beginnen';
+  String get startUsingFlickloft => 'Beginnen';
 
   @override
   String get videoAddedToPlaylist => 'Video toe­gevoegd aan afspeel­lijst';

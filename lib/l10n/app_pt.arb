@@ -282,8 +282,8 @@
   "@couldntLoadVideo": {
     "description": "Message to display when a video can't be loaded"
   },
-  "startUsingClipious": "Comece a usar o Flickloft",
-  "@startUsingClipious": {
+  "startUsingFlickloft": "Comece a usar o Flickloft",
+  "@startUsingFlickloft": {
     "description": "button label to start using the app"
   },
   "createNewPlaylist": "Criar nova lista de reprodução",

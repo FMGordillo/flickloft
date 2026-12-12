@@ -132,7 +132,7 @@ class AppLocalizationsUk extends AppLocalizations {
       'Виберіть публічний сервер або додайте власний. (Можна змінити пізніше в налаштуваннях)';
 
   @override
-  String get startUsingClipious => 'Почати користуватися Flickloft';
+  String get startUsingFlickloft => 'Почати користуватися Flickloft';
 
   @override
   String get videoAddedToPlaylist => 'Відео додано до добірки';

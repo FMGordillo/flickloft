@@ -131,7 +131,7 @@ class AppLocalizationsSv extends AppLocalizations {
       'Välj en publik eller lägg till din egen. (Kan ändras senare i inställningar)';
 
   @override
-  String get startUsingClipious => 'Börja använda Flickloft';
+  String get startUsingFlickloft => 'Börja använda Flickloft';
 
   @override
   String get videoAddedToPlaylist => 'Filmen har lagts till i din spellista';

@@ -115,8 +115,8 @@
   "@couldntFetchVideos": {
     "description": "Can't load bunch of videos, asking  user to try again"
   },
-  "startUsingClipious": "Empieza a usar Flickloft",
-  "@startUsingClipious": {
+  "startUsingFlickloft": "Empieza a usar Flickloft",
+  "@startUsingFlickloft": {
     "description": "button label to start using the app"
   },
   "videoAddedToPlaylist": "Vídeo añadido a la lista de reproducción",

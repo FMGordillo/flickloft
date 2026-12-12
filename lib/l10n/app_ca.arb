@@ -111,8 +111,8 @@
     "@loadMore": {
         "description": "CTA to load more"
     },
-    "startUsingClipious": "Comença a usar el Flickloft",
-    "@startUsingClipious": {
+    "startUsingFlickloft": "Comença a usar el Flickloft",
+    "@startUsingFlickloft": {
         "description": "button label to start using the app"
     },
     "videoAddedToPlaylist": "S’ha afegit el vídeo a la llista",

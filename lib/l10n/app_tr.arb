@@ -534,8 +534,8 @@
   "@recommended": {
     "description": "Recommended label"
   },
-  "startUsingClipious": "Flickloft''u kullanmaya başlayın",
-  "@startUsingClipious": {
+  "startUsingFlickloft": "Flickloft''u kullanmaya başlayın",
+  "@startUsingFlickloft": {
     "description": "button label to start using the app"
   },
   "videoAddedToPlaylist": "Video oynatma listesine eklendi",

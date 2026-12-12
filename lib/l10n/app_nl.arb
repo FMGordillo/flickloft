@@ -348,8 +348,8 @@
   "@appLogs": {
     "description": "Title for settings that leads to application logs"
   },
-  "startUsingClipious": "Beginnen",
-  "@startUsingClipious": {
+  "startUsingFlickloft": "Beginnen",
+  "@startUsingFlickloft": {
     "description": "button label to start using the app"
   },
   "videoFilterTypeChannelName": "Kanaal­naam",

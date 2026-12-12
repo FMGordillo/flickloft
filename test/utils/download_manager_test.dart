@@ -50,7 +50,9 @@ void main() {
 
   setUp(() async {
     requests = [];
-    directory = await Directory.systemTemp.createTemp('clipious-download-test');
+    directory = await Directory.systemTemp.createTemp(
+      'flickloft-download-test',
+    );
     server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
     serverUrl = 'http://127.0.0.1:${server.port}';
     server.listen((request) async {

@@ -2024,7 +2024,7 @@ class VideoRouteArgs {
 class WelcomeWizardRoute extends PageRouteInfo<WelcomeWizardRouteArgs> {
   WelcomeWizardRoute({
     Key? key,
-    VoidCallback? onComplete,
+    void Function()? onComplete,
     List<PageRouteInfo>? children,
   }) : super(
          WelcomeWizardRoute.name,
@@ -2051,7 +2051,7 @@ class WelcomeWizardRouteArgs {
 
   final Key? key;
 
-  final VoidCallback? onComplete;
+  final void Function()? onComplete;
 
   @override
   String toString() {

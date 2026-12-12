@@ -148,8 +148,8 @@
   "@videoAddedToPlaylist": {
     "description": "Pop up message when a video was added to a playlist"
   },
-  "startUsingClipious": "Flickloft istifadə etməyə başla",
-  "@startUsingClipious": {
+  "startUsingFlickloft": "Flickloft istifadə etməyə başla",
+  "@startUsingFlickloft": {
     "description": "button label to start using the app"
   },
   "settings": "Tənzimləmələr",

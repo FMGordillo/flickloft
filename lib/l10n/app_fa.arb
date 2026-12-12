@@ -67,8 +67,8 @@
   "@subscribe": {
     "description": "Label for user to subscribe to a channel"
   },
-  "startUsingClipious": "آغاز استفاده از Flickloft",
-  "@startUsingClipious": {
+  "startUsingFlickloft": "آغاز استفاده از Flickloft",
+  "@startUsingFlickloft": {
     "description": "button label to start using the app"
   },
   "requiresRestart": "نیازمند بازکردن دوبارهٔ اپ",

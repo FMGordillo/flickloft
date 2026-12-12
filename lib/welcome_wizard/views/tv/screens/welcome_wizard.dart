@@ -57,7 +57,7 @@ class TvWelcomeWizardScreen extends StatelessWidget {
                         child: Padding(
                           padding: const EdgeInsets.all(8.0),
                           child: Text(
-                            locals.startUsingClipious,
+                            locals.startUsingFlickloft,
                             style: textTheme.titleLarge!.copyWith(
                               color: server == null
                                   ? Colors.white.withValues(alpha: 0.5)

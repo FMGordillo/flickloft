@@ -393,7 +393,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Start using Flickloft'**
-  String get startUsingClipious;
+  String get startUsingFlickloft;
 
   /// Pop up message when a video was added to a playlist
   ///

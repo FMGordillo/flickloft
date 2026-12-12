@@ -108,8 +108,8 @@
   "@couldntFetchVideos": {
     "description": "Can't load bunch of videos, asking  user to try again"
   },
-  "startUsingClipious": "Flickloft 시작하기",
-  "@startUsingClipious": {
+  "startUsingFlickloft": "Flickloft 시작하기",
+  "@startUsingFlickloft": {
     "description": "button label to start using the app"
   },
   "errorAddingVideoToPlaylist": "재생목록에 동영상을 추가하는 중에 오류가 발생했습니다",

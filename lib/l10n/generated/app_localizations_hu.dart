@@ -131,7 +131,7 @@ class AppLocalizationsHu extends AppLocalizations {
       'Válasszon ki egy nyilvános szervert vagy adjon hozzá egy sajátot. (Később meg tudja változtatni a beállításoknál.)';
 
   @override
-  String get startUsingClipious => 'Flickloft használatának megkezdése';
+  String get startUsingFlickloft => 'Flickloft használatának megkezdése';
 
   @override
   String get videoAddedToPlaylist => 'Videó hozzáadva a listához';

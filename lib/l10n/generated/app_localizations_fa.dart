@@ -131,7 +131,7 @@ class AppLocalizationsFa extends AppLocalizations {
       'یک سرویس دهندهٔ عمومی انتخاب کنید یا سرویس دهندهٔ خودتان را وارد کنید. (می‌توانید بعدا در تنظیمات تغییر دهید)';
 
   @override
-  String get startUsingClipious => 'آغاز استفاده از Flickloft';
+  String get startUsingFlickloft => 'آغاز استفاده از Flickloft';
 
   @override
   String get videoAddedToPlaylist => 'ویدیو به فهرست پخش افزوده شد';

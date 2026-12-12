@@ -132,8 +132,8 @@
   "@noVideoInPlayList": {
     "description": "When no videos in the playlist"
   },
-  "startUsingClipious": "କ୍ଲିପିଆସ୍ ବ୍ୟବହାର କରିବା ଆରମ୍ଭ କରନ୍ତୁ",
-  "@startUsingClipious": {
+  "startUsingFlickloft": "Flickloft ବ୍ୟବହାର କରିବା ଆରମ୍ଭ କରନ୍ତୁ",
+  "@startUsingFlickloft": {
     "description": "button label to start using the app"
   },
   "videoAddedToPlaylist": "ଭିଡିଓ ପ୍ଲେଲିଷ୍ଟରେ ଯୋଡା ଯାଇଛି",

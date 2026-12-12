@@ -131,7 +131,7 @@ class AppLocalizationsOr extends AppLocalizations {
       'ଏକ ସାର୍ବଜନୀନ ସର୍ଭର ବାଛନ୍ତୁ କିମ୍ବା ଆପଣଙ୍କର ନିଜର ଯୋଗ କରନ୍ତୁ । (ପରେ ସେଟିଂସମୂହରେ ପରିବର୍ତ୍ତନ କରାଯାଇପାରିବ)';
 
   @override
-  String get startUsingClipious => 'କ୍ଲିପିଆସ୍ ବ୍ୟବହାର କରିବା ଆରମ୍ଭ କରନ୍ତୁ';
+  String get startUsingFlickloft => 'Flickloft ବ୍ୟବହାର କରିବା ଆରମ୍ଭ କରନ୍ତୁ';
 
   @override
   String get videoAddedToPlaylist => 'ଭିଡିଓ ପ୍ଲେଲିଷ୍ଟରେ ଯୋଡା ଯାଇଛି';

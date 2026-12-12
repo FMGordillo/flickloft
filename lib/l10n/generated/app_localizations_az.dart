@@ -131,7 +131,7 @@ class AppLocalizationsAz extends AppLocalizations {
       'İctimai server seç və ya öz serverinizi əlavə edin.(Daha sonra tənzimləmələrdə dəyişdirilə bilər)';
 
   @override
-  String get startUsingClipious => 'Flickloft istifadə etməyə başla';
+  String get startUsingFlickloft => 'Flickloft istifadə etməyə başla';
 
   @override
   String get videoAddedToPlaylist => 'Video oynatma siyahısına əlavə edildi';

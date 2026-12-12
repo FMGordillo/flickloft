@@ -43,8 +43,8 @@
   "@comments": {
     "description": "Comments label"
   },
-  "startUsingClipious": "Bắt đầu sử dụng Flickloft",
-  "@startUsingClipious": {
+  "startUsingFlickloft": "Bắt đầu sử dụng Flickloft",
+  "@startUsingFlickloft": {
     "description": "button label to start using the app"
   },
   "videoAddedToPlaylist": "Đã thêm video vào danh sách",

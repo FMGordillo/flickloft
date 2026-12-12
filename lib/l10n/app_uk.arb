@@ -96,8 +96,8 @@
   "@recommended": {
     "description": "Recommended label"
   },
-  "startUsingClipious": "Почати користуватися Flickloft",
-  "@startUsingClipious": {
+  "startUsingFlickloft": "Почати користуватися Flickloft",
+  "@startUsingFlickloft": {
     "description": "button label to start using the app"
   },
   "videoAddedToPlaylist": "Відео додано до добірки",

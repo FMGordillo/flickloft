@@ -96,8 +96,8 @@
   "@wizardIntro": {
     "description": "Welcome message on frst time use"
   },
-  "startUsingClipious": "Flickloft használatának megkezdése",
-  "@startUsingClipious": {
+  "startUsingFlickloft": "Flickloft használatának megkezdése",
+  "@startUsingFlickloft": {
     "description": "button label to start using the app"
   },
   "videoAddedToPlaylist": "Videó hozzáadva a listához",

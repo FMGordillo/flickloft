@@ -100,8 +100,8 @@
     "@wizardIntro": {
         "description": "Welcome message on frst time use"
     },
-    "startUsingClipious": "Flickloft ব্যাবহার শুরু করুন",
-    "@startUsingClipious": {
+    "startUsingFlickloft": "Flickloft ব্যাবহার শুরু করুন",
+    "@startUsingFlickloft": {
         "description": "button label to start using the app"
     },
     "errorAddingVideoToPlaylist": "ভিডিওটি প্লেলিস্টে অ্যাড করতে ভুল হচ্ছে",

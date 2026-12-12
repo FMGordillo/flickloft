@@ -127,7 +127,7 @@ class AppLocalizationsBn extends AppLocalizations {
       'পাবলিক সার্ভার সিলেক্ট করুন অথবা নিজের সার্ভার অ্যাড করুন।(পরবর্তিতে সেটিং থেকে পরিবর্তন করা যাবে)';
 
   @override
-  String get startUsingClipious => 'Flickloft ব্যাবহার শুরু করুন';
+  String get startUsingFlickloft => 'Flickloft ব্যাবহার শুরু করুন';
 
   @override
   String get videoAddedToPlaylist => 'ভিডিওটি প্লেলিস্টে অ্যাড করা হয়েছে';

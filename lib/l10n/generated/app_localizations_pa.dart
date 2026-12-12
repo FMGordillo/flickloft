@@ -131,7 +131,7 @@ class AppLocalizationsPa extends AppLocalizations {
       'ਇੱਕ ਜਨਤਕ ਸਰਵਰ ਚੁਣੋ ਜਾਂ ਆਪਣਾ ਖੁਦ ਦਾ ਸਰਵਰ ਸ਼ਾਮਲ ਕਰੋ। (ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਬਾਅਦ ਵਿੱਚ ਜਾ ਕੇ ਬਦਲਿਆ ਜਾ ਸਕਦਾ ਹੈ)';
 
   @override
-  String get startUsingClipious => 'ਕਲਿੱਪੀਅਸ ਵਰਤਣਾ ਸ਼ੁਰੂ ਕਰੋ';
+  String get startUsingFlickloft => 'Flickloft ਵਰਤਣਾ ਸ਼ੁਰੂ ਕਰੋ';
 
   @override
   String get videoAddedToPlaylist => 'ਵੀਡੀਓ ਪਲੇਅ-ਲਿਸਟ ਵਿੱਚ ਸ਼ਾਮਲ ਕੀਤਾ';

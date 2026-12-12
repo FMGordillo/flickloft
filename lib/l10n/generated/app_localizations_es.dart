@@ -132,7 +132,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Selecciona un servidor público o agrega uno propio. (Se puede cambiar más tarde en la configuración)';
 
   @override
-  String get startUsingClipious => 'Empieza a usar Flickloft';
+  String get startUsingFlickloft => 'Empieza a usar Flickloft';
 
   @override
   String get videoAddedToPlaylist => 'Vídeo añadido a la lista de reproducción';

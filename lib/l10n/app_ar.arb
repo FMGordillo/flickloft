@@ -148,8 +148,8 @@
   "@wizardIntro": {
     "description": "Welcome message on frst time use"
   },
-  "startUsingClipious": "ابدأ باستخدام كِلبّيوس",
-  "@startUsingClipious": {
+  "startUsingFlickloft": "ابدأ باستخدام Flickloft",
+  "@startUsingFlickloft": {
     "description": "button label to start using the app"
   },
   "selectPlaylist": "اختر قائمة التشغيل",

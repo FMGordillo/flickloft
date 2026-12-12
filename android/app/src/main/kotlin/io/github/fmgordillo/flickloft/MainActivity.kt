@@ -24,7 +24,7 @@ class MainActivity : AudioServiceActivity() {
         val messenger = flutterEngine.dartExecutor.binaryMessenger
         MethodChannel(
             messenger,
-            "clipious/download_muxer",
+            "flickloft/download_muxer",
             StandardMethodCodec.INSTANCE,
             messenger.makeBackgroundTaskQueue()
         ).setMethodCallHandler { call, result ->

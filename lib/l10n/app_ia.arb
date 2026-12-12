@@ -263,8 +263,8 @@
   "@couldntLoadVideo": {
     "description": "Message to display when a video can't be loaded"
   },
-  "startUsingClipious": "Comenciar usante Flickloft",
-  "@startUsingClipious": {
+  "startUsingFlickloft": "Comenciar usante Flickloft",
+  "@startUsingFlickloft": {
     "description": "button label to start using the app"
   },
   "invalidInvidiousServer": "Servitor de Invidious non valide",

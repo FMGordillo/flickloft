@@ -14,7 +14,7 @@
     deprecated = output: nixpkgs-build.lib.warn "${output}.clipious is deprecated; use ${output}.flickloft";
   in {
     packages = forAllSystems (pkgs: rec {
-      flickloft = pkgs.callPackage ./nix/clipious-linux.nix {};
+      flickloft = pkgs.callPackage ./nix/flickloft-linux.nix {};
       flickloft-web = pkgs.callPackage ./nix/flickloft-web.nix {};
       clipious = deprecated "packages" flickloft;
       default = flickloft;
@@ -23,14 +23,19 @@
     apps = forAllSystems (pkgs: rec {
       flickloft = {
         type = "app";
-        program = "${self.packages.${pkgs.stdenv.hostPlatform.system}.flickloft}/bin/clipious";
+        program = "${self.packages.${pkgs.stdenv.hostPlatform.system}.flickloft}/bin/flickloft";
       };
       clipious = deprecated "apps" flickloft;
       default = flickloft;
     });
 
     homeManagerModules = rec {
-      flickloft = { config, lib, pkgs, ... }: {
+      flickloft = {
+        config,
+        lib,
+        pkgs,
+        ...
+      }: {
         imports = [
           (lib.mkRenamedOptionModule ["programs" "clipious" "enable"] ["programs" "flickloft" "enable"])
         ];

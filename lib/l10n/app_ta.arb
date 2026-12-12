@@ -742,8 +742,8 @@
   "@wizardIntro": {
     "description": "Welcome message on frst time use"
   },
-  "startUsingClipious": "கிளிபியசைப் பயன்படுத்தத் தொடங்குங்கள்",
-  "@startUsingClipious": {
+  "startUsingFlickloft": "Flickloft பயன்படுத்தத் தொடங்குங்கள்",
+  "@startUsingFlickloft": {
     "description": "button label to start using the app"
   },
   "videoAddedToPlaylist": "பிளேலிச்ட்டில் வீடியோ சேர்க்கப்பட்டது",

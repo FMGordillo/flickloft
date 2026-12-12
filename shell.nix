@@ -7,7 +7,7 @@
     },
   ci ? false,
 }: let
-  clipiousNix = import ./nix/clipious.nix {
+  flickloftNix = import ./nix/flickloft.nix {
     ci = ci;
     pkgs = pkgs;
   };
@@ -27,15 +27,15 @@ in
   pkgs.mkShell {
     buildInputs = with pkgs;
       builtins.concatLists [
-        clipiousNix.packages
+        flickloftNix.packages
         [flutter git]
       ];
 
     # What to run when the shell starts
-    # clipiousNix.prepareShell is a helper function to sort things properly. It returns a string so it's possible to just concatenate stuff afterwards
+    # flickloftNix.prepareShell is a helper function to sort things properly. It returns a string so it's possible to just concatenate stuff afterwards
     # to run CI or DB migrations
     shellHook =
-      (clipiousNix.prepareShell {})
+      (flickloftNix.prepareShell {})
       + ''
 
         echo "Setting up pre-commit hook"

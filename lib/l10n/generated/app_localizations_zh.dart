@@ -129,7 +129,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get wizardIntro => '选择公共服务实例或添加您自己的实例。 （稍后可以在设置中更改。）';
 
   @override
-  String get startUsingClipious => '开始使用Flickloft';
+  String get startUsingFlickloft => '开始使用Flickloft';
 
   @override
   String get videoAddedToPlaylist => '视频成功添加到播放列表';
@@ -1417,7 +1417,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get wizardIntro => '選擇一個公開伺服器或新增您自己的伺服器。（可以稍後在設定中更改。）';
 
   @override
-  String get startUsingClipious => '開始使用 Flickloft';
+  String get startUsingFlickloft => '開始使用 Flickloft';
 
   @override
   String get videoAddedToPlaylist => '影片已新增至播放清單';

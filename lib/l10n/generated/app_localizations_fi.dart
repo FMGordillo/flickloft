@@ -131,7 +131,7 @@ class AppLocalizationsFi extends AppLocalizations {
       'Valitse julkinen palvelin tai lisää oma. (Voidaan muuttaa myöhemmin asetuksissa)';
 
   @override
-  String get startUsingClipious => 'Aloita Flickloftin käyttö';
+  String get startUsingFlickloft => 'Aloita Flickloftin käyttö';
 
   @override
   String get videoAddedToPlaylist => 'Video lisätty soittolistaan';

@@ -301,8 +301,8 @@
   "@couldntFetchVideos": {
     "description": "Can't load bunch of videos, asking  user to try again"
   },
-  "startUsingClipious": "Aloita Flickloftin käyttö",
-  "@startUsingClipious": {
+  "startUsingFlickloft": "Aloita Flickloftin käyttö",
+  "@startUsingFlickloft": {
     "description": "button label to start using the app"
   },
   "nReplies": "{count, plural, =0{Ei vastauksia} =1{1 vastaus} other{{count} vastausta}}",

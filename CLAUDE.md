@@ -21,13 +21,13 @@ dart format ./lib
 dart analyze --no-fatal-warnings ./lib
 
 # Code generation (freezed models, auto_route, json_serializable)
-clipious gen
+flickloft gen
 # or watch mode:
-clipious watch
+flickloft watch
 
-# Build APKs (run `clipious` for all commands)
-clipious apk            # universal debug APK
-clipious apk-split      # per-ABI release APKs (mobile + Android TV)
+# Build APKs (run `flickloft` for all commands)
+flickloft apk            # universal debug APK
+flickloft apk-split      # per-ABI release APKs (mobile + Android TV)
 ```
 
 ## Architecture
@@ -50,7 +50,7 @@ feature/
 
 ### Routing
 
-`auto_route` with definitions in `lib/router.dart`. Generated file is `lib/router.gr.dart` — do not edit manually, regenerate with `clipious gen`.
+`auto_route` with definitions in `lib/router.dart`. Generated file is `lib/router.gr.dart` — do not edit manually, regenerate with `flickloft gen`.
 
 ### Database
 
@@ -76,7 +76,7 @@ Initialized before the router in `main()`. Global instance at `lib/globals.dart`
 
 ### Code Generation
 
-Models use `freezed` + `json_serializable`. After modifying any model annotated with `@freezed` or `@JsonSerializable`, run `clipious gen`. Generated files end in `.freezed.dart` or `.g.dart` — do not edit.
+Models use `freezed` + `json_serializable`. After modifying any model annotated with `@freezed` or `@JsonSerializable`, run `flickloft gen`. Generated files end in `.freezed.dart` or `.g.dart` — do not edit.
 
 ### Localization
 

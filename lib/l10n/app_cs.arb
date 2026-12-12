@@ -200,8 +200,8 @@
   "@couldntFetchVideos": {
     "description": "Can't load bunch of videos, asking  user to try again"
   },
-  "startUsingClipious": "Začít používat Flickloft",
-  "@startUsingClipious": {
+  "startUsingFlickloft": "Začít používat Flickloft",
+  "@startUsingFlickloft": {
     "description": "button label to start using the app"
   },
   "videoAddedToPlaylist": "Video bylo přidáno do seznamu videí",

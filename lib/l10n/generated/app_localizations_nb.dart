@@ -131,7 +131,7 @@ class AppLocalizationsNb extends AppLocalizations {
       'Velg en offentlig tjener, eller legg til din egen. Du kan endre dette senere i innstillingene.';
 
   @override
-  String get startUsingClipious => 'Begynn å bruke Flickloft';
+  String get startUsingFlickloft => 'Begynn å bruke Flickloft';
 
   @override
   String get videoAddedToPlaylist => 'Video lagt til på spilleliste';

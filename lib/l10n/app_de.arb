@@ -108,8 +108,8 @@
   "@wizardIntro": {
     "description": "Welcome message on frst time use"
   },
-  "startUsingClipious": "Flickloft jetzt nutzen",
-  "@startUsingClipious": {
+  "startUsingFlickloft": "Flickloft jetzt nutzen",
+  "@startUsingFlickloft": {
     "description": "button label to start using the app"
   },
   "videoAddedToPlaylist": "Video zur Wiedergabeliste hinzugefügt",

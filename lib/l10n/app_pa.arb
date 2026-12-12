@@ -128,8 +128,8 @@
     "@wizardIntro": {
         "description": "Welcome message on frst time use"
     },
-    "startUsingClipious": "ਕਲਿੱਪੀਅਸ ਵਰਤਣਾ ਸ਼ੁਰੂ ਕਰੋ",
-    "@startUsingClipious": {
+    "startUsingFlickloft": "Flickloft ਵਰਤਣਾ ਸ਼ੁਰੂ ਕਰੋ",
+    "@startUsingFlickloft": {
         "description": "button label to start using the app"
     },
     "videoAddedToPlaylist": "ਵੀਡੀਓ ਪਲੇਅ-ਲਿਸਟ ਵਿੱਚ ਸ਼ਾਮਲ ਕੀਤਾ",

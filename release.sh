@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-#  release.sh – bump and tag Clipious for a GitHub Actions release
+#  release.sh – bump and tag Flickloft for a GitHub Actions release
 #
 #  Usage
 #  $ ./release.sh              # bump type detected from commits since the last version change

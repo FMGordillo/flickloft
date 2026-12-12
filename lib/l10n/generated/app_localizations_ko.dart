@@ -129,7 +129,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get wizardIntro => '공개 서버를 선택하거나 직접 추가하세요. (나중에 설정에서 변경 가능)';
 
   @override
-  String get startUsingClipious => 'Flickloft 시작하기';
+  String get startUsingFlickloft => 'Flickloft 시작하기';
 
   @override
   String get videoAddedToPlaylist => '동영상을 재생목록에 추가했습니다';

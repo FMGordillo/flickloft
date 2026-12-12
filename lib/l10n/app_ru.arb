@@ -140,8 +140,8 @@
   "@wizardIntro": {
     "description": "Welcome message on frst time use"
   },
-  "startUsingClipious": "Начать использовать Flickloft",
-  "@startUsingClipious": {
+  "startUsingFlickloft": "Начать использовать Flickloft",
+  "@startUsingFlickloft": {
     "description": "button label to start using the app"
   },
   "errorAddingVideoToPlaylist": "Ошибка при добавлении видео в плейлист",

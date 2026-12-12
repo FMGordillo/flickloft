@@ -297,8 +297,8 @@
   "@recommended": {
     "description": "Recommended label"
   },
-  "startUsingClipious": "Începeți să folosești Flickloft",
-  "@startUsingClipious": {
+  "startUsingFlickloft": "Începeți să folosești Flickloft",
+  "@startUsingFlickloft": {
     "description": "button label to start using the app"
   },
   "errorAddingVideoToPlaylist": "Eroare la adăugarea videoclipului la playlist",
