@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flickloft/settings/models/errors/invidious_service_error.dart';
 import 'package:flickloft/utils/models/paginated_list.dart';
 import 'package:flickloft/utils/states/item_list.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 class _FailingList extends PaginatedList<String> {
@@ -26,7 +28,68 @@ class _FailingList extends PaginatedList<String> {
   bool hasRefresh() => true;
 }
 
+Future<ItemListCubit<String>> _mountList(
+  WidgetTester tester,
+  PaginatedList<String> items,
+) async {
+  late ItemListCubit<String> cubit;
+  await tester.pumpWidget(
+    MaterialApp(
+      home: BlocProvider(
+        create: (context) =>
+            cubit = ItemListCubit(ItemListState(itemList: items)),
+        child: BlocBuilder<ItemListCubit<String>, ItemListState<String>>(
+          builder: (context, state) => ListView.builder(
+            controller: cubit.scrollController,
+            itemExtent: 250,
+            itemCount: state.items.length,
+            itemBuilder: (context, index) => Text(state.items[index]),
+          ),
+        ),
+      ),
+    ),
+  );
+  await tester.pumpAndSettle();
+  return cubit;
+}
+
 void main() {
+  testWidgets('fills a tall viewport before waiting for scroll', (
+    tester,
+  ) async {
+    final pages = <int>[];
+    final cubit = await _mountList(
+      tester,
+      PageBasedPaginatedList(
+        maxResults: 1,
+        getItemsFunc: (page, _) async {
+          pages.add(page);
+          return ['$page'];
+        },
+      ),
+    );
+
+    expect(pages, [1, 2, 3]);
+    expect(cubit.scrollController.position.maxScrollExtent, greaterThan(0));
+  });
+
+  testWidgets('stops filling the viewport when the list ends', (tester) async {
+    final pages = <int>[];
+    final cubit = await _mountList(
+      tester,
+      PageBasedPaginatedList(
+        maxResults: 1,
+        getItemsFunc: (page, _) async {
+          pages.add(page);
+          return page == 1 ? ['video'] : [];
+        },
+      ),
+    );
+
+    expect(pages, [1, 2]);
+    expect(cubit.state.items, ['video']);
+  });
+
   test('InvidiousServiceError.toString includes its message', () {
     final err = InvidiousServiceError('Invalid scope');
     expect(err.toString(), 'InvidiousServiceError: Invalid scope');

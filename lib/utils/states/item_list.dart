@@ -64,12 +64,8 @@ class ItemListCubit<T> extends Cubit<ItemListState<T>> {
   }
 
   getMoreItems() async {
-    if (!state.loading && state.itemList.getHasMore()) {
-      loadItems(() async {
-        List<T> items = await state.itemList.getMoreItems();
-        List<T> currentItems = List.from(state.items)..addAll(items);
-        return currentItems;
-      });
+    if (!isClosed && !state.loading && state.itemList.getHasMore()) {
+      loadItems(state.itemList.getMoreItems, append: true);
     }
   }
 
@@ -81,12 +77,35 @@ class ItemListCubit<T> extends Cubit<ItemListState<T>> {
     loadItems(state.itemList.getItems);
   }
 
-  loadItems(Future<List<T>> Function() refreshFunction) async {
+  loadItems(
+    Future<List<T>> Function() refreshFunction, {
+    bool append = false,
+  }) async {
     emit(state.copyWith(error: ItemListErrors.none, loading: true));
     try {
       var items = await refreshFunction();
       if (!isClosed) {
-        emit(state.copyWith(loading: false, items: items));
+        final loaded = state.copyWith(
+          loading: false,
+          items: append ? [...state.items, ...items] : items,
+        );
+        emit(loaded);
+        if (items.isNotEmpty &&
+            state.itemList.getHasMore() &&
+            scrollController.hasClients) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (isClosed ||
+                !identical(state, loaded) ||
+                !scrollController.hasClients) {
+              return;
+            }
+            final position = scrollController.position;
+            if (position.hasContentDimensions &&
+                position.maxScrollExtent <= 0) {
+              getMoreItems();
+            }
+          });
+        }
       }
     } catch (err, stackTrace) {
       log.severe('Could not fetch items', err, stackTrace);
