@@ -39,12 +39,17 @@ Future<ItemListCubit<String>> _mountList(
         create: (context) =>
             cubit = ItemListCubit(ItemListState(itemList: items)),
         child: BlocBuilder<ItemListCubit<String>, ItemListState<String>>(
-          builder: (context, state) => ListView.builder(
-            controller: cubit.scrollController,
-            itemExtent: 250,
-            itemCount: state.items.length,
-            itemBuilder: (context, index) => Text(state.items[index]),
-          ),
+          builder: (context, state) => state.error != ItemListErrors.none
+              ? TextButton(
+                  onPressed: cubit.getItems,
+                  child: const Text('Retry'),
+                )
+              : ListView.builder(
+                  controller: cubit.scrollController,
+                  itemExtent: 250,
+                  itemCount: state.items.length,
+                  itemBuilder: (context, index) => Text(state.items[index]),
+                ),
         ),
       ),
     ),
@@ -54,20 +59,29 @@ Future<ItemListCubit<String>> _mountList(
 }
 
 void main() {
-  testWidgets('fills a tall viewport before waiting for scroll', (
+  testWidgets('fills a tall viewport when retry reattaches the list', (
     tester,
   ) async {
     final pages = <int>[];
+    var failFirstRequest = true;
     final cubit = await _mountList(
       tester,
       PageBasedPaginatedList(
         maxResults: 1,
         getItemsFunc: (page, _) async {
+          if (failFirstRequest) {
+            failFirstRequest = false;
+            throw InvidiousServiceError('Server down');
+          }
           pages.add(page);
           return ['$page'];
         },
       ),
     );
+
+    expect(cubit.scrollController.hasClients, isFalse);
+    await tester.tap(find.text('Retry'));
+    await tester.pumpAndSettle();
 
     expect(pages, [1, 2, 3]);
     expect(cubit.scrollController.position.maxScrollExtent, greaterThan(0));

@@ -90,9 +90,7 @@ class ItemListCubit<T> extends Cubit<ItemListState<T>> {
           items: append ? [...state.items, ...items] : items,
         );
         emit(loaded);
-        if (items.isNotEmpty &&
-            state.itemList.getHasMore() &&
-            scrollController.hasClients) {
+        if (items.isNotEmpty && state.itemList.getHasMore()) {
           WidgetsBinding.instance.addPostFrameCallback((_) {
             if (isClosed ||
                 !identical(state, loaded) ||
