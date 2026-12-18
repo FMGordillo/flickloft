@@ -10,9 +10,33 @@
 struct _MyApplication {
   GtkApplication parent_instance;
   char** dart_entrypoint_arguments;
+  guint close_timeout_id;
 };
 
 G_DEFINE_TYPE(MyApplication, my_application, GTK_TYPE_APPLICATION)
+
+static gboolean close_timeout_cb(gpointer user_data) {
+  MyApplication* self = MY_APPLICATION(user_data);
+  self->close_timeout_id = 0;
+  g_application_quit(G_APPLICATION(self));
+  return G_SOURCE_REMOVE;
+}
+
+static gboolean window_delete_event_cb(MyApplication* self, GdkEvent*, GtkWidget*) {
+  if (self->close_timeout_id != 0) {
+    g_clear_handle_id(&self->close_timeout_id, g_source_remove);
+    g_application_quit(G_APPLICATION(self));
+    return TRUE;
+  }
+
+  // Let Flutter respond first, but don't wait indefinitely for a stalled isolate.
+  self->close_timeout_id = g_timeout_add_seconds(2, close_timeout_cb, self);
+  return FALSE;
+}
+
+static void window_destroy_cb(MyApplication* self, GtkWidget*) {
+  g_clear_handle_id(&self->close_timeout_id, g_source_remove);
+}
 
 // Implements GApplication::activate.
 static void my_application_activate(GApplication* application) {
@@ -40,17 +64,23 @@ static void my_application_activate(GApplication* application) {
   if (use_header_bar) {
     GtkHeaderBar* header_bar = GTK_HEADER_BAR(gtk_header_bar_new());
     gtk_widget_show(GTK_WIDGET(header_bar));
-    gtk_header_bar_set_title(header_bar, "Flickloft");
     gtk_header_bar_set_show_close_button(header_bar, TRUE);
     gtk_window_set_titlebar(window, GTK_WIDGET(header_bar));
-  } else {
-    gtk_window_set_title(window, "Flickloft");
   }
 
+  gtk_window_set_title(window, "Flickloft");
   gtk_window_set_default_size(window, 1280, 720);
+  g_signal_connect_object(window, "delete-event",
+                          G_CALLBACK(window_delete_event_cb), self,
+                          G_CONNECT_SWAPPED);
+  g_signal_connect_object(window, "destroy", G_CALLBACK(window_destroy_cb), self,
+                          G_CONNECT_SWAPPED);
   gtk_widget_show(GTK_WIDGET(window));
 
   g_autoptr(FlDartProject) project = fl_dart_project_new();
+  // Keep GTK close events responsive when Dart stalls.
+  fl_dart_project_set_ui_thread_policy(project,
+                                       FL_UI_THREAD_POLICY_RUN_ON_SEPARATE_THREAD);
   fl_dart_project_set_dart_entrypoint_arguments(project, self->dart_entrypoint_arguments);
 
   FlView* view = fl_view_new(project);
@@ -84,6 +114,7 @@ static gboolean my_application_local_command_line(GApplication* application, gch
 // Implements GObject::dispose.
 static void my_application_dispose(GObject* object) {
   MyApplication* self = MY_APPLICATION(object);
+  g_clear_handle_id(&self->close_timeout_id, g_source_remove);
   g_clear_pointer(&self->dart_entrypoint_arguments, g_strfreev);
   G_OBJECT_CLASS(my_application_parent_class)->dispose(object);
 }
@@ -97,6 +128,8 @@ static void my_application_class_init(MyApplicationClass* klass) {
 static void my_application_init(MyApplication* self) {}
 
 MyApplication* my_application_new() {
+  g_set_prgname(APPLICATION_ID);
+  g_set_application_name("Flickloft");
   return MY_APPLICATION(g_object_new(my_application_get_type(),
                                      "application-id", APPLICATION_ID,
                                      "flags", G_APPLICATION_NON_UNIQUE,

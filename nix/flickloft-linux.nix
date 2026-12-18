@@ -64,9 +64,6 @@
     postInstall = ''
       mkdir -p $out/share/icons/hicolor/256x256/apps
       cp ${../assets/icon-with-background.png} $out/share/icons/hicolor/256x256/apps/flickloft.png
-      if [ -x "$out/bin/invidious" ] && [ ! -e "$out/bin/flickloft" ]; then
-        ln -s invidious "$out/bin/flickloft"
-      fi
       ln -s flickloft "$out/bin/clipious"
     '';
 
