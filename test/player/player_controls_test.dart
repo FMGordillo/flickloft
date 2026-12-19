@@ -10,6 +10,7 @@ import 'package:flickloft/player/states/video_player.dart';
 import 'package:flickloft/player/views/components/player_controls.dart';
 import 'package:flickloft/settings/states/settings.dart';
 import 'package:flickloft/utils/sembast_sqflite_database.dart';
+import 'package:flickloft/videos/models/video.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -47,7 +48,10 @@ void main() {
     final app = TestAppCubit(AppState(0, null, HomeLayout()));
     final settings = TestSettingsCubit(SettingsState.init(), app);
     final player = _Player(
-      PlayerState.init([]).copyWith(isMini: false),
+      PlayerState.init([]).copyWith(
+        isMini: false,
+        currentlyPlaying: const Video(videoId: 'video', title: 'Video title'),
+      ),
       settings,
     );
     final videoPlayer = _VideoPlayer(
@@ -96,6 +100,17 @@ void main() {
     expect(player.state.fullScreenState, FullScreenState.fullScreen);
     expect(player.seeks, 0);
 
+    final menuBounds = tester.getRect(find.byIcon(Icons.more_vert));
+    expect(find.text('Video title'), findsOneWidget);
+    await doubleTap(
+      Offset(bounds.center.dx, menuBounds.center.dy),
+      PointerDeviceKind.mouse,
+    );
+    expect(player.state.fullScreenState, FullScreenState.notFullScreen);
+    expect(player.seeks, 0);
+
+    await doubleTap(left, PointerDeviceKind.mouse);
+    expect(player.state.fullScreenState, FullScreenState.fullScreen);
     await tester.pump(const Duration(seconds: 3));
     expect(find.byIcon(Icons.fullscreen_exit), findsNothing);
     await doubleTap(right, PointerDeviceKind.touch);

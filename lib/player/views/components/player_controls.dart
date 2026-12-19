@@ -583,90 +583,116 @@ class PlayerControls extends StatelessWidget {
                                   ),
                                   child: Column(
                                     children: [
-                                      Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.end,
+                                      Stack(
                                         children: [
-                                          if (playerState.fullScreenState ==
-                                              FullScreenState.fullScreen)
-                                            Expanded(
-                                              child: Padding(
-                                                padding: const EdgeInsets.only(
-                                                  left: 8.0,
-                                                ),
-                                                child: Text(
-                                                  videoTitle,
-                                                  maxLines: 1,
-                                                  overflow:
-                                                      TextOverflow.ellipsis,
-                                                  style: textTheme.bodyMedium
-                                                      ?.copyWith(
-                                                        color: Colors.white
-                                                            .withValues(
-                                                              alpha: 0.8,
+                                          Positioned.fill(
+                                            child: doubleTapSurface(
+                                              const SizedBox.expand(),
+                                            ),
+                                          ),
+                                          Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.end,
+                                            children: [
+                                              if (playerState.fullScreenState ==
+                                                  FullScreenState.fullScreen)
+                                                Expanded(
+                                                  child: IgnorePointer(
+                                                    child: Padding(
+                                                      padding:
+                                                          const EdgeInsets.only(
+                                                            left: 8.0,
+                                                          ),
+                                                      child: Text(
+                                                        videoTitle,
+                                                        maxLines: 1,
+                                                        overflow: TextOverflow
+                                                            .ellipsis,
+                                                        style: textTheme
+                                                            .bodyMedium
+                                                            ?.copyWith(
+                                                              color: Colors
+                                                                  .white
+                                                                  .withValues(
+                                                                    alpha: 0.8,
+                                                                  ),
                                                             ),
                                                       ),
+                                                    ),
+                                                  ),
+                                                ),
+                                              if (mediaPlayerCubit
+                                                  is VideoPlayerCubit)
+                                                FutureBuilder<bool>(
+                                                  future: player.isPipAvailable,
+                                                  builder:
+                                                      (
+                                                        context,
+                                                        snapshot,
+                                                      ) => snapshot.data == true
+                                                      ? IconButton(
+                                                          onPressed:
+                                                              player.enterPip,
+                                                          icon: const Icon(
+                                                            Icons
+                                                                .picture_in_picture,
+                                                          ),
+                                                        )
+                                                      : const SizedBox.shrink(),
+                                                ),
+                                              if (mediaPlayerCubit
+                                                  case final pc?)
+                                                BlocSelector<
+                                                  PlayerCubit,
+                                                  PlayerState,
+                                                  (bool, bool)
+                                                >(
+                                                  selector: (_) => (
+                                                    pc.subtitleOffIndex >= 0,
+                                                    pc.subtitlesEnabled,
+                                                  ),
+                                                  builder:
+                                                      (
+                                                        context,
+                                                        subtitles,
+                                                      ) => !subtitles.$1
+                                                      ? const SizedBox.shrink()
+                                                      : IconButton(
+                                                          tooltip:
+                                                              locals.subtitles,
+                                                          isSelected:
+                                                              subtitles.$2,
+                                                          icon: const Icon(
+                                                            Icons
+                                                                .closed_caption_outlined,
+                                                          ),
+                                                          selectedIcon: const Icon(
+                                                            Icons
+                                                                .closed_caption,
+                                                          ),
+                                                          onPressed: pc
+                                                              .toggleSubtitles,
+                                                        ),
+                                                ),
+                                              if (supportsLanCast &&
+                                                  !isTv &&
+                                                  currentlyPlaying != null)
+                                                IconButton(
+                                                  tooltip: locals.castToTv,
+                                                  icon: const Icon(Icons.cast),
+                                                  onPressed: () =>
+                                                      castToTv(context, player),
+                                                ),
+                                              IconButton(
+                                                onPressed: () => showOptionMenu(
+                                                  context,
+                                                  playerState,
+                                                ),
+                                                icon: const Icon(
+                                                  Icons.more_vert,
                                                 ),
                                               ),
-                                            ),
-                                          if (mediaPlayerCubit
-                                              is VideoPlayerCubit)
-                                            FutureBuilder<bool>(
-                                              future: player.isPipAvailable,
-                                              builder: (context, snapshot) =>
-                                                  snapshot.data == true
-                                                  ? IconButton(
-                                                      onPressed:
-                                                          player.enterPip,
-                                                      icon: const Icon(
-                                                        Icons
-                                                            .picture_in_picture,
-                                                      ),
-                                                    )
-                                                  : const SizedBox.shrink(),
-                                            ),
-                                          if (mediaPlayerCubit case final pc?)
-                                            BlocSelector<
-                                              PlayerCubit,
-                                              PlayerState,
-                                              (bool, bool)
-                                            >(
-                                              selector: (_) => (
-                                                pc.subtitleOffIndex >= 0,
-                                                pc.subtitlesEnabled,
-                                              ),
-                                              builder: (context, subtitles) =>
-                                                  !subtitles.$1
-                                                  ? const SizedBox.shrink()
-                                                  : IconButton(
-                                                      tooltip: locals.subtitles,
-                                                      isSelected: subtitles.$2,
-                                                      icon: const Icon(
-                                                        Icons
-                                                            .closed_caption_outlined,
-                                                      ),
-                                                      selectedIcon: const Icon(
-                                                        Icons.closed_caption,
-                                                      ),
-                                                      onPressed:
-                                                          pc.toggleSubtitles,
-                                                    ),
-                                            ),
-                                          if (supportsLanCast &&
-                                              !isTv &&
-                                              currentlyPlaying != null)
-                                            IconButton(
-                                              tooltip: locals.castToTv,
-                                              icon: const Icon(Icons.cast),
-                                              onPressed: () =>
-                                                  castToTv(context, player),
-                                            ),
-                                          IconButton(
-                                            onPressed: () => showOptionMenu(
-                                              context,
-                                              playerState,
-                                            ),
-                                            icon: const Icon(Icons.more_vert),
+                                            ],
                                           ),
                                         ],
                                       ),
