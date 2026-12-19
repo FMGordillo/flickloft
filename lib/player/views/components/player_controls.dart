@@ -10,6 +10,7 @@ import 'package:flickloft/player/views/components/sleep_timer.dart';
 import 'package:flickloft/player/views/components/system_setting_slider.dart';
 import 'package:flickloft/settings/states/settings.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -347,6 +348,42 @@ class PlayerControls extends StatelessWidget {
 
             var cubit = context.read<PlayerControlsCubit>();
 
+            final canToggleFullScreen =
+                mediaPlayerCubit is MediaPlayerCubit<VideoPlayerState>;
+            void toggleFullScreen() => player.setFullScreen(
+              player.state.fullScreenState == FullScreenState.fullScreen
+                  ? FullScreenState.notFullScreen
+                  : FullScreenState.fullScreen,
+            );
+
+            Widget doubleTapSurface(Widget child, {VoidCallback? seek}) {
+              if (!canToggleFullScreen && seek == null) return child;
+
+              return RawGestureDetector(
+                behavior: HitTestBehavior.opaque,
+                gestures: {
+                  DoubleTapGestureRecognizer:
+                      GestureRecognizerFactoryWithHandlers<
+                        DoubleTapGestureRecognizer
+                      >(
+                        DoubleTapGestureRecognizer.new,
+                        (recognizer) => recognizer
+                          ..supportedDevices = seek == null
+                              ? const {PointerDeviceKind.mouse}
+                              : null
+                          ..onDoubleTapDown = (details) {
+                            recognizer.onDoubleTap =
+                                details.kind == PointerDeviceKind.mouse &&
+                                    canToggleFullScreen
+                                ? toggleFullScreen
+                                : seek;
+                          },
+                      ),
+                },
+                child: child,
+              );
+            }
+
             // to allow or not dragging to adjust brightness and volume
             var canDragToAdjustDeviceSettings =
                 !kIsWeb &&
@@ -467,15 +504,17 @@ class PlayerControls extends StatelessWidget {
                                       : playerState.displayControls
                                       ? cubit.hideControls
                                       : cubit.showControls,
-                                  onDoubleTap: playerState.justDoubleTappedSkip
-                                      ? null
-                                      : cubit.doubleTapRewind,
-                                  child: DoubleTapButton(
-                                    stepText:
-                                        '-$totalRewind ${locals.secondsShortForm}',
-                                    opacity:
-                                        playerState.doubleTapRewindedOpacity,
-                                    icon: Icons.fast_rewind,
+                                  child: doubleTapSurface(
+                                    DoubleTapButton(
+                                      stepText:
+                                          '-$totalRewind ${locals.secondsShortForm}',
+                                      opacity:
+                                          playerState.doubleTapRewindedOpacity,
+                                      icon: Icons.fast_rewind,
+                                    ),
+                                    seek: playerState.justDoubleTappedSkip
+                                        ? null
+                                        : cubit.doubleTapRewind,
                                   ),
                                 ),
                               ),
@@ -505,15 +544,17 @@ class PlayerControls extends StatelessWidget {
                                       ? cubit.hideControls
                                       : cubit.showControls,
                                   behavior: HitTestBehavior.translucent,
-                                  onDoubleTap: playerState.justDoubleTappedSkip
-                                      ? null
-                                      : cubit.doubleTapFastForward,
-                                  child: DoubleTapButton(
-                                    stepText:
-                                        '+$totalFastForward ${locals.secondsShortForm}',
-                                    opacity: playerState
-                                        .doubleTapFastForwardedOpacity,
-                                    icon: Icons.fast_forward,
+                                  child: doubleTapSurface(
+                                    DoubleTapButton(
+                                      stepText:
+                                          '+$totalFastForward ${locals.secondsShortForm}',
+                                      opacity: playerState
+                                          .doubleTapFastForwardedOpacity,
+                                      icon: Icons.fast_forward,
+                                    ),
+                                    seek: playerState.justDoubleTappedSkip
+                                        ? null
+                                        : cubit.doubleTapFastForward,
                                   ),
                                 ),
                               ),
@@ -629,7 +670,11 @@ class PlayerControls extends StatelessWidget {
                                           ),
                                         ],
                                       ),
-                                      Expanded(child: Container()),
+                                      Expanded(
+                                        child: doubleTapSurface(
+                                          const SizedBox.expand(),
+                                        ),
+                                      ),
                                       Row(
                                         mainAxisAlignment:
                                             MainAxisAlignment.end,
@@ -658,22 +703,14 @@ class PlayerControls extends StatelessWidget {
                                           switch (playerState.fullScreenState) {
                                             FullScreenState.fullScreen =>
                                               IconButton(
-                                                onPressed: () =>
-                                                    player.setFullScreen(
-                                                      FullScreenState
-                                                          .notFullScreen,
-                                                    ),
+                                                onPressed: toggleFullScreen,
                                                 icon: const Icon(
                                                   Icons.fullscreen_exit,
                                                 ),
                                               ),
                                             FullScreenState.notFullScreen =>
                                               IconButton(
-                                                onPressed: () =>
-                                                    player.setFullScreen(
-                                                      FullScreenState
-                                                          .fullScreen,
-                                                    ),
+                                                onPressed: toggleFullScreen,
                                                 icon: const Icon(
                                                   Icons.fullscreen,
                                                 ),
