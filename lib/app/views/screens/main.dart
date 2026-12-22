@@ -22,6 +22,9 @@ class MainScreen extends StatelessWidget {
         final orientation = context.select(
           (PlayerCubit value) => value.state.orientation,
         );
+        final hasVideo = context.select(
+          (PlayerCubit value) => value.state.hasVideo,
+        );
 
         final bool globalLoading = context.select(
           (AppCubit value) => value.state.globalLoading,
@@ -49,7 +52,11 @@ class MainScreen extends StatelessWidget {
                 right: playerHorizontalPosition.width,
                 child: SafeArea(child: const PlayerPlaceHolder()),
               ),
-              PlayerKeyboardShortcuts(child: Player(constraints.maxHeight)),
+              PlayerKeyboardShortcuts(
+                child: hasVideo
+                    ? Player(constraints.maxHeight)
+                    : const SizedBox.shrink(),
+              ),
               if (globalLoading)
                 Positioned(
                   child: Container(
