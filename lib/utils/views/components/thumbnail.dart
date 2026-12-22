@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flickloft/globals.dart';
 import 'package:flickloft/settings/models/db/server.dart';
@@ -69,7 +71,14 @@ class Thumbnail extends StatelessWidget {
                         httpHeaders: kIsWeb
                             ? instance.headersForUrl(url)
                             : instance.customHeaders,
-                        errorListener: (value) => cubit.onThumbnailFailed(),
+                        errorListener: (_) {
+                          unawaited(
+                            CachedNetworkImage.evictFromCache(
+                              url,
+                            ).catchError((Object _) => false),
+                          );
+                          cubit.onThumbnailFailed();
+                        },
                         imageBuilder: (context, imageProvider) =>
                             AnimatedContainer(
                               height: height,
