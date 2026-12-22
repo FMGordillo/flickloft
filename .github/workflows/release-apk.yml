@@ -2,7 +2,7 @@ name: Android release APKs
 
 on:
   push:
-    branches: [master]
+    branches: [main]
     tags: ['v*']
 
 permissions:
@@ -76,7 +76,7 @@ jobs:
               --title "Flickloft $version (${GITHUB_SHA::7})" "${apks[@]}"
           fi
       - name: Keep the latest five CI prereleases
-        if: github.ref == 'refs/heads/master'
+        if: github.ref == 'refs/heads/main'
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
