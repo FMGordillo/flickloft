@@ -20,7 +20,7 @@
       <path fill="#10353B" stroke="#10353B" stroke-width="8" stroke-linejoin="round" d="M244 145 Q256 138 268 145 L376 207 Q386 213 386 225 V333 Q386 355 364 355 H148 Q126 355 126 333 V225 Q126 213 136 207Z"/>
     <path fill="url(#film)" fill-rule="evenodd" d="M244 145 Q256 138 268 145 L376 207 Q386 213 386 225 V333 Q386 355 364 355 H148 Q126 355 126 333 V225 Q126 213 136 207Z M154 245h24v20h-24z M154 277h24v20h-24z M154 309h24v20h-24z M334 245h24v20h-24z M334 277h24v20h-24z M334 309h24v20h-24z M214 238h84a17 17 0 0 1 17 17v64a17 17 0 0 1-17 17h-84a17 17 0 0 1-17-17v-64a17 17 0 0 1 17-17Z"/>
     <path d="M188 217 L250 180 Q256 176 262 180 L324 217" fill="none" stroke="#2D796F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-    <path fill="#A3F6E3" d="M238 261 Q232 257 232 265 V309 Q232 317 238 313 L274 291 Q280 287 274 283Z"/>
+    <path fill="#A3F6E3" d="M245 261 Q239 257 239 265 V309 Q239 317 245 313 L281 291 Q287 287 281 283Z"/>
     </g>
   </g>
   <g aria-label="Flickloft" fill="#E0FFF2" transform="translate(532 375.0) scale(0.04736328125 -0.04736328125)">
