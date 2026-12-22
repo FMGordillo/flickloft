@@ -29,16 +29,34 @@ class TvSearchCubit extends Cubit<TvSearchState> {
     return KeyEventResult.ignored;
   }
 
-  setHasVideo(bool hasVideos) {
-    emit(state.copyWith(hasVideos: hasVideos));
+  void resetResults() {
+    if (!isClosed) {
+      emit(
+        state.copyWith(
+          hasVideos: false,
+          hasChannels: false,
+          hasPlaylists: false,
+        ),
+      );
+    }
   }
 
-  setHasChannels(bool hasChannels) {
-    emit(state.copyWith(hasChannels: hasChannels));
+  void setHasVideo(bool hasVideos) {
+    if (!isClosed && state.hasVideos != hasVideos) {
+      emit(state.copyWith(hasVideos: hasVideos));
+    }
   }
 
-  setHasPlaylists(bool hasPlaylists) {
-    emit(state.copyWith(hasPlaylists: hasPlaylists));
+  void setHasChannels(bool hasChannels) {
+    if (!isClosed && state.hasChannels != hasChannels) {
+      emit(state.copyWith(hasChannels: hasChannels));
+    }
+  }
+
+  void setHasPlaylists(bool hasPlaylists) {
+    if (!isClosed && state.hasPlaylists != hasPlaylists) {
+      emit(state.copyWith(hasPlaylists: hasPlaylists));
+    }
   }
 }
 

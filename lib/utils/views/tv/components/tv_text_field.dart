@@ -38,6 +38,13 @@ class TvTextField extends StatelessWidget {
   });
 
   openTextField(BuildContext context) {
+    final text = controller.text;
+    // Keep selection valid before opening the IME so EditableText does not
+    // send a post-connect selection fix that clears Gboard's composing span.
+    controller.value = TextEditingValue(
+      text: text,
+      selection: TextSelection.collapsed(offset: text.length),
+    );
     AutoRouter.of(context).push(
       TvTextFieldRoute(
         controller: controller,
@@ -68,8 +75,6 @@ class TvTextField extends StatelessWidget {
         builder: (ctx) {
           bool hasFocus = Focus.of(ctx).hasFocus;
 
-          bool showLabel = controller.text.isEmpty && decoration?.label != null;
-
           return Padding(
             padding: const EdgeInsets.all(8.0),
             child: AnimatedContainer(
@@ -95,14 +100,22 @@ class TvTextField extends StatelessWidget {
                         ),
                         child: Padding(
                           padding: const EdgeInsets.all(8.0),
-                          child: showLabel
-                              ? decoration!.label!
-                              : Text(
-                                  (obscureText ?? false)
-                                      ? "************"
-                                      : controller.text,
-                                  style: textTheme.bodyLarge,
-                                ),
+                          child: ValueListenableBuilder<TextEditingValue>(
+                            valueListenable: controller,
+                            builder: (context, value, _) {
+                              final showLabel =
+                                  value.text.isEmpty &&
+                                  decoration?.label != null;
+                              return showLabel
+                                  ? decoration!.label!
+                                  : Text(
+                                      (obscureText ?? false)
+                                          ? "************"
+                                          : value.text,
+                                      style: textTheme.bodyLarge,
+                                    );
+                            },
+                          ),
                         ),
                       ),
                     ),
@@ -163,10 +176,8 @@ class TvTextFieldScreen extends StatelessWidget {
                     controller: controller,
                     keyboardType: keyboardType,
                     onSubmitted: (value) {
-                      if (onSubmitted != null) {
-                        onSubmitted!(value);
-                      }
                       Navigator.of(context).pop();
+                      onSubmitted?.call(value);
                     },
                     textInputAction: textInputAction,
                     autofillHints: autofillHints,

@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$SearchState {
 
- TextEditingController get queryController; bool get searchNow; List<String> get suggestions; SearchSortBy get sortBy; bool get showResults; int get videoPage; int get channelPage; int get playlistPage; List<String> get searchHistory; SearchFiltersState get filters;
+ TextEditingController get queryController; bool get searchNow; List<String> get suggestions; SearchSortBy get sortBy; bool get showResults; String get submittedQuery; int get searchRevision; int get videoPage; int get channelPage; int get playlistPage; List<String> get searchHistory; SearchFiltersState get filters;
 /// Create a copy of SearchState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -26,16 +26,16 @@ $SearchStateCopyWith<SearchState> get copyWith => _$SearchStateCopyWithImpl<Sear
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SearchState&&(identical(other.queryController, queryController) || other.queryController == queryController)&&(identical(other.searchNow, searchNow) || other.searchNow == searchNow)&&const DeepCollectionEquality().equals(other.suggestions, suggestions)&&(identical(other.sortBy, sortBy) || other.sortBy == sortBy)&&(identical(other.showResults, showResults) || other.showResults == showResults)&&(identical(other.videoPage, videoPage) || other.videoPage == videoPage)&&(identical(other.channelPage, channelPage) || other.channelPage == channelPage)&&(identical(other.playlistPage, playlistPage) || other.playlistPage == playlistPage)&&const DeepCollectionEquality().equals(other.searchHistory, searchHistory)&&(identical(other.filters, filters) || other.filters == filters));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SearchState&&(identical(other.queryController, queryController) || other.queryController == queryController)&&(identical(other.searchNow, searchNow) || other.searchNow == searchNow)&&const DeepCollectionEquality().equals(other.suggestions, suggestions)&&(identical(other.sortBy, sortBy) || other.sortBy == sortBy)&&(identical(other.showResults, showResults) || other.showResults == showResults)&&(identical(other.submittedQuery, submittedQuery) || other.submittedQuery == submittedQuery)&&(identical(other.searchRevision, searchRevision) || other.searchRevision == searchRevision)&&(identical(other.videoPage, videoPage) || other.videoPage == videoPage)&&(identical(other.channelPage, channelPage) || other.channelPage == channelPage)&&(identical(other.playlistPage, playlistPage) || other.playlistPage == playlistPage)&&const DeepCollectionEquality().equals(other.searchHistory, searchHistory)&&(identical(other.filters, filters) || other.filters == filters));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,queryController,searchNow,const DeepCollectionEquality().hash(suggestions),sortBy,showResults,videoPage,channelPage,playlistPage,const DeepCollectionEquality().hash(searchHistory),filters);
+int get hashCode => Object.hash(runtimeType,queryController,searchNow,const DeepCollectionEquality().hash(suggestions),sortBy,showResults,submittedQuery,searchRevision,videoPage,channelPage,playlistPage,const DeepCollectionEquality().hash(searchHistory),filters);
 
 @override
 String toString() {
-  return 'SearchState(queryController: $queryController, searchNow: $searchNow, suggestions: $suggestions, sortBy: $sortBy, showResults: $showResults, videoPage: $videoPage, channelPage: $channelPage, playlistPage: $playlistPage, searchHistory: $searchHistory, filters: $filters)';
+  return 'SearchState(queryController: $queryController, searchNow: $searchNow, suggestions: $suggestions, sortBy: $sortBy, showResults: $showResults, submittedQuery: $submittedQuery, searchRevision: $searchRevision, videoPage: $videoPage, channelPage: $channelPage, playlistPage: $playlistPage, searchHistory: $searchHistory, filters: $filters)';
 }
 
 
@@ -46,7 +46,7 @@ abstract mixin class $SearchStateCopyWith<$Res>  {
   factory $SearchStateCopyWith(SearchState value, $Res Function(SearchState) _then) = _$SearchStateCopyWithImpl;
 @useResult
 $Res call({
- TextEditingController queryController, bool searchNow, List<String> suggestions, SearchSortBy sortBy, bool showResults, int videoPage, int channelPage, int playlistPage, List<String> searchHistory, SearchFiltersState filters
+ TextEditingController queryController, bool searchNow, List<String> suggestions, SearchSortBy sortBy, bool showResults, String submittedQuery, int searchRevision, int videoPage, int channelPage, int playlistPage, List<String> searchHistory, SearchFiltersState filters
 });
 
 
@@ -63,14 +63,16 @@ class _$SearchStateCopyWithImpl<$Res>
 
 /// Create a copy of SearchState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? queryController = null,Object? searchNow = null,Object? suggestions = null,Object? sortBy = null,Object? showResults = null,Object? videoPage = null,Object? channelPage = null,Object? playlistPage = null,Object? searchHistory = null,Object? filters = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? queryController = null,Object? searchNow = null,Object? suggestions = null,Object? sortBy = null,Object? showResults = null,Object? submittedQuery = null,Object? searchRevision = null,Object? videoPage = null,Object? channelPage = null,Object? playlistPage = null,Object? searchHistory = null,Object? filters = null,}) {
   return _then(SearchState(
 queryController: null == queryController ? _self.queryController : queryController // ignore: cast_nullable_to_non_nullable
 as TextEditingController,searchNow: null == searchNow ? _self.searchNow : searchNow // ignore: cast_nullable_to_non_nullable
 as bool,suggestions: null == suggestions ? _self.suggestions : suggestions // ignore: cast_nullable_to_non_nullable
 as List<String>,sortBy: null == sortBy ? _self.sortBy : sortBy // ignore: cast_nullable_to_non_nullable
 as SearchSortBy,showResults: null == showResults ? _self.showResults : showResults // ignore: cast_nullable_to_non_nullable
-as bool,videoPage: null == videoPage ? _self.videoPage : videoPage // ignore: cast_nullable_to_non_nullable
+as bool,submittedQuery: null == submittedQuery ? _self.submittedQuery : submittedQuery // ignore: cast_nullable_to_non_nullable
+as String,searchRevision: null == searchRevision ? _self.searchRevision : searchRevision // ignore: cast_nullable_to_non_nullable
+as int,videoPage: null == videoPage ? _self.videoPage : videoPage // ignore: cast_nullable_to_non_nullable
 as int,channelPage: null == channelPage ? _self.channelPage : channelPage // ignore: cast_nullable_to_non_nullable
 as int,playlistPage: null == playlistPage ? _self.playlistPage : playlistPage // ignore: cast_nullable_to_non_nullable
 as int,searchHistory: null == searchHistory ? _self.searchHistory : searchHistory // ignore: cast_nullable_to_non_nullable
@@ -166,10 +168,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( TextEditingController queryController,  bool searchNow,  List<String> suggestions,  SearchSortBy sortBy,  bool showResults,  int videoPage,  int channelPage,  int playlistPage,  List<String> searchHistory,  SearchFiltersState filters)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( TextEditingController queryController,  bool searchNow,  List<String> suggestions,  SearchSortBy sortBy,  bool showResults,  String submittedQuery,  int searchRevision,  int videoPage,  int channelPage,  int playlistPage,  List<String> searchHistory,  SearchFiltersState filters)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _SearchState() when $default != null:
-return $default(_that.queryController,_that.searchNow,_that.suggestions,_that.sortBy,_that.showResults,_that.videoPage,_that.channelPage,_that.playlistPage,_that.searchHistory,_that.filters);case _:
+return $default(_that.queryController,_that.searchNow,_that.suggestions,_that.sortBy,_that.showResults,_that.submittedQuery,_that.searchRevision,_that.videoPage,_that.channelPage,_that.playlistPage,_that.searchHistory,_that.filters);case _:
   return orElse();
 
 }
@@ -187,10 +189,10 @@ return $default(_that.queryController,_that.searchNow,_that.suggestions,_that.so
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( TextEditingController queryController,  bool searchNow,  List<String> suggestions,  SearchSortBy sortBy,  bool showResults,  int videoPage,  int channelPage,  int playlistPage,  List<String> searchHistory,  SearchFiltersState filters)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( TextEditingController queryController,  bool searchNow,  List<String> suggestions,  SearchSortBy sortBy,  bool showResults,  String submittedQuery,  int searchRevision,  int videoPage,  int channelPage,  int playlistPage,  List<String> searchHistory,  SearchFiltersState filters)  $default,) {final _that = this;
 switch (_that) {
 case _SearchState():
-return $default(_that.queryController,_that.searchNow,_that.suggestions,_that.sortBy,_that.showResults,_that.videoPage,_that.channelPage,_that.playlistPage,_that.searchHistory,_that.filters);}
+return $default(_that.queryController,_that.searchNow,_that.suggestions,_that.sortBy,_that.showResults,_that.submittedQuery,_that.searchRevision,_that.videoPage,_that.channelPage,_that.playlistPage,_that.searchHistory,_that.filters);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -204,10 +206,10 @@ return $default(_that.queryController,_that.searchNow,_that.suggestions,_that.so
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( TextEditingController queryController,  bool searchNow,  List<String> suggestions,  SearchSortBy sortBy,  bool showResults,  int videoPage,  int channelPage,  int playlistPage,  List<String> searchHistory,  SearchFiltersState filters)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( TextEditingController queryController,  bool searchNow,  List<String> suggestions,  SearchSortBy sortBy,  bool showResults,  String submittedQuery,  int searchRevision,  int videoPage,  int channelPage,  int playlistPage,  List<String> searchHistory,  SearchFiltersState filters)?  $default,) {final _that = this;
 switch (_that) {
 case _SearchState() when $default != null:
-return $default(_that.queryController,_that.searchNow,_that.suggestions,_that.sortBy,_that.showResults,_that.videoPage,_that.channelPage,_that.playlistPage,_that.searchHistory,_that.filters);case _:
+return $default(_that.queryController,_that.searchNow,_that.suggestions,_that.sortBy,_that.showResults,_that.submittedQuery,_that.searchRevision,_that.videoPage,_that.channelPage,_that.playlistPage,_that.searchHistory,_that.filters);case _:
   return null;
 
 }
@@ -219,7 +221,7 @@ return $default(_that.queryController,_that.searchNow,_that.suggestions,_that.so
 
 
 class _SearchState implements SearchState {
-  const _SearchState({required this.queryController, this.searchNow = false,  List<String> suggestions = const [], this.sortBy = SearchSortBy.relevance, this.showResults = false, this.videoPage = 1, this.channelPage = 1, this.playlistPage = 1,  List<String> searchHistory = const [], this.filters = const SearchFiltersState()}): _suggestions = suggestions,_searchHistory = searchHistory;
+  const _SearchState({required this.queryController, this.searchNow = false,  List<String> suggestions = const [], this.sortBy = SearchSortBy.relevance, this.showResults = false, this.submittedQuery = '', this.searchRevision = 0, this.videoPage = 1, this.channelPage = 1, this.playlistPage = 1,  List<String> searchHistory = const [], this.filters = const SearchFiltersState()}): _suggestions = suggestions,_searchHistory = searchHistory;
   
 
 @override final  TextEditingController queryController;
@@ -233,6 +235,8 @@ class _SearchState implements SearchState {
 
 @override@JsonKey() final  SearchSortBy sortBy;
 @override@JsonKey() final  bool showResults;
+@override@JsonKey() final  String submittedQuery;
+@override@JsonKey() final  int searchRevision;
 @override@JsonKey() final  int videoPage;
 @override@JsonKey() final  int channelPage;
 @override@JsonKey() final  int playlistPage;
@@ -255,16 +259,16 @@ _$SearchStateCopyWith<_SearchState> get copyWith => __$SearchStateCopyWithImpl<_
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SearchState&&(identical(other.queryController, queryController) || other.queryController == queryController)&&(identical(other.searchNow, searchNow) || other.searchNow == searchNow)&&const DeepCollectionEquality().equals(other._suggestions, _suggestions)&&(identical(other.sortBy, sortBy) || other.sortBy == sortBy)&&(identical(other.showResults, showResults) || other.showResults == showResults)&&(identical(other.videoPage, videoPage) || other.videoPage == videoPage)&&(identical(other.channelPage, channelPage) || other.channelPage == channelPage)&&(identical(other.playlistPage, playlistPage) || other.playlistPage == playlistPage)&&const DeepCollectionEquality().equals(other._searchHistory, _searchHistory)&&(identical(other.filters, filters) || other.filters == filters));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SearchState&&(identical(other.queryController, queryController) || other.queryController == queryController)&&(identical(other.searchNow, searchNow) || other.searchNow == searchNow)&&const DeepCollectionEquality().equals(other._suggestions, _suggestions)&&(identical(other.sortBy, sortBy) || other.sortBy == sortBy)&&(identical(other.showResults, showResults) || other.showResults == showResults)&&(identical(other.submittedQuery, submittedQuery) || other.submittedQuery == submittedQuery)&&(identical(other.searchRevision, searchRevision) || other.searchRevision == searchRevision)&&(identical(other.videoPage, videoPage) || other.videoPage == videoPage)&&(identical(other.channelPage, channelPage) || other.channelPage == channelPage)&&(identical(other.playlistPage, playlistPage) || other.playlistPage == playlistPage)&&const DeepCollectionEquality().equals(other._searchHistory, _searchHistory)&&(identical(other.filters, filters) || other.filters == filters));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,queryController,searchNow,const DeepCollectionEquality().hash(_suggestions),sortBy,showResults,videoPage,channelPage,playlistPage,const DeepCollectionEquality().hash(_searchHistory),filters);
+int get hashCode => Object.hash(runtimeType,queryController,searchNow,const DeepCollectionEquality().hash(_suggestions),sortBy,showResults,submittedQuery,searchRevision,videoPage,channelPage,playlistPage,const DeepCollectionEquality().hash(_searchHistory),filters);
 
 @override
 String toString() {
-  return 'SearchState(queryController: $queryController, searchNow: $searchNow, suggestions: $suggestions, sortBy: $sortBy, showResults: $showResults, videoPage: $videoPage, channelPage: $channelPage, playlistPage: $playlistPage, searchHistory: $searchHistory, filters: $filters)';
+  return 'SearchState(queryController: $queryController, searchNow: $searchNow, suggestions: $suggestions, sortBy: $sortBy, showResults: $showResults, submittedQuery: $submittedQuery, searchRevision: $searchRevision, videoPage: $videoPage, channelPage: $channelPage, playlistPage: $playlistPage, searchHistory: $searchHistory, filters: $filters)';
 }
 
 
@@ -275,7 +279,7 @@ abstract mixin class _$SearchStateCopyWith<$Res> implements $SearchStateCopyWith
   factory _$SearchStateCopyWith(_SearchState value, $Res Function(_SearchState) _then) = __$SearchStateCopyWithImpl;
 @override @useResult
 $Res call({
- TextEditingController queryController, bool searchNow, List<String> suggestions, SearchSortBy sortBy, bool showResults, int videoPage, int channelPage, int playlistPage, List<String> searchHistory, SearchFiltersState filters
+ TextEditingController queryController, bool searchNow, List<String> suggestions, SearchSortBy sortBy, bool showResults, String submittedQuery, int searchRevision, int videoPage, int channelPage, int playlistPage, List<String> searchHistory, SearchFiltersState filters
 });
 
 
@@ -292,14 +296,16 @@ class __$SearchStateCopyWithImpl<$Res>
 
 /// Create a copy of SearchState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? queryController = null,Object? searchNow = null,Object? suggestions = null,Object? sortBy = null,Object? showResults = null,Object? videoPage = null,Object? channelPage = null,Object? playlistPage = null,Object? searchHistory = null,Object? filters = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? queryController = null,Object? searchNow = null,Object? suggestions = null,Object? sortBy = null,Object? showResults = null,Object? submittedQuery = null,Object? searchRevision = null,Object? videoPage = null,Object? channelPage = null,Object? playlistPage = null,Object? searchHistory = null,Object? filters = null,}) {
   return _then(_SearchState(
 queryController: null == queryController ? _self.queryController : queryController // ignore: cast_nullable_to_non_nullable
 as TextEditingController,searchNow: null == searchNow ? _self.searchNow : searchNow // ignore: cast_nullable_to_non_nullable
 as bool,suggestions: null == suggestions ? _self._suggestions : suggestions // ignore: cast_nullable_to_non_nullable
 as List<String>,sortBy: null == sortBy ? _self.sortBy : sortBy // ignore: cast_nullable_to_non_nullable
 as SearchSortBy,showResults: null == showResults ? _self.showResults : showResults // ignore: cast_nullable_to_non_nullable
-as bool,videoPage: null == videoPage ? _self.videoPage : videoPage // ignore: cast_nullable_to_non_nullable
+as bool,submittedQuery: null == submittedQuery ? _self.submittedQuery : submittedQuery // ignore: cast_nullable_to_non_nullable
+as String,searchRevision: null == searchRevision ? _self.searchRevision : searchRevision // ignore: cast_nullable_to_non_nullable
+as int,videoPage: null == videoPage ? _self.videoPage : videoPage // ignore: cast_nullable_to_non_nullable
 as int,channelPage: null == channelPage ? _self.channelPage : channelPage // ignore: cast_nullable_to_non_nullable
 as int,playlistPage: null == playlistPage ? _self.playlistPage : playlistPage // ignore: cast_nullable_to_non_nullable
 as int,searchHistory: null == searchHistory ? _self._searchHistory : searchHistory // ignore: cast_nullable_to_non_nullable
