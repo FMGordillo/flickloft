@@ -20,6 +20,7 @@ var log = Logger('ItemListCubit');
 class ItemListCubit<T> extends Cubit<ItemListState<T>> {
   ScrollController scrollController = ScrollController();
   StreamSubscription<String>? _watchedSub;
+  late final String _debounceTag = 'loading-more-videos-$hashCode';
 
   ItemListCubit(super.initialState) {
     onReady();
@@ -27,9 +28,10 @@ class ItemListCubit<T> extends Cubit<ItemListState<T>> {
 
   @override
   close() async {
+    EasyDebounce.cancel(_debounceTag);
     await _watchedSub?.cancel();
     scrollController.dispose();
-    super.close();
+    return super.close();
   }
 
   onReady() {
@@ -55,7 +57,7 @@ class ItemListCubit<T> extends Cubit<ItemListState<T>> {
       if (scrollController.position.maxScrollExtent * 0.9 <
           scrollController.offset) {
         EasyDebounce.debounce(
-          'loading-more-videos',
+          _debounceTag,
           const Duration(milliseconds: 500),
           getMoreItems,
         );

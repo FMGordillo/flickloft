@@ -7,6 +7,7 @@ import 'package:flickloft/globals.dart';
 import 'package:flickloft/search/models/db/search_history_item.dart';
 import 'package:flickloft/search/models/search_sort_by.dart';
 import 'package:flickloft/search/states/search_filter.dart';
+import 'package:logging/logging.dart';
 
 import '../../channels/models/channel.dart';
 import '../../playlists/models/playlist.dart';
@@ -14,19 +15,29 @@ import '../../settings/states/settings.dart';
 
 part 'search.freezed.dart';
 
+final _log = Logger('SearchCubit');
+
 class SearchCubit<T extends SearchState> extends Cubit<SearchState> {
   final SettingsCubit settings;
+  final bool listenToQueryChanges;
   late String _observedQuery;
   String? _submittedQuery;
   int _suggestionRequest = 0;
+  late final String _suggestionsDebounceTag = 'search-suggestions-$hashCode';
 
-  SearchCubit(super.initialState, this.settings) {
+  SearchCubit(
+    super.initialState,
+    this.settings, {
+    this.listenToQueryChanges = true,
+  }) {
     onInit();
   }
 
   void onInit() {
     _observedQuery = state.queryController.text;
-    state.queryController.addListener(_queryChanged);
+    if (listenToQueryChanges) {
+      state.queryController.addListener(_queryChanged);
+    }
     getHistory();
     if (state.searchNow) {
       search(state.queryController.value.text);
@@ -42,9 +53,12 @@ class SearchCubit<T extends SearchState> extends Cubit<SearchState> {
 
   @override
   Future<void> close() async {
-    EasyDebounce.cancel('search-suggestions');
+    EasyDebounce.cancel(_suggestionsDebounceTag);
+    if (listenToQueryChanges) {
+      state.queryController.removeListener(_queryChanged);
+    }
     state.queryController.dispose();
-    super.close();
+    return super.close();
   }
 
   void onFiltersChanged(SearchFiltersState newValue) {
@@ -61,15 +75,17 @@ class SearchCubit<T extends SearchState> extends Cubit<SearchState> {
     if (state.queryController.value.text.isEmpty) {
       return true;
     } else {
+      EasyDebounce.cancel(_suggestionsDebounceTag);
       _submittedQuery = null;
+      _observedQuery = '';
       state.queryController.clear();
-      emit(state.copyWith(showResults: false));
+      emit(state.copyWith(showResults: false, suggestions: const []));
       return false;
     }
   }
 
   void discardDraft() {
-    EasyDebounce.cancel('search-suggestions');
+    EasyDebounce.cancel(_suggestionsDebounceTag);
     _suggestionRequest++;
     _observedQuery = _submittedQuery ?? '';
     if (state.queryController.text != _observedQuery) {
@@ -87,22 +103,35 @@ class SearchCubit<T extends SearchState> extends Cubit<SearchState> {
 
   void getSuggestions({bool hideResult = true}) {
     final request = ++_suggestionRequest;
-    emit(state.copyWith(showResults: !hideResult));
+    if (hideResult && state.showResults) {
+      emit(state.copyWith(showResults: false));
+    }
+    final query = state.queryController.text;
+    if (query.isEmpty) {
+      EasyDebounce.cancel(_suggestionsDebounceTag);
+      if (state.suggestions.isNotEmpty) {
+        emit(state.copyWith(suggestions: const []));
+      }
+      return;
+    }
     if (!settings.state.distractionFreeMode) {
       EasyDebounce.debounce(
-        'search-suggestions',
+        _suggestionsDebounceTag,
         const Duration(milliseconds: 500),
         () async {
           if (isClosed) return;
           try {
             var suggestions = (await service.getSearchSuggestion(
-              state.queryController.value.text,
+              query,
             )).suggestions;
-            if (!isClosed && request == _suggestionRequest) {
+            if (!isClosed &&
+                request == _suggestionRequest &&
+                state.queryController.text == query) {
               emit(state.copyWith(suggestions: suggestions));
             }
-          } catch (_) {
+          } catch (err, stackTrace) {
             // Suggestions are best-effort; ignore transient server errors.
+            _log.warning('Could not fetch search suggestions', err, stackTrace);
           }
         },
       );
@@ -120,10 +149,28 @@ class SearchCubit<T extends SearchState> extends Cubit<SearchState> {
   }
 
   search(String value) async {
-    final query = state.queryController.text;
+    final query = value.isNotEmpty ? value : state.queryController.text;
+    _observedQuery = query;
+    if (state.queryController.text != query) {
+      state.queryController.value = TextEditingValue(
+        text: query,
+        selection: TextSelection.collapsed(offset: query.length),
+      );
+    }
+    if (query.isEmpty) {
+      _submittedQuery = null;
+      clearSearch();
+      return;
+    }
     _submittedQuery = query;
-    emit(state.copyWith(showResults: true));
-    if (query.isNotEmpty && settings.state.useSearchHistory) {
+    emit(
+      state.copyWith(
+        showResults: true,
+        submittedQuery: query,
+        searchRevision: state.searchRevision + 1,
+      ),
+    );
+    if (settings.state.useSearchHistory) {
       await db.addToSearchHistory(
         SearchHistoryItem(
           query,
@@ -131,11 +178,18 @@ class SearchCubit<T extends SearchState> extends Cubit<SearchState> {
         ),
       );
     }
-    getHistory();
+    if (!isClosed) {
+      getHistory();
+    }
   }
 
   setSearchQuery(String e) {
-    state.queryController.text = e;
+    EasyDebounce.cancel(_suggestionsDebounceTag);
+    _observedQuery = e;
+    state.queryController.value = TextEditingValue(
+      text: e,
+      selection: TextSelection.collapsed(offset: e.length),
+    );
     search(e);
   }
 
@@ -153,6 +207,8 @@ sealed class SearchState with _$SearchState {
     @Default([]) List<String> suggestions,
     @Default(SearchSortBy.relevance) SearchSortBy sortBy,
     @Default(false) bool showResults,
+    @Default('') String submittedQuery,
+    @Default(0) int searchRevision,
     @Default(1) int videoPage,
     @Default(1) int channelPage,
     @Default(1) int playlistPage,
