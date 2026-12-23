@@ -160,8 +160,10 @@ This spins up PostgreSQL on port 5433, runs the Invidious migrations, and seeds 
 flutter test
 ```
 
-GitHub Actions analyzes app code, runs offline tests, and builds a Linux debug
-app on pushes and pull requests to `master`. It does not need local Invidious.
+GitHub Actions analyzes app code, runs offline tests, builds a Linux debug
+app on pushes and pull requests to `main`, and checks that each pull request
+adds a changelog fragment under [`changelog.d/`](./changelog.d/README.md) (or
+carries the `no-changelog` label). It does not need local Invidious.
 
 In `FMGordillo/flickloft`, pushes to `master` build signed APKs per Android ABI
 and publish a `ci-<run number>` prerelease under
