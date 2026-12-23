@@ -126,7 +126,9 @@ class Player extends StatelessWidget {
               : isMini && isDragging && top != null
               ? maxHeight - top - targetHeight
               : cubit.getBottom,
-          duration: isDragging || isPip ? Duration.zero : animationDuration,
+          duration: isDragging || isPip || isFullScreen
+              ? Duration.zero
+              : animationDuration,
           curve: Curves.easeInOutQuad,
           child: AnimatedOpacity(
             duration: animationDuration,
@@ -211,7 +213,9 @@ class Player extends StatelessWidget {
                                               ? targetHeight
                                               : 500,
                                         ),
-                                        duration: animationDuration,
+                                        duration: isMini
+                                            ? animationDuration
+                                            : Duration.zero,
                                         child: Row(
                                           mainAxisAlignment: isMini
                                               ? MainAxisAlignment.spaceBetween
