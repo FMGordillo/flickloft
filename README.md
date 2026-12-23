@@ -1,3 +1,5 @@
+> **Archive notice:** Flickloft is no longer maintained. Please use [Videre](https://github.com/DVBeckwitt/Videre) instead.
+
 # Flickloft
 
 [![license agpl v3](https://shields.io/badge/License-AGPL%20v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0.en.html)
