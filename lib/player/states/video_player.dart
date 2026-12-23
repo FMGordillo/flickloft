@@ -47,6 +47,44 @@ class _SubtitleConfiguration extends BetterPlayerSubtitlesConfiguration {
   double get fontSize => settings.state.subtitleSize;
 }
 
+class _AudioReadyPlayerController extends BetterPlayerController {
+  _AudioReadyPlayerController(super.betterPlayerConfiguration);
+
+  BetterPlayerAsmsAudioTrack? _pendingAudioTrack;
+  bool _isDisposed = false;
+
+  @override
+  Future<void> setupDataSource(BetterPlayerDataSource source) async {
+    _pendingAudioTrack = null;
+    await super.setupDataSource(source);
+    final track = _pendingAudioTrack;
+    if (track != null && identical(betterPlayerDataSource, source)) {
+      setAudioTrack(track);
+    }
+  }
+
+  @override
+  void setAudioTrack(BetterPlayerAsmsAudioTrack track) {
+    if (_isDisposed) return;
+    // Manifest parsing can finish before River Player has a native texture.
+    if (videoPlayerController?.value.initialized != true) {
+      _pendingAudioTrack = track;
+      return;
+    }
+    _pendingAudioTrack = null;
+    super.setAudioTrack(track);
+  }
+
+  @override
+  void dispose({bool forceDispose = false}) {
+    if (betterPlayerConfiguration.autoDispose || forceDispose) {
+      _isDisposed = true;
+      _pendingAudioTrack = null;
+    }
+    super.dispose(forceDispose: forceDispose);
+  }
+}
+
 class VideoPlayerCubit extends MediaPlayerCubit<VideoPlayerState> {
   Map<String, String> _dashAudioLabels = {};
   String? _preferredAudioLang;
@@ -298,7 +336,7 @@ class VideoPlayerCubit extends MediaPlayerCubit<VideoPlayerState> {
   @visibleForTesting
   BetterPlayerController createVideoController(
     BetterPlayerConfiguration configuration,
-  ) => BetterPlayerController(configuration);
+  ) => _AudioReadyPlayerController(configuration);
 
   Future<bool> _setupDataSource(BetterPlayerDataSource source) async {
     final controller = videoController;
