@@ -44,6 +44,8 @@ class SilentPlayerCubit extends TestPlayerCubit {
 
   SilentPlayerCubit(super.initialState, super.settings);
 
+  void setPip(bool active) => emit(state.copyWith(isPip: active));
+
   @override
   void setEvent(MediaEvent event) {
     events.add(event);
@@ -379,6 +381,50 @@ void main() {
     expect(player.videoController, same(controller));
     expect(controller.setupCalls, 1);
   });
+
+  test(
+    'hides subtitle cues in PiP without dropping the selected track',
+    () async {
+      final player = cubit.player as SilentPlayerCubit;
+      final controller = cubit.createVideoController(
+        const BetterPlayerConfiguration(),
+      );
+      addTearDown(controller.dispose);
+      BetterPlayerSubtitlesSource track(String text) =>
+          BetterPlayerSubtitlesSource(
+            type: BetterPlayerSubtitlesSourceType.memory,
+            content: 'WEBVTT\n\n00:00:00.000 --> 00:00:09.000\n$text',
+          );
+
+      final first = track('First cue');
+      await controller.setupSubtitleSource(first);
+      expect(controller.subtitlesLines.single.texts, ['First cue']);
+
+      player.setPip(true);
+      expect(controller.subtitlesLines.toList(), isEmpty);
+      expect(controller.betterPlayerSubtitlesSource, same(first));
+
+      player.setPip(false);
+      expect(controller.subtitlesLines.single.texts, ['First cue']);
+
+      player.setPip(true);
+      final next = track('Next cue');
+      await controller.setupSubtitleSource(next);
+      expect(controller.subtitlesLines, isEmpty);
+
+      player.setPip(false);
+      expect(controller.subtitlesLines.single.texts, ['Next cue']);
+      expect(controller.betterPlayerSubtitlesSource, same(next));
+
+      await controller.setupSubtitleSource(
+        BetterPlayerSubtitlesSource(type: BetterPlayerSubtitlesSourceType.none),
+      );
+      expect(controller.subtitlesLines, isEmpty);
+      player.setPip(true);
+      player.setPip(false);
+      expect(controller.subtitlesLines, isEmpty);
+    },
+  );
 
   test('defaults to original audio track on initialized', () {
     final hindi = BetterPlayerAsmsAudioTrack(

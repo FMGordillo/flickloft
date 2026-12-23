@@ -98,6 +98,7 @@ class _VideoPlayerState extends State<VideoPlayer> {
       child: BlocBuilder<VideoPlayerCubit, VideoPlayerState>(
         builder: (context, playerState) {
           var cubit = context.read<VideoPlayerCubit>();
+          final controller = cubit.videoController;
           return BlocListener<PlayerCubit, PlayerState>(
             listenWhen: (previous, current) =>
                 previous.mediaCommand != current.mediaCommand &&
@@ -105,14 +106,18 @@ class _VideoPlayerState extends State<VideoPlayer> {
             listener: (context, state) => context
                 .read<VideoPlayerCubit>()
                 .handleCommand(state.mediaCommand!),
-            child: cubit.videoController == null
+            child: controller == null
                 ? const SizedBox.shrink()
                 : KeyedSubtree(
                     key: _betterPlayerKey,
-                    child: BetterPlayer(
-                      // River Player reads subtitle styles when its drawer mounts.
-                      key: ValueKey(subtitleSize),
-                      controller: cubit.videoController!,
+                    child: BlocBuilder<PlayerCubit, PlayerState>(
+                      buildWhen: (previous, current) =>
+                          previous.isPip != current.isPip,
+                      builder: (_, _) => BetterPlayer(
+                        // River Player reads subtitle styles when its drawer mounts.
+                        key: ValueKey(subtitleSize),
+                        controller: controller,
+                      ),
                     ),
                   ),
           );
