@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flickloft/app/states/app.dart';
 import 'package:flickloft/home/models/db/home_layout.dart';
 import 'package:flickloft/player/models/media_event.dart';
@@ -152,6 +154,71 @@ void main() {
   });
 
   tearDown(() async => await db.close());
+
+  test(
+    'defers early audio selection until the native source is ready',
+    () async {
+      const channel = MethodChannel('better_player_channel');
+      const events = MethodChannel('better_player_channel/videoEvents7');
+      final messenger =
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+      final texture = Completer<Map<String, int>>();
+      final sourceSent = Completer<void>();
+      final disposed = Completer<void>();
+      final audioCalls = <MethodCall>[];
+      messenger.setMockMethodCallHandler(events, (_) async => null);
+      messenger.setMockMethodCallHandler(channel, (call) async {
+        switch (call.method) {
+          case 'create':
+            return texture.future;
+          case 'setDataSource':
+            sourceSent.complete();
+          case 'setAudioTrack':
+            audioCalls.add(call);
+          case 'dispose':
+            disposed.complete();
+        }
+        return null;
+      });
+      final controller = cubit.createVideoController(
+        const BetterPlayerConfiguration(),
+      );
+      addTearDown(() async {
+        if (!texture.isCompleted) texture.complete({'textureId': 7});
+        controller.dispose();
+        await disposed.future;
+        messenger.setMockMethodCallHandler(channel, null);
+        messenger.setMockMethodCallHandler(events, null);
+      });
+
+      final setup = controller.setupDataSource(
+        BetterPlayerDataSource.network('https://example.test/video'),
+      );
+      controller.setAudioTrack(
+        BetterPlayerAsmsAudioTrack(id: 2, label: 'English', language: 'en'),
+      );
+      expect(audioCalls, isEmpty);
+
+      texture.complete({'textureId': 7});
+      await sourceSent.future;
+      expect(audioCalls, isEmpty);
+      await messenger.handlePlatformMessage(
+        events.name,
+        const StandardMethodCodec().encodeSuccessEnvelope({
+          'event': 'initialized',
+          'duration': 1000,
+          'isLiveStream': false,
+        }),
+        null,
+      );
+      await setup;
+      expect(audioCalls.single.arguments, {
+        'textureId': 7,
+        'name': 'English',
+        'index': 2,
+      });
+    },
+  );
 
   test('ignores seek before video initialization', () {
     cubit.videoController = BetterPlayerController(
