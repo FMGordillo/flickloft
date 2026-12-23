@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:collection';
 
 import 'package:flickloft/player/models/dash_audio_track.dart';
 import 'package:flickloft/player/models/track_labels.dart';
@@ -47,8 +48,44 @@ class _SubtitleConfiguration extends BetterPlayerSubtitlesConfiguration {
   double get fontSize => settings.state.subtitleSize;
 }
 
+class _PipSubtitleLines<E> extends ListBase<E> {
+  _PipSubtitleLines(this.cues, this.player);
+
+  final List<E> cues;
+  final PlayerCubit player;
+
+  List<E> get _visible => player.state.isPip ? const [] : cues;
+
+  static List<T> loadedCues<T>(List<T> lines) =>
+      lines is _PipSubtitleLines<T> ? lines.cues : lines;
+
+  @override
+  int get length => _visible.length;
+
+  @override
+  set length(int value) => cues.length = value;
+
+  @override
+  E operator [](int index) => _visible[index];
+
+  @override
+  void operator []=(int index, E value) => cues[index] = value;
+
+  // River Player loads and clears cues in the same list its drawer reads.
+  @override
+  void addAll(Iterable<E> iterable) => cues.addAll(iterable);
+
+  @override
+  void clear() => cues.clear();
+}
+
 class _AudioReadyPlayerController extends BetterPlayerController {
-  _AudioReadyPlayerController(super.betterPlayerConfiguration);
+  _AudioReadyPlayerController(
+    super.betterPlayerConfiguration,
+    PlayerCubit player,
+  ) {
+    subtitlesLines = _PipSubtitleLines(subtitlesLines, player);
+  }
 
   BetterPlayerAsmsAudioTrack? _pendingAudioTrack;
   bool _isDisposed = false;
@@ -272,7 +309,9 @@ class VideoPlayerCubit extends MediaPlayerCubit<VideoPlayerState> {
             controller.betterPlayerDataSource?.subtitles?.contains(source) ==
                 true) {
           // River Player passes WebVTT cue text to an HTML renderer.
-          for (final cue in controller.subtitlesLines) {
+          for (final cue in _PipSubtitleLines.loadedCues(
+            controller.subtitlesLines,
+          )) {
             final lines = cue.texts;
             if (lines == null) continue;
             for (var i = 0; i < lines.length; i++) {
@@ -336,7 +375,7 @@ class VideoPlayerCubit extends MediaPlayerCubit<VideoPlayerState> {
   @visibleForTesting
   BetterPlayerController createVideoController(
     BetterPlayerConfiguration configuration,
-  ) => _AudioReadyPlayerController(configuration);
+  ) => _AudioReadyPlayerController(configuration, player);
 
   Future<bool> _setupDataSource(BetterPlayerDataSource source) async {
     final controller = videoController;
