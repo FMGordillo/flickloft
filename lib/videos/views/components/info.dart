@@ -112,6 +112,8 @@ class VideoInfo extends StatelessWidget {
                 ),
               ],
             ),
+          if (descriptionAndTags && !titleAndChannelInfo)
+            const SizedBox(height: 12),
           if (descriptionAndTags && video.chapters.isNotEmpty)
             ChapterList(chapters: video.chapters, onSelect: player.seek),
           if (descriptionAndTags)
@@ -120,7 +122,7 @@ class VideoInfo extends StatelessWidget {
               video: video,
               player: player,
             ),
-          if (descriptionAndTags) const Divider(),
+          if (descriptionAndTags) const Divider(height: 24),
           if (descriptionAndTags)
             Row(
               children: [
@@ -136,7 +138,7 @@ class VideoInfo extends StatelessWidget {
                 Visibility(
                   visible: video.isFamilyFriendly ?? true,
                   child: const Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 4.0),
+                    padding: EdgeInsetsDirectional.only(start: 12, end: 4),
                     child: Icon(Icons.child_care, size: 15),
                   ),
                 ),
@@ -148,10 +150,10 @@ class VideoInfo extends StatelessWidget {
             ),
           if (descriptionAndTags)
             Padding(
-              padding: const EdgeInsets.only(top: 8.0),
+              padding: const EdgeInsets.only(top: 12.0),
               child: Wrap(
-                spacing: 5,
-                runSpacing: 5,
+                spacing: 8,
+                runSpacing: 8,
                 children:
                     video.keywords
                         .map(

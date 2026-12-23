@@ -12,6 +12,7 @@ import 'package:flickloft/settings/models/db/settings.dart';
 import 'package:flickloft/settings/states/settings.dart';
 import 'package:flickloft/subscription_management/states/subscribe_button.dart';
 import 'package:flickloft/utils/interfaces/db.dart';
+import 'package:flickloft/utils/views/components/text_linkified.dart';
 import 'package:flickloft/videos/models/video.dart';
 import 'package:flickloft/videos/views/components/info.dart';
 import 'package:easy_debounce/easy_debounce.dart';
@@ -69,6 +70,8 @@ void main() {
       videoId: 'second',
       authorId: 'second-channel',
       title: 'Second video',
+      description: 'Video description',
+      genre: 'Gaming',
       lengthSeconds: 130,
       formatStreams: [],
       adaptiveFormats: [],
@@ -146,5 +149,15 @@ void main() {
       matching: find.byType(VideoInfo),
     );
     expect(tester.widget<VideoInfo>(sidebarInfo).video, second);
+
+    final description = tester.getRect(find.byType(TextLinkified));
+    final tabBar = tester.getRect(find.byType(TabBar));
+    final status = tester.getRect(find.text('Public'));
+    final tags = tester.getRect(
+      find.descendant(of: sidebarInfo, matching: find.byType(Wrap)),
+    );
+    expect(description.top - tabBar.bottom, greaterThanOrEqualTo(12));
+    expect(status.top - description.bottom, greaterThanOrEqualTo(24));
+    expect(tags.top - status.bottom, greaterThanOrEqualTo(12));
   });
 }
